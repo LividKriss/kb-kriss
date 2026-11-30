@@ -3,6 +3,7 @@
 ## 2026-11-30
 
 - **Update** Email sort (cloud 2026-11-30 06:47): 1 ✓ SINCE = 02:47 UTC 27.11 (last sort 15:47 Oslo 27.11 minus 12 h; `after:2026/11/27` used, a superset) · 2 ✓ S1 one page (50, no token), S3 43 unlabelled, S2 25 · 3 ✓ Reply 7 (Ove Godø capital-round questions before 10.12, Threadflow Fixes, Modo claim MD1-000748, Loa cancel, UPS shipment request, W-30998 missing parcel, PO-00778 claim photos), Action 4 (Fazile MVA form, Webshipper W-31167, Loom shipping rate link, SameSystem employee end date), Payments 1 (Abel Odor bill 60292); archived Noise 26, FYI 11 · 4 ✓ T2 candidate Japan Blue PO-00180 labelled `AI/Task` · 5 ✓ no new customs; no new voucher candidates · 6 ✓ thread state 13 lines · 7 ✓ S2 0 · S3 0 · 8 ✓. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
+- **Update** Mac agent 06:35: forwarded 1 (Replit receipt, Livid Jeans AS; receipt only, invoice skipped); customs 0.
 - **Update** 14 Person notes: moved 15 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 
 ## 2026-11-28
