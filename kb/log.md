@@ -2,6 +2,7 @@
 
 ## 2026-11-30
 
+- **Update** Mac agent 14:47: forwarded 0; to Ole Eivind 0; filed 2 customs (LJAS, UPS export). Nothing left for the brief.
 - **Update** `people/anders-thoresen.md`: History + open thread, his questions on the capital round (30.11) and the year-end payment agreement (26.11). Source: thread "Utestående".
 - **Update** `people/ole-eivind-siggerud.md`: History + open thread, APT Black Stripe SKU change on SS27 orders (email sent after Kriss's approval, 2026-11-30).
 - **Update** Brief 30.11, round 2: vintage knit EXT-VN-MDWGH-KNT-OS costed NOK 119.76 in Loom (70% gross margin on MSRP 499 ex VAT, Kriss); Quickship drafts dropped and thread closed (no report change needed for Runway); costing-gap thread closed. Kriss sent four of the drafts himself; the Lisama claim draft is still unsent.
