@@ -19,6 +19,7 @@ Daily working contact: about 2,100 threads in 3 years, 117 with Kriss replying i
 # How Kriss communicates with them
 Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), often with no greeting. Longer mails start "Hei ole," or "Hei dere,". When Kriss writes in English to the wholesale customers and vintage suppliers Ole manages, he copies Ole.
 # History
+- 2026-11-30: Kriss's assistant (approved) emailed Ole that APT Black Stripe was moved from duplicate SKU LIV-M-PT-BLCK-STRP to LIV-M-PT-BLCK-RPPL on LO-0020 SSENSE, LO-0004 Bogart and LO-0005 Jekta, and asked whether SSENSE needs an updated order confirmation
 - 2026-11-30: Closed, no mail since 2026-11-16: Invoice Burberry Scarves
 - 2026-11-30: Closed, no mail since 2026-11-16: Livid FW26 delivery (Yokie)
 - 2026-11-24: Closed, no mail since 2026-11-10: Updated invoice (VWC)
@@ -48,6 +49,7 @@ Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), oft
 - 2026-04-14: Ole set a handling routine for goods after shoots, after a stained silk shirt was sent to Ecru (Seoul).
 
 # Open threads
+- SKU-endring APT Black Stripe på SS27-ordre: waiting for Ole's view on sending SSENSE an updated order confirmation (sent 2026-11-30)
 - Fwd: Betalingspåminnelse fra Telemark Ullfilt AS, faktura 1877 — reminder forwarded 2026-11-17 to Kriss and the invoice mailbox; Kriss to check and pay ([thread](https://mail.google.com/mail/u/0/#all/1a1e9720a23232b3))
 - Fwd: Förfallen Faktura Welcome — Welcome (Jonathan Werner, Operations; agent Martin at be-bold in cc) demands immediate payment of Camper invoices 44865, 45516 and 45944 and a payment confirmation; Ole asks Kriss whether he has made contact ([thread](https://mail.google.com/mail/u/0/#all/1a110a50976a1919))
 - Glass Onion Vintage - Statement and payment links: plan accepted by Dan 2026-11-16; Kriss pays per plan, earlier if possible, see [Dan Green](/people/dan-green.md) ([thread](https://mail.google.com/mail/u/0/#all/1a15dde9fb991748))
