@@ -23,6 +23,7 @@ On Kriss's production/payment threads with the agent since 2025-07-17 (66 thread
 Norwegian, "Hei Thyra," / "Hei dere," first name, one to three lines, signs "Kristoffer". Copies Christopher and the other Petter Korseth people (Mona, Gustaf, often Maria). Direct one-to-one mails are rare.
 
 # History
+- 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval
 - 2026-11-17: Closed, no mail since 2026-10-19: Pending matters for Springair
 - 2026-11-17: Closed, no mail since 2026-10-26: New Manufacture Order — MO-SS27-04
 - 2026-11-17: Closed, no mail since 2026-10-23: LIVID-SS27 BULK … PP SAMPLE making-button
@@ -38,7 +39,7 @@ Norwegian, "Hei Thyra," / "Hei dere," first name, one to three lines, signs "Kri
 - 2025-09 → 2026-05: Springair SS26 booking, revised Bellanza order (78 msgs), Springair FW26 PO (51 msgs), Petter Korseth invoice reminders 1024/1030 (from subjects).
 
 # Open threads
-- Production plan SS27 for approval — Springair has the QR labels but lacks hangtags, main and size labels; Christopher owes those plus a care-label ETA ([thread](https://mail.google.com/mail/u/0/#all/1a1348398cb56fac))
+- None.
 
 # Links
 - Organization: [Petter Korseth AS](kb://livid/organizations/manufacturers/petter-korseth.md)

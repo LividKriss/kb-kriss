@@ -23,6 +23,7 @@ Kriss deals with him on money (payments, statements, import VAT and clearance co
 English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always copies Paulo Teixeira and Ana Costa. Kriss is brief and firm when disputing costs, e.g. on the point that Norway is outside the EU.
 
 # History
+- 2026-11-30: Closed, no mail since 2026-11-16: DIA EXEMPLAR: Account statement
 - 2026-11-26: Closed, no mail since 2026-11-12: Dia SS27 productio nplan
 - 2026-11-26: Closed, no mail since 2026-11-12: LIVID — UPS
 - 2026-11-25: Closed, no mail since 2026-11-11: BUTTONS UPDATE
@@ -47,7 +48,6 @@ English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always co
 
 # Open threads
 - Styles cancelled · MO-0011 — Luís asked 2026-11-18 to confirm that all 310 trousers can be made together; production about to start; Livid owes an answer ([thread](https://mail.google.com/mail/u/0/#all/1a1ef19933ceccfd))
-- DIA EXEMPLAR: Account statement — Luís asked 2026-11-16 for payment before 30/11 (updated statement attached); Kriss must pay EUR 7,793.36 by end of Nov and EUR 6,338.00 early Dec ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9))
 
 # Links
 - Organization: [Dia Exemplar](kb://livid/organizations/manufacturers/dia-exemplar.md)

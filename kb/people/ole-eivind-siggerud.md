@@ -19,6 +19,8 @@ Daily working contact: about 2,100 threads in 3 years, 117 with Kriss replying i
 # How Kriss communicates with them
 Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), often with no greeting. Longer mails start "Hei ole," or "Hei dere,". When Kriss writes in English to the wholesale customers and vintage suppliers Ole manages, he copies Ole.
 # History
+- 2026-11-30: Closed, no mail since 2026-11-16: Invoice Burberry Scarves
+- 2026-11-30: Closed, no mail since 2026-11-16: Livid FW26 delivery (Yokie)
 - 2026-11-24: Closed, no mail since 2026-11-10: Updated invoice (VWC)
 - 2026-11-24: Closed, no mail since 2026-11-10: Fwd: Swap og supplering
 - 2026-11-18: Park Mall accepted replacement of the 7 faulty-zipper Alpine Butternut hoodies (Ole replaced all zippers on a new delivery; the store returns the faulty ones once the new ones arrive) and cancelled the Deka knits that were ready since August; the earlier wish for a refund is dropped ([thread](https://mail.google.com/mail/u/0/#all/19ff53ca42975db8))
@@ -48,13 +50,11 @@ Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), oft
 # Open threads
 - Fwd: Betalingspåminnelse fra Telemark Ullfilt AS, faktura 1877 — reminder forwarded 2026-11-17 to Kriss and the invoice mailbox; Kriss to check and pay ([thread](https://mail.google.com/mail/u/0/#all/1a1e9720a23232b3))
 - Fwd: Förfallen Faktura Welcome — Welcome (Jonathan Werner, Operations; agent Martin at be-bold in cc) demands immediate payment of Camper invoices 44865, 45516 and 45944 and a payment confirmation; Ole asks Kriss whether he has made contact ([thread](https://mail.google.com/mail/u/0/#all/1a110a50976a1919))
-- Invoice Burberry Scarves - The VWC: Kriss to pay INV-0171 and the Barbour invoice and confirm. VWC waits for Ole on the USA/EU delivery points ([thread](https://mail.google.com/mail/u/0/#all/1a0f65f5f96bd8f6))
 - Glass Onion Vintage - Statement and payment links: plan accepted by Dan 2026-11-16; Kriss pays per plan, earlier if possible, see [Dan Green](/people/dan-green.md) ([thread](https://mail.google.com/mail/u/0/#all/1a15dde9fb991748))
 - Livid x Park Mall SS27 — customer takes replacement hoodies and cancels the Deka knits (11-19); Kriss may need to cancel/adjust the Deka order and the open second-shipment proforma ([thread](https://mail.google.com/mail/u/0/#all/19ff53ca42975db8))
 - Feillevering, Norda — Ole asked Blender Agency for a return of 2 wrong pairs and a credit note for 2 missing; Tobias Andersson to follow up, Kriss may need to book the credit note ([thread](https://mail.google.com/mail/u/0/#all/1a1eec908dbb79ef))
 - Camperlab payment plan / overdue reminder — Camperlab's first reminder (11-17, EUR 4,005, equal to the two invoices in Kriss's 11-13 plan) forwarded by Ole; no answer from Camper to the plan seen; Camperlab goes direct to Camper, not Welcome ([thread](https://mail.google.com/mail/u/0/#all/1a1ee93f5bb27af2), [thread](https://mail.google.com/mail/u/0/#all/1a1ee58e34dcb240))
 - Nye fraktrutiner — Ole and Thea gave input 11-18; walkthrough with Kriss still to be held before the rules start ([thread](https://mail.google.com/mail/u/0/#all/1a1e4a651b522c4c))
-- Livid FW26 delivery (Yokie) — restock list expected from Shaylan; Ole processes the order ([thread](https://mail.google.com/mail/u/0/#all/1a035ab0345d7fad))
 
 # Links
 - Organization: Livid (colleague).

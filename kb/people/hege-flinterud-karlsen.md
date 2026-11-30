@@ -22,10 +22,11 @@ Kriss writes to Bryn Aarflot's accounts about invoices and payment dates; she re
 # How Kriss communicates with them
 
 # History
+- 2026-11-30: Closed, no mail since 2026-11-16: Livid Jeans AS — faktura 413170 og 413889
 - 2026-11-16: Hege granted an extension to 15 December for invoices 413170 and 413889 (Kriss had asked on 11-13 to pay in week 51).
 
 # Open threads
-- Livid Jeans AS – faktura 413170 og 413889 — extension granted; Kriss to pay both by 15 December ([thread](https://mail.google.com/mail/u/0/#all/1a1d551d879942aa))
+- None.
 
 # Links
 - Organization: [Bryn Aarflot](kb://livid/organizations/advisors/bryn-aarflot.md)

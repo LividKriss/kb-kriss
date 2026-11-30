@@ -23,6 +23,7 @@ Livid has produced with Octa since at least 2023-11-09 (PO Hume), covering style
 English, short and direct ("Hello Susana" / "Hi", signs "Kristoffer"). He usually copies Paulo Teixeira (tex-challenge.com) and Christopher, and Susana copies Iara and Jose Lima.
 
 # History
+- 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval: Octa has not yet approved the plan in the portal (still pending o
 - 2026-11-17: Closed, no mail since 2026-10-29: Kansellering av Bix
 - 2026-11-17: Closed, no mail since 2026-10-19: Pending matters for Octa: sample request SR-SS27-095 and label order TRO-00003 still open in the por
 - 2026-10-29: Livid cancelled Bix after delays and failed quality control of the leather. Kriss drafted a claim reply to Octa (Susana, José Lima) and Paulo; Charlie confirmed the facts.
@@ -38,7 +39,7 @@ English, short and direct ("Hello Susana" / "Hi", signs "Kristoffer"). He usuall
 - 2025-02–03: Octa account statement for old invoices (from subject).
 
 # Open threads
-- Production plan SS27 for approval: Octa has not yet approved the plan in the portal (still pending on 2026-10-19) ([thread](https://mail.google.com/mail/u/0/#all/1a1348398cb56fac))
+- None.
 
 # Links
 - Organization: [Officocta Trading, Lda](kb://livid/organizations/manufacturers/officocta.md)

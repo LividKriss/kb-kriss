@@ -23,6 +23,7 @@ Copied on nearly all of Kriss's production and payment threads with the agent, s
 Norwegian, "Hei!" / "Hei dere," first names, very short (one to three lines), signs "Kristoffer". Usually addresses Maria or Mona with Gustaf and Christopher on cc, and hands production detail to Christopher. Switches to short English ("Hello Angel … Best") only when writing to factory staff on a shared thread.
 
 # History
+- 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval
 - 2026-11-17: Closed, no mail since 2026-10-06: FW: Springair SS27 PO Livid
 - 2026-11-17: Closed, no mail since 2026-10-26: FW: Production plan SS27 for approval — Livid/Bellanza
 - 2026-11-17: Closed, no mail since 2026-10-07: Re: Springair delivery Lora — Livid
@@ -42,7 +43,7 @@ Norwegian, "Hei!" / "Hei dere," first names, very short (one to three lines), si
 - 2025-11-03: "Springair Paper Yarn White HASTER" (from subject).
 
 # Open threads
-- Production plan SS27 for approval — Springair still lacks hangtags, main and size labels; Christopher owes them ([thread](https://mail.google.com/mail/u/0/#all/1a1348398cb56fac))
+- None.
 
 # Links
 - Organization: [Petter Korseth AS](kb://livid/organizations/manufacturers/petter-korseth.md)
