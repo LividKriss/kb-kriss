@@ -2,6 +2,7 @@
 
 ## 2026-11-30
 
+- **Update** Email sort (cloud 2026-11-30 15:47): 1 ✓ SINCE = 17:47 UTC 29.11 (last sort 06:47 Oslo 30.11 minus 12 h; `after:2026/11/29` used, a superset) · 2 ✓ S1 one page (50, no token; estimate 116), S2 46, S3 17 · 3 ✓ Urgent 2 (Spabo rent NOK 220,000 owed at 1 Dec, Skatteetaten/Innkrevingsmyndigheten letter), Reply 3 (Chimi overdue invoices, Standard Agency terms request, Anders Thoresen bank-loan questions), Action 1 (Webshipper LOOM-20261130-002); archived FYI 27 (incl. closed: Malling 10095 accepted delay, W-30998, Modo MD1-000748), Noise 30 · 4 ✓ Lisama invoice 1492 labelled `AI/Task` (T4 candidate) · 5 ✓ Lisama 1492 `AI/Invoice` + `AI/Docs`; UPS export customs already `AI/Filed` · 6 ✓ thread state 10 lines · 7 ✓ S2 0 · S3 0 · 8 ✓. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 - **Update** Mac agent 14:47: forwarded 0; to Ole Eivind 0; filed 2 customs (LJAS, UPS export). Nothing left for the brief.
 - **Update** `people/anders-thoresen.md`: History + open thread, his questions on the capital round (30.11) and the year-end payment agreement (26.11). Source: thread "Utestående".
 - **Update** `people/ole-eivind-siggerud.md`: History + open thread, APT Black Stripe SKU change on SS27 orders (email sent after Kriss's approval, 2026-11-30).
