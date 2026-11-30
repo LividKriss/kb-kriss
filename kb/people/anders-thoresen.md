@@ -23,6 +23,8 @@ DHT was engaged in November 2025 to help with the growth-capital raise. The work
 Norwegian. "Hei Anders," signed "Kristoffer". He writes long, open emails with his reasoning and asks for honest views. Scheduling replies are one-liners. He usually writes to Anders alone and sometimes copies Jens Olav.
 
 # History
+- 2026-11-30: Anders replied on the capital round: he finds the consolidation plan sensible and asked about bank status, whether the 22 M conversion price holds to December 2028, bank consent to repayment and covenants, and Nov–Dec EBITDA. He thinks 1 M extra is small for most investor groups, suggests the value chain (partners, retailers) and will ask Kenneth ([thread](https://mail.google.com/mail/u/0/#all/1a216b4082392bc0)).
+- 2026-11-26: Agreed that the outstanding DHT amount is paid by year-end. Kriss sent a status and the capital-round material.
 - 2026-11-17: Closed, no mail since 2026-10-14: Status Livid
 - 2026-10-09: Anders sent "Status Livid" meeting invites (2026-10-09 and 2026-10-14). The process seems to be picking up again (going by the invite titles; the invites have no text).
 - 2026-05-13: Anders proposed a first Teams meeting with Kenneth. Kriss said early June, depending on Jens Olav.
@@ -36,7 +38,7 @@ Norwegian. "Hei Anders," signed "Kristoffer". He writes long, open emails with h
 - 2025-11-24: Engagement started after Kriss sent the capital strategy workbook, budgets and historical figures.
 
 # Open threads
-- None.
+- Anders' questions of 30.11 on the capital round are unanswered ([thread](https://mail.google.com/mail/u/0/#all/1a216b4082392bc0))
 
 # Links
 - Organization: [DHT Corporate Finance AS](kb://livid/organizations/advisors/dht-corporate-finance.md)

@@ -2,6 +2,7 @@
 
 ## 2026-11-30
 
+- **Update** `people/anders-thoresen.md`: History + open thread, his questions on the capital round (30.11) and the year-end payment agreement (26.11). Source: thread "Utestående".
 - **Update** `people/ole-eivind-siggerud.md`: History + open thread, APT Black Stripe SKU change on SS27 orders (email sent after Kriss's approval, 2026-11-30).
 - **Update** Brief 30.11, round 2: vintage knit EXT-VN-MDWGH-KNT-OS costed NOK 119.76 in Loom (70% gross margin on MSRP 499 ex VAT, Kriss); Quickship drafts dropped and thread closed (no report change needed for Runway); costing-gap thread closed. Kriss sent four of the drafts himself; the Lisama claim draft is still unsent.
 - **Update** Brief 30.11, Kriss's answers (round 1): closed W-31167 alert, Ole Eivind UPS request (handled 27.11), NAVAPI duplicate, W-30990 alert, both UPS Economy rate alerts (Kriss linked the rate). Later: Ove Godø capital round (03.12), auditor Jon (02.12). Modo MD1-000748 credited (CR-0015 sent to Modo's accounting inbox). Drafts made (not sent): Bellanza Loa cancel, Tue/Modo reply, Christopher W-30998, Christopher Threadflow colour-code fix, Lisama claim revamp with photos. 14 decisions recorded.
