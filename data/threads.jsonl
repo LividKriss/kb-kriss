@@ -487,3 +487,9 @@
 {"ask": "pay booked invoices", "at": "2026-11-30T08:50:49+01:00", "by": "brief", "conf": "L", "grounds": "stork-texteis.md (draft) hold 23.11", "kind": "supplier-claim-dispute", "label": "Urgent", "rec": "pay 7 booked EUR 3,629.36 this week; claim stays", "thread": "1a1e975b284d7461", "who": "Stork (Helena)"}
 {"ask": "EUR 1,814.26", "at": "2026-11-30T08:50:49+01:00", "by": "brief", "conf": "L", "grounds": "PO Jeans open 1,814.26 (26.11)", "kind": "payment-reminder", "label": "Payments", "rec": "pay once, reply with date", "thread": "1a1f6fb1fcc0c06e", "who": "Nilorn East Asia"}
 {"ask": "3rd reminder (2 threads) + Kopibutikken 13628", "at": "2026-11-30T08:50:49+01:00", "by": "brief", "conf": "L", "grounds": "PO check running", "kind": "payment-reminder", "label": "Payments", "rec": "await PO check", "thread": "1a21cecd7fe0415f", "who": "AutoStore Business Services"}
+{"at": "2026-11-30T09:48:04+01:00", "closed": true, "thread": "1a221738ba94b3de"}
+{"at": "2026-11-30T09:48:04+01:00", "closed": true, "thread": "1a21d4dda4370e67"}
+{"at": "2026-11-30T09:48:04+01:00", "closed": true, "thread": "1a212fb492f0212a"}
+{"at": "2026-11-30T09:48:04+01:00", "closed": true, "thread": "1a1e4ca8be27f814"}
+{"at": "2026-11-30T09:48:04+01:00", "closed": true, "thread": "1a224086507ed517"}
+{"at": "2026-11-30T09:48:04+01:00", "closed": true, "thread": "1a21d50772455f4f"}
