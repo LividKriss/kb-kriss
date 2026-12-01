@@ -563,3 +563,27 @@
 {"at": "2026-12-01T13:04:39+01:00", "closed": true, "thread": "1a2179d3278f7134"}
 {"at": "2026-12-01T13:04:39+01:00", "closed": true, "thread": "1a22bc826be3083b"}
 {"at": "2026-12-01T13:04:39+01:00", "closed": true, "thread": "1a2305354c42e898"}
+{"ask": "Tompkins production reply", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "reply-production", "label": "Reply", "state": "new reply to Kriss 01.12", "thread": "1a1e3724e8480362", "who": "Bellanza (Steven)"}
+{"ask": "Lining for Tompkin bulk, marked top urgent", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "urgent-production", "label": "Urgent", "state": "new reply 01.12", "thread": "1a22f364aa7a729c", "who": "Bellanza agent (Cervotessile lining)"}
+{"ask": "Claude Gmail MCP project at risk of suspension", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "suspension-warning", "label": "Urgent", "state": "warning 01.12", "thread": "1a23178cf8ab136b", "who": "Google Cloud"}
+{"ask": "Billing account past due or invalid payment", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "payment-failed", "label": "Urgent", "state": "notice 01.12", "thread": "1a23178cc4873a65", "who": "Google Cloud"}
+{"ask": "Payment failure Business Standard livid.no", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "payment-failed", "label": "Urgent", "state": "notice 01.12", "thread": "1a231b09c5c509f4", "who": "Google Workspace"}
+{"ask": "Reply on outstanding rent and common costs", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "reply-landlord", "label": "Reply", "state": "reply 01.12", "thread": "1a1ceb141f3f0e70", "who": "Oxer (landlord)"}
+{"ask": "Jeans overview and wash references", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "reply-supplier", "label": "Reply", "state": "reply 01.12", "thread": "1a1bfd7523a8fec8", "who": "Denim People"}
+{"ask": "Production plan SS27", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "reply-production", "label": "Reply", "state": "new mail 01.12", "thread": "1a12fc6a9456f240", "who": "Siluete"}
+{"ask": "Mottok feil", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "reply-store", "label": "Reply", "state": "new mail 01.12", "thread": "1a231354885ec300", "who": "Livid Store Bergen"}
+{"ask": "Reply on Utestående", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "reply-other", "label": "Reply", "state": "reply 01.12", "thread": "1a216b4082392bc0", "who": "DHT"}
+{"ask": "Updated terms", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "reply-wholesale", "label": "Reply", "state": "new mail 01.12", "thread": "1a22bad151d522c1", "who": "Standard Agency (Tue)"}
+{"ask": "Fwd W-31279-1 report missing", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "reply-colleague", "label": "Reply", "state": "new mail 01.12", "thread": "1a2315c2cb84b67a", "who": "Christopher"}
+{"ask": "Kapitalrunde Livid", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "reply-board", "label": "Reply", "state": "new mail 01.12", "thread": "1a21d09d1a2a4629", "who": "Thea (board/owner side)"}
+{"ask": "Sea import quote 01-14.12", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "reply-quote", "label": "Reply", "state": "quote xlsx received 01.12", "thread": "1a231cd1e018451b", "who": "Bring"}
+{"ask": "Sign proforma MO-SS27-05", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "action-esign", "label": "Action", "state": "signature request 01.12", "thread": "1a23091eb58c6543", "who": "Google eSignature"}
+{"ask": "New Digipost Bedrift message", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "action-digipost", "label": "Action", "state": "01.12", "thread": "1a2310d2f23c5094", "who": "Digipost"}
+{"ask": "New Altinn message", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "action-altinn", "label": "Action", "state": "01.12", "thread": "1a230d93f629543f", "who": "Altinn / Arbeidstilsynet"}
+{"ask": "Deklarasjonsoversikt", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "action-altinn", "label": "Action", "state": "01.12", "thread": "1a230b769f006385", "who": "Altinn / Tolletaten"}
+{"ask": "Message received in Altinn", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "action-altinn", "label": "Action", "state": "01.12", "thread": "1a230a74314e3646", "who": "Altinn"}
+{"ask": "MVA form request", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "action-mva", "label": "Action", "state": "open", "thread": "1a22ad326dc5a980", "who": "Fazile"}
+{"ask": "Webshipper issue LOOM-20261130-002", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "action-webshipper", "label": "Action", "state": "01.12", "thread": "1a22cd9f0601a45d", "who": "Loom / Webshipper"}
+{"ask": "Payment reminder", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "payment-reminder", "label": "Payments", "state": "01.12", "thread": "1a21cecd7fe0415f", "who": "AutoStore Business Services"}
+{"ask": "Outstanding payment Livid Retail", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "payment-reminder", "label": "Payments", "state": "01.12", "thread": "1a230c8c6bb07632", "who": "Diemme"}
+{"ask": "Documents for pickup, PDF", "at": "2026-12-01T14:50:04+00:00", "by": "sort-1547", "kind": "payment-reminder", "label": "Payments", "state": "01.12", "thread": "1a230af9dc3dc432", "who": "Red Wing"}
