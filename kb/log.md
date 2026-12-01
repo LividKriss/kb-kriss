@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-01
+
+- **Update** Email sort (cloud 2026-12-01 06:47): 1 ✓ SINCE = 02:47 UTC 30.11 (last sort 15:47 Oslo 30.11 minus 12 h; `after:2026/11/30` used, a superset; the Unix-timestamp form returned nothing) · 2 ✓ S1 one page (50, no token; estimate 125), S3 14, S2 9 · 3 ✓ Urgent 1 (Collectio AS inkasso letter via Digipost), Reply 1 (CPO-0011 pre-order cancelled by customer), Payments 2 (Red Wing past due with credit hold, Nilorn statement EUR 1,915.62); archived FYI 3 (Park Mall, Bellanza Loa cancellation confirmed, Cervotessile lining), Noise 5 · 4 ✓ Lisama FW27 SMS tracking labelled `AI/Task` (T5 candidate) · 5 ✓ Digipost collection letter, Nilorn, Upwork receipt `AI/Invoice`; Lisama `AI/Docs`; UPS customs mails already filed · 6 ✓ thread state 6 lines · 7 ✓ S2 0 · S3 0 · 8 ✓. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
+
 ## 2026-11-30
 
 - **Update** Mac agent 20:47: forwarded 2 (Lisama invoice to Livid Jeans AS PowerOffice; Passamar invoice, Livid Jeans Unipessoal, to HK Consulting only); to Ole Eivind 0; filed 5 customs (LJAS, UPS import 2, export 3). Lisama 1492 `[Doc]` T4 summary written, thread stays `AI/Task`. Left for the brief: Passamar 2026/8065 to Livid Jeans AS PowerOffice, since proforma 1969 (TRO-00016) paid status can't be confirmed from Gmail.
