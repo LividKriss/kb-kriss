@@ -547,3 +547,19 @@
 {"at": "2026-12-01T08:31:15+01:00", "by": "brief 01.12", "conf": "L", "grounds": "no sent mail to Emonkey since 01.11", "kind": "erp-integration-question", "rec": "not closable: answer costs or delegate DEAR master data", "thread": "1a19bff6f2275892"}
 {"at": "2026-12-01T08:31:15+01:00", "by": "brief 01.12", "conf": "M", "grounds": "TF MOS-0031 Tori delivered 27.11; MO-0017 Fealy 0 shipped", "kind": "production-delivery-plan", "rec": "drop 12.11 draft; ask when Fealy Blue Worker 100 ships", "thread": "1a0a3f4aac9d4085"}
 {"at": "2026-12-01T08:31:15+01:00", "by": "brief 01.12", "conf": "L", "grounds": "officocta.md (draft); TF MO-0018 still requested", "kind": "manufacturer-dispute", "rec": "your decision on Turkish leather EUR 1,032.81 and deposit; drop 17.11 draft", "thread": "1a18176a4395d954"}
+{"at": "2026-12-01T13:02:16+01:00", "closed": true, "thread": "1a10bdb9fb8a4dd4"}
+{"at": "2026-12-01T13:02:16+01:00", "closed": true, "thread": "1a2175bfdd115593"}
+{"at": "2026-12-01T13:02:16+01:00", "closed": true, "thread": "1a1e3724e8480362"}
+{"at": "2026-12-01T13:02:16+01:00", "closed": true, "thread": "1a22cd9f0601a45d"}
+{"at": "2026-12-01T13:02:16+01:00", "closed": true, "thread": "1a22bad151d522c1"}
+{"at": "2026-12-01T13:02:16+01:00", "closed": true, "thread": "1a2183f5d591e532"}
+{"at": "2026-12-01T13:02:16+01:00", "closed": true, "thread": "1a216b4082392bc0"}
+{"at": "2026-12-01T13:02:16+01:00", "closed": true, "thread": "1a219cf0fe1c77b5"}
+{"at": "2026-12-01T13:02:16+01:00", "closed": true, "thread": "1a22ad326dc5a980"}
+{"at": "2026-12-01T13:02:16+01:00", "closed": true, "thread": "1a216bd4cd4028b6"}
+{"at": "2026-12-01T13:03:11+01:00", "closed": true, "thread": "1a22db1edbb978d6"}
+{"at": "2026-12-01T13:03:11+01:00", "closed": true, "thread": "1a1e8a1a98d9029d"}
+{"at": "2026-12-01T13:04:39+01:00", "closed": true, "thread": "1a217834ab5ee3f7"}
+{"at": "2026-12-01T13:04:39+01:00", "closed": true, "thread": "1a2179d3278f7134"}
+{"at": "2026-12-01T13:04:39+01:00", "closed": true, "thread": "1a22bc826be3083b"}
+{"at": "2026-12-01T13:04:39+01:00", "closed": true, "thread": "1a2305354c42e898"}

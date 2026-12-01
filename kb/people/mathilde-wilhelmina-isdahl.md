@@ -22,6 +22,7 @@ In the mail since 2024-01 (staff mailings), direct work with Kriss since 2026-01
 Norwegian, "Hei Mathilde", short and practical; signs "Kristoffer". Jens Olav Dankertsen is often in the loop (cc) since he gives her the assignments.
 
 # History
+- 2026-12-01 — Kriss answered her question on the workshop time estimates: "oppstart" on each order (about 5 min) comes on top; operations that need more rigging than usual (e.g. unpicking a pocket) must include it in that operation's estimate. Reply drafted.
 - 2026-11-17: Closed, no mail since 2026-08-24: Jobbsøknad mail
 - 2026-11-17: Closed, no mail since 2026-08-27: Tilbakebetaling til kunde
 - 2026-10-07: Cc'd on Kriss's rollout of repair shipments in Loom (store app guide v2, p. 13–16).
