@@ -23,6 +23,7 @@ Wholesale and consignment customer since 2026-01 (launch event and first consign
 English, "Hello Drew," / "Hey Drew,", medium length, signs "Best Kristoffer". Always cc's Ole, Matt Reyer, Nick Minichiello and jenso@livid.no.
 
 # History
+- 2026-12-01: Closed, no mail since 2026-11-17: Re: Million Goods x Livid — FW26 Delivery ETA
 - 2026-10-19: Part of the FW26 men's order arrived oil-soaked (2 pairs Barnes); Ole promised credit and to ship the short-shipped Burley, Barnes New Blue and Lima.
 - 2026-10-06: FW26 orders shipped by UPS to both stores after paid proformas; Fort Greene ship-to corrected in Livid's systems.
 - 2026-10-01: Return (RTN-0001) of seasonal consignment goods agreed; flood-damaged items invoiced at a 20% discount.
@@ -35,7 +36,7 @@ English, "Hello Drew," / "Hey Drew,", medium length, signs "Best Kristoffer". Al
 - 2026-01-14: Launch event in Greenpoint; Livid covered half the fee via a USD 250 credit note.
 
 # Open threads
-- Re: Million Goods x Livid - FW26 Delivery ETA — credit for the damaged Barnes agreed 2026-11-11 (Livid still to issue it); Drew's question whether Livid makes the return UPS label (2026-10-01) has no visible answer, and Matt now asks who arranges shipping of the past-season consignment return ([thread](https://mail.google.com/mail/u/0/#all/1a0a6e07b133b717))
+- None.
 
 # Links
 - Organization: [Million Goods](kb://livid/organizations/customers/million-goods.md)

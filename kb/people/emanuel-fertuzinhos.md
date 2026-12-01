@@ -25,6 +25,7 @@ He is Kriss's main contact at Lisama for production planning and operations. He 
 - He copies Christopher Stangeby, Charlie Selvig and Jens Olav Dankertsen (Livid), plus Paulo Teixeira and Catarina Peixoto.
 
 # History
+- 2026-12-01: Closed, no mail since 2026-11-17: Lisama — Updated production plan
 - 2026-11-17: Lisama (Emanuel) accepted Livid's payment plan (weeks 49, 50, 53) in reply to Paulo, Kriss in cc. Warning: if a plan fails again, all work for Livid stops immediately.
 - 2026-11-17: Closed, no mail since 2026-10-19: Lisama — SS27 Production Plan
 - 2026-11-17: Closed, no mail since 2026-10-22: Problems with Deliveries Dates
@@ -47,7 +48,6 @@ He is Kriss's main contact at Lisama for production planning and operations. He 
 # Open threads
 - FW26 - remainder delivery plan — Kriss asked 2026-11-09 why Kery Dry Selvage and Tori Twisted Bean are missing from last week's packing list. Delfina corrected other packing errors on 11-10 but did not answer this ([thread](https://mail.google.com/mail/u/0/#all/1a0a3f4aac9d4085))
 - Miko quality claims, batches 00725 and 00778 — Lisama proposed wash changes; Livid owes a response ([thread](https://mail.google.com/mail/u/0/#all/1a17739e265580de))
-- Lisama - Updated production plan — Kriss sent a status and ETD list 2026-11-17; Catarina answered the same day (Solace Japan Moon not approved by Lisama, no ETDs until KA7731 and COD77 MD-SO fabric arrives, Tori Twisted and Lemmy Japan Moon already cut but no new ETD, no fabric for Kaylan Japan Moon). Livid owes a reply ([thread](https://mail.google.com/mail/u/0/#all/1a1587987e8a23d6))
 
 # Links
 - Organization: [LISAMA – Sociedade de Confecções, Lda.](kb://livid/organizations/manufacturers/lisama.md)

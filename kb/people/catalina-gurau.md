@@ -23,6 +23,7 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-12-01: Closed, no mail since 2026-11-17: New comments from Livid!
 - 2026-11-25: Closed, no mail since 2026-11-11: Production plan SS27
 - 2026-11-18: Catalina disputed Kriss's MO-SS27-10 counter-proposal: the prices he called agreed leave out the accessory cost (zippers, pocket bag, thread) of EUR 2.50, which she adds to every style; she listed her per-style prices and said her surcharge structure (x2 below 100 pcs per style, +50% for 100 to 200 pcs) applies. She asked Livid to go through the prices again.
 - 2026-11-18: Fuller Chino fabric: Kriss agreed to flip the quantities to Navy 200 and Khaki 230 and asked her to confirm 230 Khaki fits the 400 m. She confirmed Navy 200 and Khaki 230 and asked for the updated MO. Fabric is very tight; she asked which sizes can be reduced if defects stop the full quantities.
@@ -51,7 +52,6 @@ English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands techni
 - MO-SS27-10 prices — Catalina (2026-11-18) rejects the counter-proposal: accessory cost EUR 2.50 is on top of the prices Kriss called agreed. Livid owes a revised answer; order not yet locked ([thread](https://mail.google.com/mail/u/0/#all/1a0ee4cffb383fc5))
 - Livid — SS27 Production — Transparency/QR Code — Siluete — labels for Fuller Chino and Solace Chino ship 27 November; Christopher owes the tracking number ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399))
 - Label order TRO-00007 · Siluete — Catalina asks for the invoice for TRO-00007 (2026/7170 sent by Christopher is for TRP-00007); Livid owes the right invoice. Her earlier request for the invoice for 65.5 m of Somelos fabric may also still be open. Kriss asked Passamar for it on 2026-11-18 (see Mafalda Queiros). ([thread](https://mail.google.com/mail/u/0/#all/1a13b69cae495069))
-- New comments from Livid! — Approved PPS sent 2026-11-17 (TM-00038 Adrift, TM-00040 Fuller Chino); Solace Chino PPS follows end of week or early next week after the e-commerce shoot, Christopher to tell her when it ships ([thread](https://mail.google.com/mail/u/0/#all/1a1e483e791bb147))
 
 # Links
 - Organization: [Siluete Prod](kb://livid/organizations/manufacturers/siluete-prod.md)

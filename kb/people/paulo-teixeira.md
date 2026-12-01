@@ -23,6 +23,8 @@ Kriss and Paulo work on season production (SS27 now, FW26 deliveries, FW27 sampl
 English. "Hello Paulo," / "Hope you are well.", signed "Best / Kristoffer" or with the signature block only. Direct and short. He chases with one-liners ("Did you see the above…"). He copies Christopher Stangeby, and usually Charlie Selvig and Jens Olav Dankertsen, on production matters.
 
 # History
+- 2026-12-01: Closed, no mail since 2026-11-17: Lisama
+- 2026-12-01: Closed, no mail since 2026-11-17: AFONSO: SS27 missing fabric Woolbuylic (Deliberate)
 - 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval (Stork)
 - 2026-11-20: Closed, no mail since 2026-11-06: Prices and lead time Eplehuset: prices and the 2027-01-29 date are in. Kriss owes a lock-in with Epl
 - 2026-11-18: Kriss accepted Mill-Tex's revised Atohi and Alpha prices (offered 2026-11-10) and registered the change on MO-SS27-08; the two styles go ahead. He again asked for confirmation of batch 1 and a delivery date for the velour styles (separate delivery), and for ETDs on the still-open 1st PPS (Cavi Cornflower Fadeout, Forma Fog, Paco White, Relier Black Pique Polo) and a 1st PPS for Atohi Mole Chenile Rib and Alpha Beetle.
@@ -54,8 +56,6 @@ English. "Hello Paulo," / "Hope you are well.", signed "Best / Kristoffer" or wi
 # Open threads
 - Miko quality claims, batches 00725 and 00778 — Lisama proposed wash changes; Livid owes a response ([thread](https://mail.google.com/mail/u/0/#all/1a17739e265580de))
 - SS27 pending matters Mill-Tex: price question closed (Kriss accepted the revised Atohi/Alpha prices 2026-11-18). Mill-Tex owes confirmation of batch 1 (35 colourways, 2,870 pcs, 11 Dec), a delivery date for the velour styles, and PPS ETDs ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49))
-- Lisama - Updated production plan: Livid owes a response to Lisama's counter-proposal on quantities and dates ([thread](https://mail.google.com/mail/u/0/#all/1a1587987e8a23d6))
-- AFONSO: SS27 missing fabric Woolbuylic (Deliberate) — Kriss answered 2026-11-17 (reduced quantities, MO-SS27-16 sent); Afonso to follow the MO breakdown and report final quantities ([thread](https://mail.google.com/mail/u/0/#all/1a1d4e9f8e03de43))
 
 # Links
 - Organization: [Tex-Challenge, Lda](kb://livid/organizations/suppliers/tex-challenge.md)
