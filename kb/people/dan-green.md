@@ -23,6 +23,7 @@ Since at least 2024-04 (statements of account). Glass Onion invoices Livid Retai
 English, "Hello Dan"/"Hello Jen", polite and apologetic; explains delays and gives a concrete pay date. Longer, formal note when proposing a payment plan.
 
 # History
+- 2026-12-02: Closed, no mail since 2026-11-18: Glass Onion Vintage
 - 2026-11-18: Kriss thanked Dan for accepting the plan and promised every effort to pay earlier than the plan ([thread](https://mail.google.com/mail/u/0/#all/1a15dde9fb991748))
 - 2026-11-16: Dan accepted the payment plan (GBP 16,016.00 by 4 Dec, GBP 12,593.46 by 23 Dec) and asked for earlier payment wherever possible (their warehouse move).
 - 2026-11-13: Kriss apologised for being behind again and proposed a payment plan: GBP 16,016.00 by 4 Dec and GBP 12,593.46 by 23 Dec. Glass Onion had chased on 3 and 11 Nov.
@@ -36,7 +37,7 @@ English, "Hello Dan"/"Hello Jen", polite and apologetic; explains delays and giv
 - 2025-03-24: "Credit card payments" thread (from subject).
 
 # Open threads
-- Glass Onion Vintage - Statement and payment links — plan accepted 2026-11-16; Kriss to pay GBP 16,016.00 by 4 Dec and GBP 12,593.46 by 23 Dec, earlier if possible ([thread](https://mail.google.com/mail/u/0/#all/1a15dde9fb991748))
+- None.
 
 # Links
 - Organization: [Glass Onion Vintage Limited](kb://livid/organizations/suppliers/glass-onion-vintage.md)

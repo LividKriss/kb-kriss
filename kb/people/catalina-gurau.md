@@ -23,6 +23,7 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-12-02: Closed, no mail since 2026-11-18: Label order TRO-00007 · Siluete
 - 2026-11-26: Siluete shipped five MO-SS27-10 samples with tracking and invoice; she asked when invoices 128, 137 and 139 will be paid; Kriss forwarded to the PowerOffice inbox ([thread](https://mail.google.com/mail/u/0/#all/1a21767ca11794c9))
 - 2026-12-01: Christopher told her the MO-SS27-10 samples were received, measured and passed to design; comments expected in a couple of days ([thread](https://mail.google.com/mail/u/0/#all/1a21767ca11794c9))
 - 2026-12-01: SR-SS27-111: she expects about 25 pcs of Gardener Pant Black Stripe (stripe alignment raises consumption) and asked for the new size breakdown; Christopher asked Kriss to send it (25 Black Stripe, 20 Slosh Linen Flax) ([thread](https://mail.google.com/mail/u/0/#all/1a230701c0d4c5f5))
@@ -61,7 +62,6 @@ English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands techni
 - FW26 Production Booking — Fuller Chino quantities agreed 2026-11-18 (Navy 200, Khaki 230). Livid owes the updated MO (MO-0019 must go back to draft before sizes can change) and an answer on which sizes may be reduced if fabric falls short ([thread](https://mail.google.com/mail/u/0/#all/19f4728d6467edf1))
 - MO-SS27-10 prices — Catalina (2026-11-18) rejects the counter-proposal: accessory cost EUR 2.50 is on top of the prices Kriss called agreed. Livid owes a revised answer; order not yet locked ([thread](https://mail.google.com/mail/u/0/#all/1a0ee4cffb383fc5))
 - Livid — SS27 Production — Transparency/QR Code — Siluete — labels for Fuller Chino and Solace Chino ship 27 November; Christopher owes the tracking number ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399))
-- Label order TRO-00007 · Siluete — Catalina asks for the invoice for TRO-00007 (2026/7170 sent by Christopher is for TRP-00007); Livid owes the right invoice. Her earlier request for the invoice for 65.5 m of Somelos fabric may also still be open. Kriss asked Passamar for it on 2026-11-18 (see Mafalda Queiros). ([thread](https://mail.google.com/mail/u/0/#all/1a13b69cae495069))
 
 # Links
 - Organization: [Siluete Prod](kb://livid/organizations/manufacturers/siluete-prod.md)

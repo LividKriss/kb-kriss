@@ -24,6 +24,9 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - Christopher chases Kriss on pending supplier payments (short reminders); Kriss replies with the action taken.
 
 # History
+- 2026-12-02: Closed, no mail since 2026-11-18: Retur av Tarvas
+- 2026-12-02: Closed, no mail since 2026-11-18: Solace zip fly (Lisama)
+- 2026-12-02: Closed, no mail since 2026-11-18: Label order TRO-00007
 - 2026-12-01: Christopher forwarded W-31279-1 (Oslo store approved it in error and lacks Blake Black size M; support asked whether to cancel and tell the customer) and asked whether Loom got a function for this after case W-31077. Kriss owes an answer ([thread](https://mail.google.com/mail/u/0/#all/1a2315c2cb84b67a)).
 - 2026-12-01: Closed, no mail since 2026-11-17: Purchase Order — PO-00147
 - 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval
@@ -55,10 +58,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 
 # Open threads
 - Gorgias "A note to quality control" — how to create customer return labels now; Kriss/Arnt owe the answer (draft to support ready) ([thread](https://mail.google.com/mail/u/0/#all/1a1cf144aa900a5a))
-- Retur av Tarvas — 3 packed boxes of Tarvas shoes to be returned; Ole Eivind answered 11-18 what was agreed on return freight; Kriss still owes Christopher how to ship (Loom or Webshipper the old way) and a view on his Loom-return idea ([thread](https://mail.google.com/mail/u/0/#all/1a1d4721e6f07e8b))
 - Threadflow Fixes — Kriss's 11-18 status sent (see History). Still open: Eplehuset shirt needs SS27 prices; thread and belt loops from Lisama on hold; Inventory on the same shipment as samples waits for a Loom change; Threadflow2 planning session proposed to Kriss ([thread](https://mail.google.com/mail/u/0/#all/1a10bdb9fb8a4dd4))
-- Solace zip fly (Lisama) — Christopher to include the fly-construction issue in his sample comment ([thread](https://mail.google.com/mail/u/0/#all/1a1ee5a534af0540))
-- Label order TRO-00007 — the 2026/7170 invoice he sent Siluete is for TRP-00007; email to Mafalda (Passamar, Christopher cc) asking for an invoice or proforma drafted 11-18, awaiting Kriss's send ([thread](https://mail.google.com/mail/u/0/#all/1a13b69cae495069))
 
 # Links
 - Organization: Livid (colleague).
