@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-02
+
+- **Update** Email sort (cloud 2026-12-02 06:47): 1 ✓ SINCE = last sort 15:47 Oslo 01.12 minus 12 h (`after:2026/12/01`, a superset) · 2 ✓ S1 first page 50 (est. 97), S3 18, S2 9 · 3 ✓ Urgent 2 (Manteco PO-00168 PI 1353 short EUR 261.54, Google Workspace payment declined), Payments 3 (Nilorn SREI028718, Diemme via Ole Eivind, Kowa A1929/A1930 third chase), Action 1 (Skatteetaten letter Livid Retail), FYI 1 (Loom re-route W-31288), Noise 7 · 4 ✓ no task triggers · 5 ✓ Invoice 4 (Elis, 3 e-conomic); customs mails already filed · 6 ✓ thread state 6 lines · 7 ✓ S2 0 · S3 0 · 8 ✓. Already-labelled S1 threads not re-read (no S1 page 2 fetched; first page summary only). Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
+
 ## 2026-12-01
 - **Update** Email sort (cloud 2026-12-01 15:47): 1 ✓ SINCE = 17:47 UTC 30.11 (`after:2026/11/30` used, a superset) · 2 ✓ S1 first page 50 (est. 225, no token returned), S3 first page 50 (est. 77), S2 first page 50 (est. 48); gaps closed through step 7 · 3 ✓ Urgent 4 (Cervotessile lining Tompkin top urgent; Google Cloud suspension warning, billing past due; Google Workspace payment failure), Reply 10 (Tompkins production, Oxer rent, Denim People, Siluete plan, Bergen store, DHT, Standard Agency terms, Christopher W-31279, Kapitalrunde, Bring quote), Action 7 (eSign proforma MO-SS27-05, Digipost, 3 Altinn, Fazile MVA, Webshipper), Payments 3 (AutoStore, Diemme, Red Wing); archived FYI 22, Noise 22, HR 2 · 4 ✓ no new task triggers (PrintCollect none) · 5 ✓ Invoice 4 (Elis, 3 e-conomic), Docs 2 (Bring, Red Wing); Quickship not a voucher; customs mails already filed · 6 ✓ thread state 24 lines · 7 ✓ S2 0 · S3 0 · 8 ✓. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 
