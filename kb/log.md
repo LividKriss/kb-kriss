@@ -2,6 +2,7 @@
 
 ## 2026-12-02
 
+- **Update** Mac agent 13:41: forwarded 0; to Ole Eivind 0; filed 1 customs (LJAS, DHL import declaration). Nothing left for the brief.
 - **Update** Mac agent 10:32: forwarded 0; to Ole Eivind 0; filed 1 customs (LJAS, UPS import declaration). Left for the brief: Cofacrédit collection letter for Le Parfumeur (Livid Retail AS; collection notice, not checked against PowerOffice), Kopibutikken Bergen reminder 13628 and Nilorn reminder SREI028718 (reminders, invoice in PowerOffice unchecked), TexCon scan from Standard Agency (scan unreadable here, not a voucher). Diemme letter is a statement.
 - **Update** 4 Person notes: moved 6 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 - **Update** Morning brief 2026-12-02 (Claude Code scheduled run, Opus 5.5), presented: Email sort 06:47 ✓, Email KB sync ✓, Mac agent OK, no [STOP-SENDING]. Sort check: S2 3 · S3 4 (Kopibutikken reminder → Payments, UPS import → Customs, Japan Blue → FYI, Siri Hansen unreadable). PrintCollect clean (21240 = LO-0106, 21250 = LO-0108). Closed: Japan Blue PO-00180 task (SH-00191 delivered, SH-00192 in transit). PowerOffice payments check failed (Chrome disconnected). Thread state 20 lines. Nothing sent, forwarded or deleted.
