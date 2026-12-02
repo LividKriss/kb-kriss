@@ -49,6 +49,7 @@ Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), oft
 - 2026-04-14: Ole set a handling routine for goods after shoots, after a stained silk shirt was sent to Ecru (Seoul).
 
 # Open threads
+- Fwd: DIEMME outstanding payment Livid Retail: forwarded 2026-12-01; see Diemme History ([thread](https://mail.google.com/mail/u/0/#all/1a230c8c6bb07632))
 - SKU-endring APT Black Stripe på SS27-ordre: waiting for Ole's view on sending SSENSE an updated order confirmation (sent 2026-11-30)
 - Fwd: Betalingspåminnelse fra Telemark Ullfilt AS, faktura 1877 — reminder forwarded 2026-11-17 to Kriss and the invoice mailbox; Kriss to check and pay ([thread](https://mail.google.com/mail/u/0/#all/1a1e9720a23232b3))
 - Fwd: Förfallen Faktura Welcome — Welcome (Jonathan Werner, Operations; agent Martin at be-bold in cc) demands immediate payment of Camper invoices 44865, 45516 and 45944 and a payment confirmation; Ole asks Kriss whether he has made contact ([thread](https://mail.google.com/mail/u/0/#all/1a110a50976a1919))

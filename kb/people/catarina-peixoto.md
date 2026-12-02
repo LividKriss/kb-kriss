@@ -23,6 +23,8 @@ Since 2023-10 (wash comments, SS24 PO). One of Livid's main day-to-day contacts 
 English. "Hello Catarina," then clear step-by-step explanations of portal features with files attached; signs "Best / Kristoffer". Replies to all: Emanuel Fertuzinhos, Paulo Teixeira (Tex-Challenge), Christopher Stangeby, Charlie Selvig, Jens Olav Dankertsen, sometimes Hugo. She opens with "Dear Kristoffer, hi" and uses either of her two addresses.
 
 # History
+- 2026-11-30: She sent two boxes to Livid (SMS pieces; PP protos and PPS). Only 9 of the 10 November SMS went, as Tori Japan Dive was still at the laundry ([thread](https://mail.google.com/mail/u/0/#all/1a1599a2ecd822bd))
+- 2026-11-30: Christopher told her FW27 SMS will use the new Panama Trimmings leather patches (85x60 mm) instead of those in the 19 Oct overviews; Lisama will place them on samples not yet cut; UPS tracking given 12-01, due 12-02 ([thread](https://mail.google.com/mail/u/0/#all/1a22c3ff5985cc0c))
 - 2026-12-01: Closed, no mail since 2026-11-17: Lisama — Updated production plan
 - 2026-11-26: Closed, no mail since 2026-11-12: Pending matters for Lisama ??
 - 2026-11-25: Closed, no mail since 2026-11-11: Shrinkage samples measurements — SS27 production
@@ -46,6 +48,7 @@ English. "Hello Catarina," then clear step-by-step explanations of portal featur
 - 2025-10-23: SS26 Bulk 2 (PO-00795): care label file, S3178/AK1 composition corrected to 99% cotton 1% PU; barcodes sent 2025-11-10.
 
 # Open threads
+- FW27 SMS: Christopher asked 2026-11-30 for confirmation that the December batch (16 pcs) and January batch (13 pcs) are on track; no answer visible; Tori Japan Dive outstanding ([thread](https://mail.google.com/mail/u/0/#all/1a1599a2ecd822bd))
 - None.
 
 # Links

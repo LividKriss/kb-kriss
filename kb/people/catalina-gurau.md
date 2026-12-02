@@ -23,6 +23,12 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-11-26: Siluete shipped five MO-SS27-10 samples with tracking and invoice; she asked when invoices 128, 137 and 139 will be paid; Kriss forwarded to the PowerOffice inbox ([thread](https://mail.google.com/mail/u/0/#all/1a21767ca11794c9))
+- 2026-12-01: Christopher told her the MO-SS27-10 samples were received, measured and passed to design; comments expected in a couple of days ([thread](https://mail.google.com/mail/u/0/#all/1a21767ca11794c9))
+- 2026-12-01: SR-SS27-111: she expects about 25 pcs of Gardener Pant Black Stripe (stripe alignment raises consumption) and asked for the new size breakdown; Christopher asked Kriss to send it (25 Black Stripe, 20 Slosh Linen Flax) ([thread](https://mail.google.com/mail/u/0/#all/1a230701c0d4c5f5))
+- 2026-12-01: SS27 plan: she can give production dates only once Livid approves production for last week's samples; production OK for Fuller, Solace and Adrift ([thread](https://mail.google.com/mail/u/0/#all/1a12fc6a9456f240))
+- 2026-12-01: Barcode layout test for MO-0019: Siluete made a 40x20 mm sticker in-house; Christopher approved the size and asked to centre text and barcode ([thread](https://mail.google.com/mail/u/0/#all/1a0a02ce2074d1dc)).
+- 2026-12-01: Catalina asked what style the 3 m ODA25315 col. 3 (Japan Blue, SH-00192, air, DHL) is for; Christopher answered Adrift Trouser FW27 sampling and asked her to set the fabric aside for the FW27 SMS ([thread](https://mail.google.com/mail/u/0/#all/1a230d61676d0bd9)).
 - 2026-12-01: Closed, no mail since 2026-11-17: New comments from Livid!
 - 2026-11-25: Closed, no mail since 2026-11-11: Production plan SS27
 - 2026-11-18: Catalina disputed Kriss's MO-SS27-10 counter-proposal: the prices he called agreed leave out the accessory cost (zippers, pocket bag, thread) of EUR 2.50, which she adds to every style; she listed her per-style prices and said her surcharge structure (x2 below 100 pcs per style, +50% for 100 to 200 pcs) applies. She asked Livid to go through the prices again.
@@ -48,6 +54,10 @@ English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands techni
 - 2024-06-17 – 2025-03: First contact about shirt production, then chino production discussions (from subjects).
 
 # Open threads
+- SS27 production plan: Siluete waits for Livid's production approval before giving dates (thread live again after 11-25 auto-close) ([thread](https://mail.google.com/mail/u/0/#all/1a12fc6a9456f240))
+- MO-SS27-10 samples: Livid owes comments after the fitting; payment of invoices 128/137/139 asked 2026-11-26 ([thread](https://mail.google.com/mail/u/0/#all/1a21767ca11794c9))
+- SR-SS27-111: Kriss to send the new size breakdown (Gardener Pant Black Stripe 25, Slosh Linen Flax 20) ([thread](https://mail.google.com/mail/u/0/#all/1a230701c0d4c5f5))
+- MO-0019 barcode sticker: waiting for Siluete to centre the barcode, then Christopher approves (2026-12-01) ([thread](https://mail.google.com/mail/u/0/#all/1a0a02ce2074d1dc))
 - FW26 Production Booking — Fuller Chino quantities agreed 2026-11-18 (Navy 200, Khaki 230). Livid owes the updated MO (MO-0019 must go back to draft before sizes can change) and an answer on which sizes may be reduced if fabric falls short ([thread](https://mail.google.com/mail/u/0/#all/19f4728d6467edf1))
 - MO-SS27-10 prices — Catalina (2026-11-18) rejects the counter-proposal: accessory cost EUR 2.50 is on top of the prices Kriss called agreed. Livid owes a revised answer; order not yet locked ([thread](https://mail.google.com/mail/u/0/#all/1a0ee4cffb383fc5))
 - Livid — SS27 Production — Transparency/QR Code — Siluete — labels for Fuller Chino and Solace Chino ship 27 November; Christopher owes the tracking number ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399))

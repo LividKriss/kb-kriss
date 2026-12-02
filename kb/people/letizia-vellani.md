@@ -23,6 +23,7 @@ Supplier contact since 2023-10 (leather patches with the new logo). Since 2026 s
 English, "Hello Letizia," short and direct; escalates with one-line nudges ("Please revert urgently", "Any news please"). Copies Christopher and operations@livid.no.
 
 # History
+- 2026-11-05: Cadica opening a UPS claim for the missing PO-00153 patches and putting the quantities back into production; 2026-11-04 Kriss had told her patches were missing in two of 3 boxes ([thread](https://mail.google.com/mail/u/0/#all/1a090356ec5c0a81))
 - 2026-11-27: Closed, no mail since 2026-11-13: Request for Quotation — PO-00153
 - 2026-11-12: Cadica: new production of the missing PO-00153 patches (300 V3 Grey, 600 V2 Havana) ready 2026-11-30. Lisama is waiting for them.
 - 2026-10-27: Lisama received and checked the reshipped PO-00153 goods; all matched the packing list except two lines. Kriss raised it, and Letizia is checking (2026-10-28).
@@ -37,6 +38,7 @@ English, "Hello Letizia," short and direct; escalates with one-line nudges ("Ple
 - 2023-10 to 2023-11: New logo leather patches, confirmation for production (from subjects).
 
 # Open threads
+- PO-00153 missing patches (300 V3 Grey, 600 V2 Havana): planned ready 11-30; Christopher asked 2026-12-01 for confirmation and tracking to Lisama; no reply yet ([thread](https://mail.google.com/mail/u/0/#all/1a090356ec5c0a81))
 - None.
 
 # Links

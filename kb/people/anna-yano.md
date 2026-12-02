@@ -23,6 +23,7 @@ Kowa supplies fabrics (stock-service articles) for Livid's samples and bulk. The
 English. Opens with "Hello Annie," and signs "Best, Kristoffer" or with his signature only. Short and practical. He usually copies Christopher Stangeby, operations@livid.no and Omori. When a payment is late he apologises briefly and gives the payment date.
 
 # History
+- 2026-12-02: Omori (Kowa) chased a third time and asked for the payment date immediately (Nego Docs A1929/A1930, due 2026-11-09) ([thread](https://mail.google.com/mail/u/0/#all/1a133e520d5eea01)).
 - 2026-11-19: Omori replied that Kowa's finance department requires payment on the due date, the invoices are now 10 days overdue, and asked for the exact payment date.
 - 2026-11-18: Kriss answered Omori: production delays have hit Livid's cash flow; he asked for two more weeks and promised to clear A1929 and A1930 in week 49 (30 Nov - 4 Dec).
 - 2026-11-18: Omori chased again (A1929/A1930, due 2026-11-09) and asked when payment will be made.

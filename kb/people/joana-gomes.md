@@ -23,6 +23,8 @@ Fabric orders for Livid's SS27 production, since 2026-06 in this file. POs are s
 English. "Hello Joana," / "Hello Fernanda,", short and direct, signs "Best, Kristoffer". Copies Christopher Stangeby and Fernanda, and sometimes Jens Olav and Paulo Teixeira (Tex-Challenge).
 
 # History
+- 2026-11-26: Christopher sent PO-00182 (FW27 sample meters, 13 styles, 295 m, requested ETD 26 Nov); destination Afonso for now, split Afonso/Stork to be confirmed; asked for price and ETD per article.
+- 2026-12-01: Christopher chased PO-00182: no confirmation of receipt, prices or ETD yet.
 - 2026-11-20: Closed, no mail since 2026-11-06: Purchase Order — PO-00139
 - 2026-10-06: Woolbuylic (OC 66248) confirmed for week 47; planning will try for week 45.
 - 2026-10-02: Applied Kriss's updated delivery split for Forsee 8 and Canico (PO-00139 revised).
@@ -34,6 +36,7 @@ English. "Hello Joana," / "Hello Fernanda,", short and direct, signs "Best, Kris
 - 2026-06-24: Confirmed Somelos's SS27 prices in Livid's price review.
 
 # Open threads
+- PO-00182: Somelos owes receipt confirmation, prices and ETD per article (chased 2026-12-01) ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c))
 - None.
 
 # Links

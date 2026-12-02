@@ -32,7 +32,6 @@ Internal mail is in Norwegian: "Hei Charlie," or "Hei dere,". It is short and pr
 - 2026-11-17: Closed, no mail since 2026-10-20: Atoho og Alpha SS27
 - 2026-11-17: Closed, no mail since 2026-10-20: Bellanza kommentering
 - 2026-11-17: Closed, no mail since 2026-11-02: Buttonholes
-- 2026-11-17: Closed, no mail since 2026-10-20: Frances
 - 2026-11-16: Charlie asked Kriss to claim the whole Aiden production (all variants, up to +3 cm too big) ([thread](https://mail.google.com/mail/u/0/#all/1a1e4f3862e62ba8))
 - 2026-11-16: Charlie proposed that no bulk is shipped before an approved full size set plus shipment samples (after errors from Stork and Texgoios) and asked Kriss to email Paulo and all suppliers ([thread](https://mail.google.com/mail/u/0/#all/1a1e4fc6544e6e38))
 - 2026-11-10: Charlie looped Kriss into the Springair Lora dispute (style cancelled after ordering; 30% deposit paid). Springair suggests Livid takes the goods and pays when sold or writes them off; Charlie says the skirt is transparent and a lining will not help ([thread](https://mail.google.com/mail/u/0/#all/1a1c54f1d80e6526))
@@ -48,6 +47,7 @@ Internal mail is in Norwegian: "Hei Charlie," or "Hei dere,". It is short and pr
 - 2026-03-30: Charlie flagged weak women's sales since New Year in the weekly report, which led to a deeper review.
 
 # Open threads
+- Sample available stock + col card (Chinese supplier, sampling programme): Satin Blazer prices received 2026-11-30; Charlie will return with comments; supplier asked 12-01 for TPs of the other styles ([thread](https://mail.google.com/mail/u/0/#all/1a1a63475f0be13b)). TODO(cfo): supplier name for the wool/satin/velvet sampling programme
 - Mail correspondence style Lora: 2026-11-23 Kriss checked the books (nothing paid or reserved on Lora) and decided to cancel; his reply to Maria was sent 23.11 15:59 (cc Gustaf, Charlie, Christopher). 25.11 Gustaf (Petter Korseth) asked to ship Lora with the other goods on open account; underskirt sample ready this week ([thread](https://mail.google.com/mail/u/0/#all/1a1c54f1d80e6526))
 - Ny prosedyre mot feilproduksjon — agreed 2026-11-17 (QC report where PPS approved, size set where not, tolerances in Threadflow); Kriss to take it up with Paulo and send the supplier mail ([thread](https://mail.google.com/mail/u/0/#all/1a1e4fc6544e6e38))
 

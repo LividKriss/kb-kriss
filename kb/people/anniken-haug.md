@@ -23,9 +23,11 @@ Only one thread (2026-05). Kriss cc'd her when confirming the temporary rent pay
 Follows the category voice. (Norwegian; only cc'd so far.)
 
 # History
+- 2026-12-01: Anniken Haug (Director Market and Leasing, Oxer) proposed a Teams meeting on outstanding rent and common costs, Thursday 14:00, or asked whether Kriss is in Kabelgata that day. Kriss owes an answer ([thread](https://mail.google.com/mail/u/0/#all/1a1ceb141f3f0e70)).
 - 2026-05-21: Cc'd on Kriss's acceptance of rent due at month end for May–Nov 2026 (common costs still prepaid).
 
 # Open threads
+- Meeting on outstanding rent: Kriss owes an answer to her 2026-12-01 proposal ([thread](https://mail.google.com/mail/u/0/#all/1a1ceb141f3f0e70))
 - None.
 
 # Links

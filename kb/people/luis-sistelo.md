@@ -23,6 +23,7 @@ Kriss deals with him on money (payments, statements, import VAT and clearance co
 English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always copies Paulo Teixeira and Ana Costa. Kriss is brief and firm when disputing costs, e.g. on the point that Norway is outside the EU.
 
 # History
+- 2026-12-01: Kriss asked whether Hayes and Fir are in production; no answer as of 12-02. 2026-11-19: Kriss said Hayes Wide Suitpant Black (80 pcs) and Fir Black Cady (100 pcs) can go ahead; blazers and matching suit trousers are delayed because of budget; asked whether very long payment terms on the delayed items could keep everything in one production ([thread](https://mail.google.com/mail/u/0/#all/1a1ef19933ceccfd)).
 - 2026-11-30: Closed, no mail since 2026-11-16: DIA EXEMPLAR: Account statement
 - 2026-11-26: Closed, no mail since 2026-11-12: Dia SS27 productio nplan
 - 2026-11-26: Closed, no mail since 2026-11-12: LIVID — UPS

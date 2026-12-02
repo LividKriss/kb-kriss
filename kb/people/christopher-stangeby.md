@@ -24,6 +24,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - Christopher chases Kriss on pending supplier payments (short reminders); Kriss replies with the action taken.
 
 # History
+- 2026-12-01: Christopher forwarded W-31279-1 (Oslo store approved it in error and lacks Blake Black size M; support asked whether to cancel and tell the customer) and asked whether Loom got a function for this after case W-31077. Kriss owes an answer ([thread](https://mail.google.com/mail/u/0/#all/1a2315c2cb84b67a)).
 - 2026-12-01: Closed, no mail since 2026-11-17: Purchase Order — PO-00147
 - 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval
 - 2026-11-20: Closed, no mail since 2026-11-06: Prices and lead time Eplehuset
