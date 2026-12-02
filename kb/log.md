@@ -2,6 +2,7 @@
 
 ## 2026-12-02
 
+- **Update** Afternoon sweep 02.12 (Claude Code scheduled run, 16:00, Opus 5.5), presented: no 15:47 Email sort entry in the local log; S2 5 · S3 5 (4 arrived after 15:47: Rangel auto-replies ×3 and SameSystem → Noise, archived; Nokas receipt → `AI/Invoice`; Siri Hansen 20.10 still unclassified). PrintCollect: 21278 and 21282 new, no Loom order, dry runs clean (21240 = LO-0106, 21250 = LO-0108). Morning brief not yet answered. 12 rows presented, thread state 12 lines. Nothing sent, forwarded, archived beyond Noise, or changed in any system.
 - **Update** Mac agent 13:41: forwarded 0; to Ole Eivind 0; filed 1 customs (LJAS, DHL import declaration). Nothing left for the brief.
 - **Update** Mac agent 10:32: forwarded 0; to Ole Eivind 0; filed 1 customs (LJAS, UPS import declaration). Left for the brief: Cofacrédit collection letter for Le Parfumeur (Livid Retail AS; collection notice, not checked against PowerOffice), Kopibutikken Bergen reminder 13628 and Nilorn reminder SREI028718 (reminders, invoice in PowerOffice unchecked), TexCon scan from Standard Agency (scan unreadable here, not a voucher). Diemme letter is a statement.
 - **Update** 4 Person notes: moved 6 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
