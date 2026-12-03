@@ -64,6 +64,9 @@ English:
 - Doesn't argue with a customer's complaint: every complaint in the sample gets an apology, an explanation and a concrete remedy.
 
 # Examples
+Kriss, 2026-12-03 (Eplehuset uniform order change): no apology for a delay when the delay was on the customer's side; just confirm what is done.
+> Det går fint. Jeg har lagt inn 2 stk t-skjorte i 2XL i stedet for skjorten, og ordren er sendt til lageret i dag.
+
 Restock reply to a Norwegian stockist (Norwegian):
 > Hei <Name>,
 >

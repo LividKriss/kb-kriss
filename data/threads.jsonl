@@ -320,7 +320,6 @@
 {"ask": "invoice 2026110401 reminder", "at": "2026-11-26T05:48:42+00:00", "by": "daily-run", "conf": "L", "grounds": "needs PowerOffice check; duplicate of billing@navapi thread 1a211ef79f85f0f0", "kind": "payment-reminder", "label": "Payments", "state": "new 26.11", "thread": "1a212fb492f0212a", "who": "Arnt fwd NAVAPI"}
 {"ask": "invoice 2026110401 reminder", "at": "2026-11-26T05:48:42+00:00", "by": "daily-run", "conf": "L", "grounds": "needs PowerOffice check", "kind": "payment-reminder", "label": "Payments", "state": "new 26.11", "thread": "1a211ef79f85f0f0", "who": "NAVAPI billing"}
 {"ask": "Webshipper issue W-31104 (Livid Stavanger)", "at": "2026-11-26T05:48:42+00:00", "by": "daily-run", "conf": "L", "grounds": "needs Loom check", "kind": "loom-webshipper", "label": "Action", "state": "new 26.11", "thread": "1a2125fd2b42c691", "who": "Loom"}
-{"at": "2026-11-26T08:09:52+01:00", "closed": true, "thread": "--help"}
 {"at": "2026-11-26T08:10:00+01:00", "closed": true, "thread": "1a1e3724e8480362"}
 {"at": "2026-11-26T08:10:00+01:00", "closed": true, "thread": "1a1e40fed9fa07ae"}
 {"at": "2026-11-26T08:10:00+01:00", "closed": true, "thread": "1a1f8f9f55c9638d"}
@@ -723,3 +722,10 @@
 {"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a23178cc4873a65"}
 {"at": "2026-12-03T10:48:57+01:00", "closed": true, "thread": "1a2367f8361ce146"}
 {"at": "2026-12-03T10:48:57+01:00", "closed": true, "thread": "1a236fb9f9eac51b"}
+{"at": "2026-12-03T12:32:49+01:00", "closed": true, "thread": "tf:1deb1cb5-fe8d-4a36-9d39-e4f10ba610d9"}
+{"at": "2026-12-03T12:32:49+01:00", "closed": true, "thread": "tf:412ad8e0-f690-4aca-b281-54a70cf9a9f0"}
+{"at": "2026-12-03T12:32:49+01:00", "closed": true, "thread": "tf:1b04f26d-29de-4357-aeca-2ad83f451f3e"}
+{"at": "2026-12-03T12:32:49+01:00", "closed": true, "thread": "tf:0c8fff16-bb52-4213-b637-0a950855d13d"}
+{"at": "2026-12-03T12:32:49+01:00", "closed": true, "thread": "tf:8035fe85-9833-4f73-8e2a-b5061137eb5a"}
+{"at": "2026-12-03T12:32:49+01:00", "closed": true, "thread": "tf:72a4c799-171d-480d-8abd-a5298f207d07"}
+{"at": "2026-12-03T12:32:49+01:00", "closed": true, "thread": "tf:6dc82c88-4a3d-4eba-890e-97310a2b1a9d"}
