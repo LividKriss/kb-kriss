@@ -706,3 +706,20 @@
 {"ask": "TF: edit task after published", "at": "2026-12-03T10:22:01+01:00", "by": "tf-run 03.12", "due": "2026-12-08", "kind": "tf-dev", "thread": "tf:95eb0167-8c0a-4ac8-b2b7-13773272d653", "who": "Christopher Stangeby"}
 {"ask": "Pay Cervotessile 2609250", "at": "2026-12-03T10:22:01+01:00", "by": "tf-run 03.12", "conf": "H", "due": "2026-12-01", "grounds": "sent 01.12", "kind": "tf-assigned", "rec": "complete task", "state": "Kriss sent receipt to Cervotessile 01.12 07:50", "thread": "tf:1b04f26d-29de-4357-aeca-2ad83f451f3e", "who": "Christopher Stangeby"}
 {"ask": "Pay Kowa 46325-A/B", "at": "2026-12-03T10:25:19+01:00", "by": "tf-run 03.12", "conf": "L", "due": "2026-12-02", "grounds": "hard block: money; unverified", "kind": "tf-assigned", "rec": "decide pay date, reply Omori", "state": "Kowa chased 3rd time 02.12; payment not verified (task names 46325-A/B, mail A1929/A1930)", "thread": "tf:6dc82c88-4a3d-4eba-890e-97310a2b1a9d", "who": "Christopher Stangeby"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a21d000dc5b7654"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "19d71117bea687e9"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a21cecd7fe0415f"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a21ce18fc21934d"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a20c4ecb22059d6"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a235f7cd78ba3be"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a231cd1e018451b"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a23091eb58c6543"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a236fc70023f271"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a2305354c42e898"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a235cec1c3b8c14"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a23247084f225ba"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a231b09c5c509f4"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a23178cf8ab136b"}
+{"at": "2026-12-03T10:47:20+01:00", "closed": true, "thread": "1a23178cc4873a65"}
+{"at": "2026-12-03T10:48:57+01:00", "closed": true, "thread": "1a2367f8361ce146"}
+{"at": "2026-12-03T10:48:57+01:00", "closed": true, "thread": "1a236fb9f9eac51b"}
