@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-03
+
+- **Update** Email sort (cloud 2026-12-03 06:47): 1 ✓ SINCE = last sort 06:47 Oslo 02.12 minus 12 h (`after:2026/12/01`, a superset; the 15:47 run on 02.12 left no entry) · 2 ✓ S1 first page 50 (est. 186; labelled threads not re-read), S3 15, S2 12 · 3 ✓ Urgent 1 (Lisama: Solace sample needs Kriss's approval), Reply 2 (Modo return of credited jeans via Standard Agency, HK Consulting web bank), Payments 2 (Ringstad Transport reminder, Somelos chaser on payment plan); archived FYI 5 (Dia Exemplar thanks, Union rent plan confirmed for 21.12, Japan Blue PO-00180, Rangel auto-reply, one more via Dia), Noise 5 · 4 ✓ no task triggers · 5 ✓ Invoice 1 (Google Workspace); customs mails already labelled · 6 ✓ thread state 5 lines, 2 closed · 7 ✓ S2 0 · S3 0 · 8 ✓. HK Consulting thread not read (oversized). Nothing sent, forwarded or deleted. Pushed to the session branch, not `main` (session rule). Model: Sonnet 5.5.
+
 ## 2026-12-02
 
 - **Update** Afternoon sweep 02.12 (Claude Code scheduled run, 16:00, Opus 5.5), presented: no 15:47 Email sort entry in the local log; S2 5 · S3 5 (4 arrived after 15:47: Rangel auto-replies ×3 and SameSystem → Noise, archived; Nokas receipt → `AI/Invoice`; Siri Hansen 20.10 still unclassified). PrintCollect: 21278 and 21282 new, no Loom order, dry runs clean (21240 = LO-0106, 21250 = LO-0108). Morning brief not yet answered. 12 rows presented, thread state 12 lines. Nothing sent, forwarded, archived beyond Noise, or changed in any system.
