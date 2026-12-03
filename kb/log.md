@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+- **Update** Afternoon sweep 2026-12-03 (Claude Code scheduled run, 16:20): no 03.12 15:47 Email sort entry in the local log; sort check S2 5 · S3 3 (Margit/SMN, Arnt store moves, Kriss's own "M", Panama Trimmings, old Siri Hansen), not labelled, presented here; no [STOP-SENDING]; Mac agent OK (last run 15:00). PrintCollect clean (21278 = LO-0111, 21282 = LO-0112). Threadflow: no new manual tasks since the morning; status board timed out, blockers not re-checked. 13 rows presented, 12 thread-state lines. Inbox 74. Nothing sent, forwarded, archived or changed in any system.
 - **Update** `data/decisions.jsonl`: Siluete MO-SS27-10 prices accepted by the CFO (changed: no recommendation given). Drafts to Siluete (confirmation) and Jens Olav (price report, 200 pcs per style) created, not sent. Source: CFO chat 2026-12-03.
 - **Update** `people/catalina-gurau.md` open thread: MO-SS27-10 price dispute status (offer 19.11, rejected 24.11, Kaylan dyeing 03.12). Source: Gmail.
 - **Update** Siluete SR-SS27-111 reply redrafted with the updated MO-SS27-10 PDF attached (with sizes, from Threadflow); the version without the attachment was deleted. Source: CFO chat 2026-12-03.
