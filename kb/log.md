@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+- **Update** `data/decisions.jsonl`: Siluete MO-SS27-10 prices accepted by the CFO (changed: no recommendation given). Drafts to Siluete (confirmation) and Jens Olav (price report, 200 pcs per style) created, not sent. Source: CFO chat 2026-12-03.
 - **Update** `people/catalina-gurau.md` open thread: MO-SS27-10 price dispute status (offer 19.11, rejected 24.11, Kaylan dyeing 03.12). Source: Gmail.
 - **Update** Siluete SR-SS27-111 reply redrafted with the updated MO-SS27-10 PDF attached (with sizes, from Threadflow); the version without the attachment was deleted. Source: CFO chat 2026-12-03.
 - **Update** Older Siluete Gardener size-breakdown draft (r7125399157092670764, SR-SS27-111 thread) deleted on Kriss's word; the 13:08 draft with the updated MO-SS27-10 is the one to send. Source: CFO chat 2026-12-03.
