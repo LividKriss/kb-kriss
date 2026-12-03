@@ -729,3 +729,9 @@
 {"at": "2026-12-03T12:32:49+01:00", "closed": true, "thread": "tf:8035fe85-9833-4f73-8e2a-b5061137eb5a"}
 {"at": "2026-12-03T12:32:49+01:00", "closed": true, "thread": "tf:72a4c799-171d-480d-8abd-a5298f207d07"}
 {"at": "2026-12-03T12:32:49+01:00", "closed": true, "thread": "tf:6dc82c88-4a3d-4eba-890e-97310a2b1a9d"}
+{"at": "2026-12-03T13:04:06+01:00", "conf": "H", "grounds": "PowerOffice supplier 20345 balance 0, read 03.12", "rec": "complete task: paid 27.10 (PowerOffice voucher 14849); tell Christopher (draft)", "state": "paid 27.10", "thread": "tf:eb33e846-55ba-488a-847d-793997e85b0e"}
+{"at": "2026-12-03T13:04:06+01:00", "conf": "M", "grounds": "PowerOffice supplier 20347 balance 0, 000520 absent", "rec": "wait for Christopher to forward 000520", "state": "draft to Christopher 03.12", "thread": "tf:c2649c71-9f59-4909-bafe-fd47c12cdcdd"}
+{"at": "2026-12-03T13:04:06+01:00", "conf": "H", "grounds": "Threadflow PO-00183 requested", "rec": "complete task: PO-00183 sent 03.12", "state": "PO-00183 sent", "thread": "tf:ddb8ee20-9a42-4d41-bd28-18049b1eec24"}
+{"at": "2026-12-03T13:04:06+01:00", "conf": "L", "rec": "later (Kriss 03.12)", "state": "waiting", "thread": "tf:9af7283e-e691-43ce-bc17-3b608394a70f"}
+{"at": "2026-12-03T13:04:06+01:00", "conf": "L", "rec": "later (Kriss 03.12)", "state": "waiting", "thread": "tf:3c13e36c-9302-4571-a013-5f5e3b07c280"}
+{"at": "2026-12-03T13:04:06+01:00", "conf": "L", "rec": "later (Kriss 03.12)", "state": "waiting", "thread": "tf:f516dab4-ed0f-4329-a5e3-39afce191e7a"}

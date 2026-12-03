@@ -2,6 +2,7 @@
 
 ## 2026-12-03
 
+- **Update** `data/decisions.jsonl`, `data/threads.jsonl`: 11 decisions from Kriss's answers 03.12 (Rogna, Japan Blue later; Passamar PO-00183; Neil trunks; Mill-Tex batch; Afonso shortfall; Korseth; Metalbottoni; Inkmann paid 27.10; Siluete) and 6 task states. Source: CFO chat 2026-12-03.
 - **Update** Threadflow task run 03.12, Kriss's answers: 7 tasks completed in Threadflow with a comment (Huzhou PI/deposit, Huzhou order sheet, Cervotessile 2609250, Dia MO-0011, Lisama SS27, Emmetex, Kowa); drafts for Cervotessile+Huzhou lining, Mill-Tex PPS ETDs and SS27 dates (plan Excel attached), Siluete Gardener size breakdown; Siluete invoice 128 forwarded to PowerOffice (Jeans). 12 decisions in the ledger, 7 `tf:` lines closed; 2 stray `--help` lines removed from threads.jsonl. Source: CFO chat 2026-12-03.
 
 - **Update** Sent after approval 03.12: reply to Eplehuset Oslo City (customer order confirmation, send-after-approval, eplehuset.no, https://mail.google.com/mail/u/0/#all/1a23721a03878a8b); reply to UPS export desk with consignee contact and CI-0192 (carrier exception, send-after-approval, ups.com, https://mail.google.com/mail/u/0/#all/1a23ad0b72c4c0b9, now AI/Waiting). Voice example added to `voice/wholesale-customer.md` (no apology when the delay was the customer's).
