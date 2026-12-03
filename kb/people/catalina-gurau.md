@@ -57,7 +57,7 @@ English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands techni
 # Open threads
 - SS27 production plan: Siluete waits for Livid's production approval before giving dates (thread live again after 11-25 auto-close) ([thread](https://mail.google.com/mail/u/0/#all/1a12fc6a9456f240))
 - MO-SS27-10 samples: Livid owes comments after the fitting; payment of invoices 128/137/139 asked 2026-11-26 ([thread](https://mail.google.com/mail/u/0/#all/1a21767ca11794c9))
-- SR-SS27-111: Kriss to send the new size breakdown (Gardener Pant Black Stripe 25, Slosh Linen Flax 20) ([thread](https://mail.google.com/mail/u/0/#all/1a230701c0d4c5f5))
+- SR-SS27-111: MO-SS27-10 amended 03.12 (Black Stripe 25: S4 M8 L6 XL5 2XL2; Flax 20: S4 M5 L5 XL4 2XL2); reply drafted 03.12 for Kriss to send ([thread](https://mail.google.com/mail/u/0/#all/1a230701c0d4c5f5))
 - MO-0019 barcode sticker: waiting for Siluete to centre the barcode, then Christopher approves (2026-12-01) ([thread](https://mail.google.com/mail/u/0/#all/1a0a02ce2074d1dc))
 - FW26 Production Booking — Fuller Chino quantities agreed 2026-11-18 (Navy 200, Khaki 230). Livid owes the updated MO (MO-0019 must go back to draft before sizes can change) and an answer on which sizes may be reduced if fabric falls short ([thread](https://mail.google.com/mail/u/0/#all/19f4728d6467edf1))
 - MO-SS27-10 prices — Catalina (2026-11-18) rejects the counter-proposal: accessory cost EUR 2.50 is on top of the prices Kriss called agreed. Livid owes a revised answer; order not yet locked ([thread](https://mail.google.com/mail/u/0/#all/1a0ee4cffb383fc5))
