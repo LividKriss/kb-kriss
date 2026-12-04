@@ -19,6 +19,9 @@ Daily working contact: about 2,100 threads in 3 years, 117 with Kriss replying i
 # How Kriss communicates with them
 Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), often with no greeting. Longer mails start "Hei ole," or "Hei dere,". When Kriss writes in English to the wholesale customers and vintage suppliers Ole manages, he copies Ole.
 # History
+- 2026-12-03: Kriss asked him to set the Neil trunks SS27 size distribution (250 Black, 250 Grey) in the purchase planner in Loom; he asked whether it can wait until tomorrow ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f6b8fefc0)).
+- 2026-12-03: Brødrene Johannessen warranty claim: Ole decided Livid credits it ([thread](https://mail.google.com/mail/u/0/#all/1a23c2b989103792)).
+- 2026-12-03: His sample shipment to a UK stylist missed the UPS pickup after the Loom fulfilment failed; asked for a simpler way to make sample labels. Kriss replied he would look at the Loom errors and that no-charge shipments (KS) exist for this ([thread](https://mail.google.com/mail/u/0/#all/1a235cec1c3b8c14)).
 - 2026-12-02: Closed, no mail since 2026-11-18: Glass Onion Vintage
 - 2026-11-30: Kriss's assistant (approved) emailed Ole that APT Black Stripe was moved from duplicate SKU LIV-M-PT-BLCK-STRP to LIV-M-PT-BLCK-RPPL on LO-0020 SSENSE, LO-0004 Bogart and LO-0005 Jekta, and asked whether SSENSE needs an updated order confirmation
 - 2026-11-30: Closed, no mail since 2026-11-16: Invoice Burberry Scarves

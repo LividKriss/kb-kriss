@@ -24,6 +24,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - Christopher chases Kriss on pending supplier payments (short reminders); Kriss replies with the action taken.
 
 # History
+- 2026-12-03: Kriss asked him to forward the Metalbottoni "EXPIRED INVOICE" email and unpaid invoices; told him the Inkmann invoice was paid 27.10 ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f99edee25)).
 - 2026-12-02: Closed, no mail since 2026-11-18: Retur av Tarvas
 - 2026-12-02: Closed, no mail since 2026-11-18: Solace zip fly (Lisama)
 - 2026-12-02: Closed, no mail since 2026-11-18: Label order TRO-00007

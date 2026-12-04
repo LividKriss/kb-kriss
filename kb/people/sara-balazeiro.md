@@ -23,6 +23,7 @@ Kriss's commercial contact at Rangel. She sends quotes (QSIOPO…) for each new 
 English. Opens with "Hello,", is short and direct, and questions prices plainly ("This can't be right?"). He copies the whole Rangel team (João, Rodrigo, Fábio, Pedro Lerias).
 
 # History
+- 2026-12-03: Answered the CFO's 3PL enquiry and added Rita Rocha (Business Development) to handle it ([thread](https://mail.google.com/mail/u/0/#all/1a23743450b85621)).
 - 2026-11-17: Closed, no mail since 2026-10-21: Japan Blue Shipment
 - 2026-11-17: Closed, no mail since 2026-10-08: RE: NEW BK: S/KUROKI
 - 2026-10-20: Replied to Kriss's chaser on the pending Japan Blue shipment that Fábio was checking.

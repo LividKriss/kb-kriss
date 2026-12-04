@@ -23,6 +23,8 @@ Kriss and Paulo work on season production (SS27 now, FW26 deliveries, FW27 sampl
 English. "Hello Paulo," / "Hope you are well.", signed "Best / Kristoffer" or with the signature block only. Direct and short. He chases with one-liners ("Did you see the above…"). He copies Christopher Stangeby, and usually Charlie Selvig and Jens Olav Dankertsen, on production matters.
 
 # History
+- 2026-11-23: Relayed Mill-Tex's report that the Richmond QR labels were short; Livid reordered at Nilörn, shipped 2026-12-03 ([thread](https://mail.google.com/mail/u/0/#all/1a209405576eb196)).
+- 2026-12-03: Kriss chased Mill-Tex (Sandra and Paulo) again for PPS ETDs and production dates; no answer yet ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49)).
 - 2026-12-01: Closed, no mail since 2026-11-17: Lisama
 - 2026-12-01: Closed, no mail since 2026-11-17: AFONSO: SS27 missing fabric Woolbuylic (Deliberate)
 - 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval (Stork)

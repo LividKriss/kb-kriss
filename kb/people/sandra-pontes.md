@@ -20,6 +20,7 @@ Since 2023-10 (first thread in the index); 62 threads, heaviest around season or
 # How Kriss communicates with them
 English, "Hello Sandra," + "Hope you are well.", short, signs "Kristoffer". Usually copies Paulo Teixeira and Christopher Stangeby. Chases with one-line follow-ups ("Could you please advice?"). In disputes he writes to Paulo, firm and formal, with Sandra on cc.
 # History
+- 2026-12-03: Kriss chased her and Paulo again for 1st PPS ETDs and SS27 production dates ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49)).
 - 2026-11-20: Closed, no mail since 2026-11-06: Prices and lead time Eplehuset: Paulo quoted on 2026-10-21. Kriss owes a go-ahead after checking wit
 - 2026-11-17: Closed, no mail since 2026-10-08: FW: RECLAMAÇÕES PROD LIVID AW26
 - 2026-10-21: Eplehuset uniform restock (100 tees + 100 zip cardigans). Paulo quoted prices and a best delivery date of 2027-01-29 (see the organization doc).

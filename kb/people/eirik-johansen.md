@@ -23,6 +23,7 @@ Restocks of core denim (Fuller, Miko, Barnes, Kai) plus shirts and tees. First t
 Norwegian, "Hei Eirik,", short. Attaches the order confirmation (OC) and says what can't be delivered and when it is expected. Copies Morten Solberg Anfinsen (Standard Agency) on restock OCs. Signs "Kristoffer"; Eirik calls him "Kris".
 
 # History
+- 2026-12-03: Eirik asked Kriss to research a March return for which Retro never received a credit note ([thread](https://mail.google.com/mail/u/0/#all/1a23b0b5a9cac958)).
 - 2026-08-10: Restock OC SO-28616 sent; Fuller/Miko Indigo Dusk delayed to mid/end September; Barnes Dawn 34/32 gathered from Livid stores, so three separate deliveries.
 - 2026-06-08: Restock OC SO-27169; Miko/Fuller Indigo Dusk low until early August; Barnes Bone was a seasonal wash and is discontinued.
 - 2026-05-18: Restock OC SO-26796 (incl. a Taelon he had asked for); Indigo Dusk restock delayed by a late container.

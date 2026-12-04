@@ -23,6 +23,8 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-12-03: Confirmed receipt of QR labels shipped 26.11 but reported labels for Solace Chino Japan Beige Drill (61 pcs) missing ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399)).
+- 2026-12-03: Kriss asked her for a copy of invoice 137 ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6fbfa6f821)).
 - 2026-12-02: Closed, no mail since 2026-11-18: Label order TRO-00007 · Siluete
 - 2026-11-26: Siluete shipped five MO-SS27-10 samples with tracking and invoice; she asked when invoices 128, 137 and 139 will be paid; Kriss forwarded to the PowerOffice inbox ([thread](https://mail.google.com/mail/u/0/#all/1a21767ca11794c9))
 - 2026-12-01: Christopher told her the MO-SS27-10 samples were received, measured and passed to design; comments expected in a couple of days ([thread](https://mail.google.com/mail/u/0/#all/1a21767ca11794c9))

@@ -25,6 +25,7 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 - Product and sample questions go to Christopher. Kriss handles payments, POs and portal questions.
 
 # History
+- 2026-12-03: Kriss asked her for the Springair SS27 shipment-sample ETD and whether Springair can ship part of the order direct to a wholesale customer in South Korea; she will ask Springair and come back ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
 - 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval
 - 2026-11-27: Closed, no mail since 2026-11-13: Tompkins — PPS comments
 - 2026-11-17: Closed, no mail since 2026-10-26: FW: Production plan SS27 for approval — Livid/Bellanza
