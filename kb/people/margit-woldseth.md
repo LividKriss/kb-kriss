@@ -23,6 +23,7 @@ Kriss is her main contact at Livid for the overdraft facility (kassakreditt), th
 Norwegian. "Hei Margit," usually followed by "Håper alt er bra.", signed "Kristoffer". For status updates and credit requests he writes long, structured emails with sections and attachments. Otherwise he sends short one-liners. He copies Jens Olav Dankertsen on status and credit matters, and Terje Berg and Liv Grethe Holten on formal applications. When reporting is late he apologises and gives a concrete delivery time.
 
 # History
+- 2026-12-04: Kriss replied that about NOK 2 M is confirmed, with room to go higher; about NOK 0.4 M of it comes in January to March, not December; the old collection cases are cleared. A follow-up draft (cc Jens Olav) asks whether the bank wants a rangeringserklæring, whether subordination behind the bank is enough or behind all debt, and whether the loans count as equity-like ([thread](https://mail.google.com/mail/u/0/#all/1a20c81cc0040031)).
 - 2026-12-03: Margit asked how much the owners are ready to pay in before the new year ([thread](https://mail.google.com/mail/u/0/#all/1a20c81cc0040031)).
 - 2026-11-27: Kriss sent a status: tentative interest about NOK 2 M, aiming for 3 M; bank to match with a long-term loan and instalment holiday for 2027 ([thread](https://mail.google.com/mail/u/0/#all/1a20c81cc0040031)).
 - 2026-12-03: Margit said she cannot open a new case on Livid until the bank's "external remarks" are removed; Kriss replied he'd check at once ([thread](https://mail.google.com/mail/u/0/#all/1a23b4824a9709cf)).
