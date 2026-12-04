@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- **Update** Mac agent 13:35: forwarded 1 voucher to PowerOffice (Nilorn INVP0273373 → Livid Jeans AS); labelled `AI/Task` (T2) with a `[Doc]` draft. RTM freight waybill (not a voucher) skipped. Nothing filed.
 - **Update** Mac agent 09:25: forwarded 2 vouchers to PowerOffice (Cervotessile 026959 → Livid Jeans AS; Stø AS BankAxept → Livid Retail AS). Lampo proformas (Unipessoal) and older AI/Docs threads left for the brief. Nothing filed.
 - **Update** 4 Person notes: moved 5 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 - **Update** Payments check 04.12 (PowerOffice, read-only, after the brief): Emmetex E-546 EUR 104.13 paid 17.11 (voucher 15705); Chimi 490825 NOK 6,667.20 and 493926 NOK 34,445.70 open since 31.07/13.08; Somelos open EUR 22,616.40 (11 invoices); Nilorn EUR 1,915.62 (12, all overdue); Cervotessile 026959, Metalbottoni 000520, Siluete 128/137 not yet in the ledger (forwarded, may sit in drafts); Siluete 139 paid 30.11; Cadica balance 0 in Livid Jeans AS (Cadica's statement is to Livid Jeans Unipessoal Lda); Lampo not a supplier yet. Source: PowerOffice Go 04.12.
