@@ -19,6 +19,8 @@ Daily working contact: about 2,100 threads in 3 years, 117 with Kriss replying i
 # How Kriss communicates with them
 Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), often with no greeting. Longer mails start "Hei ole," or "Hei dere,". When Kriss writes in English to the wholesale customers and vintage suppliers Ole manages, he copies Ole.
 # History
+- 2026-12-04: Closed, no mail since 2026-11-19: Feillevering, Norda
+- 2026-12-04: Closed, no mail since 2026-11-20: Camperlab payment plan / overdue reminder
 - 2026-12-03: Kriss asked him to set the Neil trunks SS27 size distribution (250 Black, 250 Grey) in the purchase planner in Loom; he asked whether it can wait until tomorrow ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f6b8fefc0)).
 - 2026-12-03: Brødrene Johannessen warranty claim: Ole decided Livid credits it ([thread](https://mail.google.com/mail/u/0/#all/1a23c2b989103792)).
 - 2026-12-03: His sample shipment to a UK stylist missed the UPS pickup after the Loom fulfilment failed; asked for a simpler way to make sample labels. Kriss replied he would look at the Loom errors and that no-charge shipments (KS) exist for this ([thread](https://mail.google.com/mail/u/0/#all/1a235cec1c3b8c14)).
@@ -58,8 +60,6 @@ Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), oft
 - Fwd: Betalingspåminnelse fra Telemark Ullfilt AS, faktura 1877 — reminder forwarded 2026-11-17 to Kriss and the invoice mailbox; Kriss to check and pay ([thread](https://mail.google.com/mail/u/0/#all/1a1e9720a23232b3))
 - Fwd: Förfallen Faktura Welcome — Welcome (Jonathan Werner, Operations; agent Martin at be-bold in cc) demands immediate payment of Camper invoices 44865, 45516 and 45944 and a payment confirmation; Ole asks Kriss whether he has made contact ([thread](https://mail.google.com/mail/u/0/#all/1a110a50976a1919))
 - Livid x Park Mall SS27 — customer takes replacement hoodies and cancels the Deka knits (11-19); Kriss may need to cancel/adjust the Deka order and the open second-shipment proforma ([thread](https://mail.google.com/mail/u/0/#all/19ff53ca42975db8))
-- Feillevering, Norda — Ole asked Blender Agency for a return of 2 wrong pairs and a credit note for 2 missing; Tobias Andersson to follow up, Kriss may need to book the credit note ([thread](https://mail.google.com/mail/u/0/#all/1a1eec908dbb79ef))
-- Camperlab payment plan / overdue reminder — Camperlab's first reminder (11-17, EUR 4,005, equal to the two invoices in Kriss's 11-13 plan) forwarded by Ole; no answer from Camper to the plan seen; Camperlab goes direct to Camper, not Welcome ([thread](https://mail.google.com/mail/u/0/#all/1a1ee93f5bb27af2), [thread](https://mail.google.com/mail/u/0/#all/1a1ee58e34dcb240))
 - Nye fraktrutiner — Ole and Thea gave input 11-18; walkthrough with Kriss still to be held before the rules start ([thread](https://mail.google.com/mail/u/0/#all/1a1e4a651b522c4c))
 
 # Links
