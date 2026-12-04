@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- **Update** `people/margit-woldseth.md`: follow-up draft on subordination dropped by Kriss 04.12.
 - **Update** `people/margit-woldseth.md` History: Kriss's 04.12 status (about 2 M confirmed, 0.4 M Jan–Mar) and the follow-up draft on rangeringserklæring and subordination. Source: Gmail 1a20c81cc0040031.
 - **Update** System auto-send #3 (invoice-routing 7c), level auto-send, recipient domain hkconsulting.pt, 2 emails: Cadicagroup 26VFI-007512 (https://mail.google.com/mail/u/0/#all/1a2415d65861e5ef) and 26VFI-008520 (https://mail.google.com/mail/u/0/#all/1a2415d7dc46cf23), PDF only, auto-sent disclaimer; sent as new messages, not forwards, to keep the quoted Cadica thread out. Ordered by Kriss in bilagsmottak chat 04.12 after posting.
 - **Update** Siluete MO-SS27-10 price confirmation (729 pcs, EUR 27,646, Kaylan EUR 39.00 incl. dyeing) sent by Kriss himself 04.12; thread closed as waiting; Threadflow task "Answer Siluete on Kaylan Shorts dyeing charge" completed with a comment. Source: CFO chat 04.12.
