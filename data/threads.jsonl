@@ -776,3 +776,10 @@
 {"ask": "Pay Cadica to release PO-00153 patches", "at": "2026-12-04T08:35:39+01:00", "by": "brief 04.12", "conf": "L", "due": "2026-12-04", "grounds": "TF task 04.12; ledger not checked", "kind": "tf-assigned", "rec": "ask Cadica for the pending list before paying", "thread": "tf:ded4c062", "who": "Christopher Stangeby"}
 {"ask": "Confirm Emmetex E-546 paid", "at": "2026-12-04T08:35:39+01:00", "by": "brief 04.12", "conf": "L", "due": "2026-12-07", "grounds": "approved 17.11; PO check not run", "kind": "tf-assigned", "rec": "check ledger, then answer", "thread": "tf:1d429946", "who": "Christopher Stangeby"}
 {"ask": "Siluete Kaylan dyeing +EUR 3.50 (EUR 39.00/pc)", "at": "2026-12-04T08:35:39+01:00", "by": "brief 04.12", "conf": "L", "due": "2026-12-07", "grounds": "MO-SS27-10", "kind": "tf-assigned", "rec": "your decision", "thread": "tf:c8f7d9c7", "who": "Christopher Stangeby"}
+{"at": "2026-12-04T08:52:17+01:00", "closed": true, "thread": "1a23fdce398b199a"}
+{"at": "2026-12-04T08:52:17+01:00", "closed": true, "thread": "1a23cd369cc34942"}
+{"at": "2026-12-04T08:52:17+01:00", "closed": true, "thread": "1a235f7cd78ba3be"}
+{"at": "2026-12-04T08:52:17+01:00", "closed": true, "thread": "1a21b6df079b16d0"}
+{"at": "2026-12-04T08:55:36+01:00", "closed": true, "thread": "tf:eb33e846-55ba-488a-847d-793997e85b0e"}
+{"at": "2026-12-04T08:55:36+01:00", "closed": true, "thread": "tf:ddb8ee20-9a42-4d41-bd28-18049b1eec24"}
+{"at": "2026-12-04T08:55:36+01:00", "closed": true, "thread": "tf:2430a289-81f0-4688-a405-2ecdd2083285"}
