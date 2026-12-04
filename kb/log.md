@@ -1,6 +1,7 @@
 # Change log
 
 ## 2026-12-04
+- **Update** Email sort (cloud 2026-12-04 15:47): 1 ✓ SINCE = last sort 06:47 minus 12 h (`after:2026/12/03`) · 2 ✓ S1/S3 first page 50 (est. 72; 13 left after first pass), S2 33 · 3 ✓ Urgent 2 (Cervotessile lining request, Baa Japan trademark refusal), Reply 7 (Ole Eivind x2, Charlie gift card, Bluemens INV 26-2400, Siluete SR-FW26-129, Christopher Lampo sampling), Payments 3 (Rangel overdue statement, Quickship, Glass Onion statement); archived FYI 23, Waiting 8, Noise 22 · 4 ✓ no task triggers except Lisama invoice 1498 (T4 candidate, AI/Task) · 5 ✓ Invoice 9 (Lightspeed x2, Renovasjonen, NAVAPI, Lisama 1498, Siluete 137, Metalbottoni, Bluemens, Fastspring), Docs 1 (Lisama measurement records), Customs 1 (UPS Utførsel, archived) · 6 ✓ thread state 11 lines · 7 ✓ S2 0 · S3 0 after second pass (13 more labelled) · 8 ✓. Several threads classified from metadata only (SR-FW26-129, Glass Onion, Bluemens). Nothing sent, forwarded or deleted. Pushed to the session branch, not `main` (session rule). Model: Sonnet 5.5.
 
 - **Update** `people/margit-woldseth.md`: follow-up draft on subordination dropped by Kriss 04.12.
 - **Update** `people/margit-woldseth.md` History: Kriss's 04.12 status (about 2 M confirmed, 0.4 M Jan–Mar) and the follow-up draft on rangeringserklæring and subordination. Source: Gmail 1a20c81cc0040031.
