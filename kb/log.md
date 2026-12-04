@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- **Update** Brief 04.12 follow-up (CFO chat): CPO-0011 (Celine Aaneland, 3 lines, NOK 9,800) cancelled in the Loom UI (the Loom connector's cancel_order answered "order not found" for this consumer pre-order); Jens reply redrafted to Jens + Bryn Aarflot (Stine); Gardener (11), Chimi (17) and Lampo (14) closed as answered by Kriss; auditor (13) kept, draft waits; 03.12 Siluete MO-SS27-10 price confirmation (with agreed-prices MO PDF, 729 pcs, EUR 27,646) found unsent. Source: CFO chat 04.12.
 - **Update** Mac agent 13:35: forwarded 1 voucher to PowerOffice (Nilorn INVP0273373 → Livid Jeans AS); labelled `AI/Task` (T2) with a `[Doc]` draft. RTM freight waybill (not a voucher) skipped. Nothing filed.
 - **Update** Mac agent 09:25: forwarded 2 vouchers to PowerOffice (Cervotessile 026959 → Livid Jeans AS; Stø AS BankAxept → Livid Retail AS). Lampo proformas (Unipessoal) and older AI/Docs threads left for the brief. Nothing filed.
 - **Update** 4 Person notes: moved 5 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
