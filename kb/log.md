@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-04
+
+- **Update** Email sort (cloud 2026-12-04 06:47): 1 ✓ SINCE = last sort 03.12 06:47 minus 12 h (`after:2026/12/02`; the epoch form returned nothing) · 2 ✓ S1 first page 50 of est. 169 (labelled threads not re-read, later pages not paged), S3 27, S2 21 · 3 ✓ Urgent 2 (Cervotessile lining invoice 026959, trademark Japan refusal via Bryn Aarflot), Reply 3 (Gardener Pant, Banyan capital round NOK 100K, SMN bank question), Action 1 (Skatteetaten MVA letter); archived Noise 12, FYI 5, Waiting 2 (Springair, Rangel 3PL) · 4 ✓ no task triggers · 5 ✓ Invoice 2 (Cervotessile, Passamar), Docs 1 (Lisama measurement records); no customs mail · 6 ✓ thread state 8 lines · 7 ✓ S2 0 · S3 0 · 8 ✓. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
+
 ## 2026-12-03
 
 - **Update** Afternoon sweep 2026-12-03 (Claude Code scheduled run, 16:20): no 03.12 15:47 Email sort entry in the local log; sort check S2 5 · S3 3 (Margit/SMN, Arnt store moves, Kriss's own "M", Panama Trimmings, old Siri Hansen), not labelled, presented here; no [STOP-SENDING]; Mac agent OK (last run 15:00). PrintCollect clean (21278 = LO-0111, 21282 = LO-0112). Threadflow: no new manual tasks since the morning; status board timed out, blockers not re-checked. 13 rows presented, 12 thread-state lines. Inbox 74. Nothing sent, forwarded, archived or changed in any system.
