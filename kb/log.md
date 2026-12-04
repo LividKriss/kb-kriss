@@ -2,6 +2,7 @@
 
 ## 2026-12-04
 
+- **Update** Mac agent run 17:41: 0 forwarded, 0 to Ole Eivind, 1 customs file filed (UPS, entity LJAS), 0 left for the brief.
 - **Update** Afternoon sweep 2026-12-04 (scheduled, unattended): no 15:47 Email sort entry in the local log; sort check S2 4 / S3 3 → classified here (Replit Noise archived, Oxer Payments, Lisama FYI; Siri Hansen Oct thread left). No [STOP-SENDING]; Mac agent OK (last run 15:38); bs due 0; PrintCollect clean. 13 rows presented, 9 thread-state lines; Oxer rent plan written to livid-kb. Nothing sent, forwarded or closed; waits for Kriss's answers. Inbox 77.
 - **Update** `people/margit-woldseth.md`: follow-up draft on subordination dropped by Kriss 04.12.
 - **Update** `people/margit-woldseth.md` History: Kriss's 04.12 status (about 2 M confirmed, 0.4 M Jan–Mar) and the follow-up draft on rangeringserklæring and subordination. Source: Gmail 1a20c81cc0040031.
