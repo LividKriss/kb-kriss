@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-05
+
+- **Update** Mac agent run 01:06: 0 forwarded, 0 to Ole Eivind, 0 customs filed, 0 left for the brief. One new mail since last run (internal weekly report, no document). Gmail hit the per-minute quota; retried.
+
 ## 2026-12-04
 
 - **Update** Mac agent run 18:45: 0 forwarded, 0 to Ole Eivind, 1 customs file filed (UPS, entity LJAS), 0 left for the brief. Gmail hit the per-minute quota; retried.
