@@ -2,6 +2,7 @@
 
 ## 2026-12-05
 
+- **Update** Mac agent run 10:26: 2 forwarded (Renovasjonen Næring → Livid Retail AS; Lisama 1498 → Livid Jeans AS, `[Doc]` draft written, thread kept `AI/Task`), 0 to Ole Eivind, 0 customs filed. Left for the brief 4: Glass Onion HQ826/HQ827 (payment-reference receipts, not invoices), AutoStore 100656 (Channels not recorded, possible EHF), Cofacredit follow-up letter for Le Parfumeur invoices (Livid Retail AS, via Ole Eivind; invoices probably already in PowerOffice), Tibber (private, not forwarded). Navapi reminder not forwarded (already forwarded 26.11); Passamar GT 2026/926 is a delivery note, label `AI/Invoice` removed.
 - **Update** Mac agent run 01:06: 0 forwarded, 0 to Ole Eivind, 0 customs filed, 0 left for the brief. One new mail since last run (internal weekly report, no document). Gmail hit the per-minute quota; retried.
 
 ## 2026-12-04
