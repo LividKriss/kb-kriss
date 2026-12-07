@@ -45,12 +45,12 @@ types:
     review_every: 180d
   Rule:
     template: templates/rule.md
-    folders: [email]
+    folders: [email, desk]
     required: [applies_to]            # a category, a list, `all`, or a kb:// / bundle path
     review_every: 90d
   Process:
     template: templates/process.md
-    folders: [email]
+    folders: [email, desk]
     required: [autonomy]
     review_every: 90d
   Area:

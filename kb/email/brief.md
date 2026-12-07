@@ -19,6 +19,8 @@ Part B of the [daily run](/email/daily-run.md), and the afternoon sweep (part D:
 
 **Language and length:** English, short. **At most 20 numbered items** in total; what does not fit goes on the *Still open* line. Numbers run through the whole brief, so "ok 3, 7" is unambiguous. Each item links its Gmail thread. Grounds are short references (`KB: urgency.md (draft)` · `TF: SH-00180 exists` · `prec: 2× close` · `sent 18.11`), never prose.
 
+**Need** (Kriss, 2026-12-07): every numbered item carries a *need*: *Reply* (they wrote and expect an answer), *To do* (something to do outside email: pay, log in, read, decide), *Follow up* (Kriss wrote last; waiting on them, with a nudge date), *Close* (FYI or already handled). The need follows the item's label: Reply/Urgent → Reply; Action/Task/Invoice/Payments → To do; Waiting → Follow up; FYI/Noise/handled → Close. The brief pane filters on it (`need` in the pane's data file).
+
 **Layout, in this order (leave out empty sections):**
 
 0. **Status line**: did part A run, any `[STOP-SENDING]` draft, and whether the PowerOffice payments check is still running (its results are added when they come; the brief never waits for it).

@@ -16,6 +16,10 @@ foundations:
     owner: kriss
     tier: personal
     description: Kriss's ongoing responsibilities and projects.
+  desk:
+    owner: kriss
+    tier: personal
+    description: Kriss's Desk — his tasks and deadlines, how the calendar is used, and the dashboard that shows what to do today and this week (added with Kriss's approval, 2026-12-07).
   notes:
     owner: kriss
     tier: personal
