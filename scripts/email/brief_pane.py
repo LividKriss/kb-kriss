@@ -26,10 +26,15 @@ Input (written by the brief chat; every field optional unless named):
                    "thread": Gmail thread id or "tf:<task id>", "who": str, "ask": str, "rec": str,
                    "conf": "H"|"M"|"L", "grounds": str, "why": str (why not High / KB gap),
                    "draft": draft id, "send": true when the recommendation is to send that draft,
-                   "extra": str (task blocks, price control, as plain text), "hr": true}],
+                   "extra": str (task blocks, price control, as plain text), "hr": true,
+                   "area": one of AREAS below (the item's category; the pane groups by it when set),
+                   "urgent": true when it needs Kriss today (email/urgency.md), "urgent_why": str}],
    "still_open": [{"thread": id, "who": str, "what": str, "default": str}],
    "fyi":        [{"thread": id, "who": str, "what": str}],
    "rest":       [{"thread": id, "who": str, "what": str}]}
+
+AREAS (the pane's category tabs): production, logistics, wholesale, stores, internal, finance,
+authorities, systems, other. HR items always show under HR, whatever their area.
 
 Threads labelled AI/HR (or items with "hr": true) get no sender, ask or content: "HR matter" and the
 Gmail link only (daily-run.md step 3c). Quoted history is cut from each message; at most the last
@@ -45,8 +50,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gmail_auth import APP_DIR, gmail_service  # noqa: E402
-from gmail_tool import (attachments, body_text, headers, html_to_text, label_map,  # noqa: E402
-                        new_text, with_backoff)
+from gmail_tool import (addresses, attachments, body_text, headers, html_to_text,  # noqa: E402
+                        label_map, my_address, new_text, with_backoff)
 
 OUT_DIR = os.path.join(APP_DIR, "cache", "brief")
 OUT = os.path.join(OUT_DIR, "brief.json")
@@ -55,6 +60,19 @@ MAX_MSGS_LIST = 3     # per FYI / Rest / Still-open thread
 MAX_CHARS = 4000
 BLOCKS = ("high", "medium", "low", "payments", "waiting", "invoices", "stale", "kb")
 LINK = "https://mail.google.com/mail/u/0/#all/{}"
+AREAS = ("production", "logistics", "wholesale", "stores", "internal", "finance", "authorities", "systems", "other")
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+LIVID_KB = os.path.join(os.path.dirname(REPO), "livid-kb", "kb")
+
+# Preview only: a first guess at each thread's area from what the KBs already record (the
+# counterpart's Person note `category`, its Organization doc `kind`). The brief chat sets `area`
+# itself; this is not the category rule, which is still Kriss's to confirm.
+PREVIEW_AREA = {
+    "manufacturer": "production", "wholesale-customer": "wholesale", "customer": "wholesale",
+    "sales-agent": "wholesale", "3pl-client": "wholesale", "colleague": "internal",
+    "board-owner": "internal", "advisor": "authorities", "authority": "authorities",
+    "landlord": "stores",
+}
 
 
 def now() -> str:
@@ -80,9 +98,50 @@ def when(msg) -> str:
     return dt.datetime.fromtimestamp(int(msg["internalDate"]) / 1000).strftime("%a %d.%m %H:%M")
 
 
+def frontmatter(path: str) -> dict:
+    out = {}
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            if fh.readline().strip() != "---":
+                return out
+            for line in fh:
+                if line.strip() == "---":
+                    break
+                if ":" in line and not line.startswith(" "):
+                    k, v = line.split(":", 1)
+                    out[k.strip()] = v.strip()
+    except OSError:
+        pass
+    return out
+
+
+def listed(value: str) -> list:
+    return [x.strip().strip("'\"").lower() for x in value.strip("[]").split(",") if x.strip()]
+
+
+def counterpart_index() -> tuple[dict, dict]:
+    """email -> Person category (kb-kriss), domain -> Organization kind (livid-kb)."""
+    people, orgs = {}, {}
+    pdir = os.path.join(REPO, "kb", "people")
+    for name in os.listdir(pdir) if os.path.isdir(pdir) else []:
+        fm = frontmatter(os.path.join(pdir, name))
+        for e in listed(fm.get("emails", "")):
+            people[e] = fm.get("category", "")
+    odir = os.path.join(LIVID_KB, "organizations")
+    for root, _, files in os.walk(odir):
+        for name in files:
+            if not name.endswith(".md"):
+                continue
+            fm = frontmatter(os.path.join(root, name))
+            for d in listed(fm.get("email_domains", "")):
+                orgs[d] = fm.get("kind", "")
+    return people, orgs
+
+
 class Fetcher:
     def __init__(self):
         self.svc = gmail_service()
+        self.me = my_address(self.svc)
         self.hr_label = label_map(self.svc).get("AI/HR")
         self.drafts = {}  # message id -> draft id
         page = None
@@ -132,8 +191,29 @@ class Fetcher:
         return out
 
 
-def enrich(brief: dict) -> dict:
+def guess_area(item: dict, me: str, people: dict, orgs: dict) -> str:
+    """Preview only: the area the KBs suggest for the newest counterpart in the thread."""
+    if (item.get("kind") or "").startswith("tf-") or item.get("thread", "").startswith("tf:"):
+        return "production"
+    outside = False
+    for m in reversed(item.get("messages", [])):
+        for _, addr in addresses(m.get("from", ""), m.get("to", ""), m.get("cc", "")):
+            addr = addr.lower()
+            if addr == me:
+                continue
+            cat = people.get(addr) or orgs.get(addr.split("@")[-1], "")
+            area = PREVIEW_AREA.get(cat, "")
+            if area and area != "internal":
+                return area
+            if area != "internal":
+                outside = True  # someone outside the team the KBs can't place
+    # Internal only when everyone in the thread is a colleague.
+    return "other" if outside or not item.get("messages") else "internal"
+
+
+def enrich(brief: dict, preview: bool = False) -> dict:
     f = Fetcher()
+    people, orgs = counterpart_index() if preview else ({}, {})
     for it in brief.get("items", []):
         if it.get("block") not in BLOCKS:
             it["block"] = {"H": "high", "M": "medium"}.get(it.get("conf"), "low")
@@ -144,6 +224,11 @@ def enrich(brief: dict) -> dict:
             for k in ("who", "ask", "subject", "messages", "drafts"):
                 it.pop(k, None)
             it["who"] = "HR matter"
+        if preview and not it.get("area"):
+            it["area"] = guess_area(it, f.me, people, orgs)
+        if it.get("area") and it["area"] not in AREAS:
+            it["area"] = "other"
+        it.pop("kind", None)
     for key in ("still_open", "fyi", "rest", "closed"):
         for row in brief.get(key, []):
             tid = row.get("thread", "")
@@ -181,7 +266,8 @@ def from_ledger() -> dict:
     r = subprocess.run([sys.executable, ledger, "thread-get", "--open"], capture_output=True, text=True, check=True)
     rows = [json.loads(line) for line in r.stdout.splitlines() if line.strip()]
     order = {"H": 0, "M": 1, "L": 2}
-    rows.sort(key=lambda s: (order.get(s.get("conf"), 3), s.get("last_msg_at", "")))
+    urgent = lambda s: s.get("class") == "Urgent" or (s.get("label") or "").endswith("Urgent")  # noqa: E731
+    rows.sort(key=lambda s: (not urgent(s), order.get(s.get("conf"), 3), s.get("last_msg_at", "")))
     items = []
     for s in rows:
         label = (s.get("label") or "").replace("AI/", "")
@@ -192,7 +278,9 @@ def from_ledger() -> dict:
             "who": s.get("who", ""), "ask": s.get("ask", "") or s.get("state", ""),
             "rec": s.get("rec", ""), "conf": s.get("conf", "L"), "grounds": s.get("grounds", ""),
             "why": "" if s.get("conf") == "H" else ("needs a check" if s.get("conf") == "M" else "no recommendation yet"),
-            "draft": s.get("draft", ""), "hr": label == "HR",
+            "draft": s.get("draft", ""), "hr": label == "HR", "kind": s.get("kind", ""),
+            "urgent": label == "Urgent" or s.get("class") == "Urgent",
+            "urgent_why": s.get("deadline") or ("labelled AI/Urgent" if label == "Urgent" or s.get("class") == "Urgent" else ""),
         })
         if len(items) >= 25:
             break
@@ -222,7 +310,7 @@ def main():
             sys.exit(f"items without 'n': {missing}")
         save(enrich(brief))
     else:
-        save(enrich(from_ledger()), preview=True)
+        save(enrich(from_ledger(), preview=True), preview=True)
 
 
 if __name__ == "__main__":
