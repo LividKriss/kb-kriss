@@ -28,6 +28,7 @@ Input (written by the brief chat; every field optional unless named):
                    "draft": draft id, "send": true when the recommendation is to send that draft,
                    "extra": str (task blocks, price control, as plain text), "hr": true,
                    "area": one of AREAS below (the item's category; the pane groups by it when set),
+                   "need": one of NEEDS below (what Kriss has to do; the pane filters on it when set),
                    "urgent": true when it needs Kriss today (email/urgency.md), "urgent_why": str}],
    "still_open": [{"thread": id, "who": str, "what": str, "default": str}],
    "fyi":        [{"thread": id, "who": str, "what": str}],
@@ -35,6 +36,11 @@ Input (written by the brief chat; every field optional unless named):
 
 AREAS (the pane's category tabs): production, logistics, wholesale, stores, internal, finance,
 authorities, systems, other. HR items always show under HR, whatever their area.
+
+NEEDS (the pane's second filter): reply (they wrote, an answer is expected), todo (something to do
+outside email: pay, log in, read, decide), followup (Kriss wrote last; waiting on them), close
+(FYI or already handled; just confirm). This script adds "last_by" ("me" or "them") and "last_at"
+from the thread's newest message, so the pane can say who wrote last.
 
 Threads labelled AI/HR (or items with "hr": true) get no sender, ask or content: "HR matter" and the
 Gmail link only (daily-run.md step 3c). Quoted history is cut from each message; at most the last
@@ -73,6 +79,7 @@ PREVIEW_AREA = {
     "board-owner": "internal", "advisor": "authorities", "authority": "authorities",
     "landlord": "stores",
 }
+NEEDS = ("reply", "todo", "followup", "close")
 
 
 def now() -> str:
@@ -211,6 +218,24 @@ def guess_area(item: dict, me: str, people: dict, orgs: dict) -> str:
     return "other" if outside or not item.get("messages") else "internal"
 
 
+def guess_need(item: dict) -> str:
+    """Preview only: a first guess at what Kriss has to do, from the ledger label and kind, the
+    recommendation's first word and who wrote last. The brief chat sets `need` itself once the
+    brief format says so; this is not that rule."""
+    label = (item.get("label") or "").replace("AI/", "")
+    kind = (item.get("kind") or "").lower()
+    rec = (item.get("rec") or "").strip().lower()
+    if label in ("FYI", "Noise") or kind.startswith(("close", "fyi", "noise")) or rec.startswith(("close", "archive")):
+        return "close"
+    if label == "Waiting" or item.get("block") == "waiting":
+        return "followup"
+    if label in ("Action", "Task", "Invoice", "Payments") or item.get("block") == "payments" \
+            or any(w in kind for w in ("authority", "payment", "collection", "alert", "task")) \
+            or rec.startswith(("pay", "open altinn", "log in", "read", "file", "forward")):
+        return "todo"
+    return "followup" if item.get("last_by") == "me" else "reply"
+
+
 def enrich(brief: dict, preview: bool = False) -> dict:
     f = Fetcher()
     people, orgs = counterpart_index() if preview else ({}, {})
@@ -224,11 +249,20 @@ def enrich(brief: dict, preview: bool = False) -> dict:
             for k in ("who", "ask", "subject", "messages", "drafts"):
                 it.pop(k, None)
             it["who"] = "HR matter"
+        if it.get("messages"):
+            last = it["messages"][-1]
+            mine = any(a.lower() == f.me for _, a in addresses(last.get("from", "")))
+            it["last_by"], it["last_at"] = ("me" if mine else "them"), last.get("date", "")
         if preview and not it.get("area"):
             it["area"] = guess_area(it, f.me, people, orgs)
         if it.get("area") and it["area"] not in AREAS:
             it["area"] = "other"
+        if preview and not it.get("need") and not it.get("hr"):
+            it["need"] = guess_need(it)
+        if it.get("need") and it["need"] not in NEEDS:
+            it.pop("need")
         it.pop("kind", None)
+        it.pop("label", None)
     for key in ("still_open", "fyi", "rest", "closed"):
         for row in brief.get(key, []):
             tid = row.get("thread", "")
@@ -278,7 +312,7 @@ def from_ledger() -> dict:
             "who": s.get("who", ""), "ask": s.get("ask", "") or s.get("state", ""),
             "rec": s.get("rec", ""), "conf": s.get("conf", "L"), "grounds": s.get("grounds", ""),
             "why": "" if s.get("conf") == "H" else ("needs a check" if s.get("conf") == "M" else "no recommendation yet"),
-            "draft": s.get("draft", ""), "hr": label == "HR", "kind": s.get("kind", ""),
+            "draft": s.get("draft", ""), "hr": label == "HR", "kind": s.get("kind", ""), "label": label,
             "urgent": label == "Urgent" or s.get("class") == "Urgent",
             "urgent_why": s.get("deadline") or ("labelled AI/Urgent" if label == "Urgent" or s.get("class") == "Urgent" else ""),
         })
