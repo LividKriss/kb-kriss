@@ -2,6 +2,7 @@
 
 ## 2026-12-07
 
+- **Update** Email sort (cloud 2026-12-07 15:47): 1 ✓ SINCE = last sort 07.12 06:47 minus 12 h (`after:2026/12/06`, a superset) · 2 ✓ S1/S3 37 unlabelled threads (one page), S2 28 · 3 ✓ Urgent 1 (Cargo Linea chaser: 4 invoices to inkasso unless paid), Reply 11 (SKU 3PL meeting, Springair/Petter Korseth Korea address, Jens capital-round text, Martin Fossum, Charlie ×2, Lampo, Kowa, Denim People, Jenny Bellanza, Margit SMN), Action 4 (Skatteetaten ×2, Fazile MVA, Passamar label shortage TRO-00021); archived FYI 10, Noise 11 · 4 ✓ no task triggers · 5 ✓ Invoice 1 (Lampo sampling); no customs mail · 6 ✓ thread state 9 lines · 7 ✓ S2 0 · S3 0 · 8 ✓. Several threads classified from snippets only (Denim People, Kowa, Martin Fossum, Charlie, Lampo). Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 - **Creation** `desk/` foundation (schema `domains.yaml`, Rule/Process folders in `types.yaml`) with Kriss's second confirmation; `desk/tasks.md`, `desk/calendar.md`, `desk/desk.md` (all draft) and the empty task list `data/tasks.jsonl` (`merge=union`). Source: chat 2026-12-07.
 - **Creation** `notes/tasks-and-calendar-home.md`: Kriss's decisions — tasks in kb-kriss, Google Calendar connected (private calendars busy/free only), the brief pane becomes a Desk, inbox zero with tasks kept separately (email rule changes proposed, not confirmed). Source: chat 2026-12-07.
 - **Update** `email/brief.md`: every numbered item carries a *need* (Reply, To do, Follow up, Close). Shown to Kriss and confirmed in chat 2026-12-07.
