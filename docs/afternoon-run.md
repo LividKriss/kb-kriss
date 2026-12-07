@@ -11,7 +11,7 @@ The general rules are in `kb/notes/model-routing.md`.
 ## Run
 1. Read `AGENTS.md`, `kb/email/daily-run.md` (part D), `kb/email/task-triggers.md`, `kb/email/brief.md` (the layout, *Rest* and *Inbox zero*) and `kb/email/send-policy.md`. Read the Processes only for today's matches.
 2. Check for a `[STOP-SENDING]` draft, today's `Email sort (cloud <today> 15:…)` entry in `kb/log.md` (missing or ✗ → run S2 and S3 from `docs/routine.md` A1 with `scripts/email/gt list` and classify what they return, metadata only), and the Mac agent alert (`docs/brief-run.md` step 2).
-3. `scripts/email/bs due`. **PrintCollect check:** as `docs/brief-run.md` step 3a; any PrintCollect order number without a Loom order is the first task.
+3. `scripts/email/bs due` and `python3 scripts/email/ledger.py task-due`; the missing-task check and the Invoice/Docs-read tasks as `docs/brief-run.md` step 2c (no calendar read needed). **PrintCollect check:** as `docs/brief-run.md` step 3a; any PrintCollect order number without a Loom order is the first task.
 4. Prepare and present per `daily-run.md` part D steps 2–4, using the brief's state tools (`bs status`, `bs shown`, `ledger.py`) as the brief does (`docs/brief-run.md` steps 3b–3e). Keys in `ledger.py thread-get --open` that start `tf:` are Threadflow tasks (`docs/brief-run.md` 3f): never pass them to `gt` or `bs`; the sweep shows only new blockers or tasks assigned by others since the morning.
 5. Work through Kriss's replies as in `docs/brief-run.md` section 2 step 5.
 6. **Inbox zero:** `docs/brief-run.md` section 2 step 6. Finish with a short list: done, still open (later and keep, with dates), and the `bs inbox` line.

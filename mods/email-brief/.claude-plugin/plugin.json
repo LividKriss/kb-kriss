@@ -1,0 +1,6 @@
+{
+  "name": "email-brief",
+  "version": "0.1.0",
+  "description": "Email brief pane: the morning brief grouped by confidence, with each email's thread, a Gmail link, and buttons that send your decisions to the brief chat.",
+  "types": "./types/index.d.ts"
+}

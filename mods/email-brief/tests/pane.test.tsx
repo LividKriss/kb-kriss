@@ -1,0 +1,477 @@
+import { expect, test } from 'claude-code/testing'
+
+import type { Brief } from '../types'
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const day = (offset: number) => {
+  const d = new Date()
+  d.setDate(d.getDate() + offset)
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+}
+
+const brief = (over: Partial<Brief> = {}): Brief => ({
+  version: 1,
+  date: day(0),
+  brief_id: `${day(0)}-morning`,
+  run_id: 'run-1',
+  written_at: `${day(0)}T07:31:00+01:00`,
+  status: 'Part A ran 06:47',
+  items: [
+    {
+      n: 1,
+      block: 'high',
+      thread: 't-one',
+      who: 'Supplier A',
+      ask: 'Confirm the shipment',
+      rec: 'close: answered',
+      conf: 'H',
+      grounds: 'sent 03.12',
+      area: 'production',
+      urgent: true,
+      urgent_why: 'shipment waits for payment',
+      link: 'https://mail.google.com/mail/u/0/#all/t-one',
+      messages: [
+        { from: 'A <a@x.com>', to: 'k@livid.no', cc: '', date: 'Thu 03.12 12:45', text: 'Body of the first email', files: ['pi.pdf'] },
+      ],
+      drafts: [],
+    },
+    {
+      n: 2,
+      block: 'medium',
+      thread: 't-two',
+      who: 'Supplier B',
+      ask: 'Price question',
+      rec: 'send the draft',
+      send: true,
+      conf: 'M',
+      area: 'wholesale',
+      why: 'rule is draft',
+      link: 'https://mail.google.com/mail/u/0/#all/t-two',
+      messages: [],
+      drafts: [{ id: 'r-77', to: 'b@y.com', cc: '', subject: 'Re: price', text: 'Draft text', files: [] }],
+    },
+    { n: 3, block: 'low', thread: 'tf:task-9', who: 'Threadflow', ask: 'Late task', conf: 'L', why: 'no policy' },
+  ],
+  rest: [{ thread: 't-rest', who: 'News', what: 'newsletter', link: 'https://mail.google.com/mail/u/0/#all/t-rest' }],
+  ...over,
+})
+
+const PANE = {
+  plugin: 'email-brief',
+  component: 'Pane',
+  requestId: 'email-brief',
+  props: {
+    title: 'Email brief',
+    isFocused: false,
+    bodyColumns: 100,
+    placement: 'dock',
+    scroll: { offset: 0, bodyRows: 60 },
+    view: {},
+  },
+} as const
+
+const withBrief = (on: any, b: Brief, tasks: object[] = []) => {
+  on('fs.stat', () => ({ value: { kind: 'file', size: 1, mtimeMs: Math.random(), isLink: false } }))
+  on('fs.read', (_: any, e: any) => ({
+    value: String(e.path).endsWith('tasks.jsonl') ? tasks.map(t => JSON.stringify(t)).join('\n') : JSON.stringify(b),
+  }))
+  on('ui.open', () => ({ value: { isPlaced: true } }))
+  on('tool.call', () => ({ result: {} }))
+}
+
+// The brief chat writes the file: that binds the brief to this session.
+const writeHere = ($: any) => $.tool.call({ tool: 'Bash', command: 'scripts/email/bp write /tmp/b.json' })
+
+for (const surface of ['desktop', 'terminal'] as const) {
+  test(`an unfolded item shows its email and Gmail link (${surface})`, async ($, on) => {
+    withBrief(on, brief())
+    const ui = await $.ui.mount({ ...PANE, surface })
+
+    expect(await ui.find({ type: 'Text', text: /Body of the first email/ })).toBeUndefined()
+    await ui.press({ key: 'open-i1' })
+    expect((await ui.find({ type: 'Text', text: /Body of the first email/ }))?.text).toContain('Body of the first email')
+    expect(await ui.find({ type: 'Text', text: /pi\.pdf/ })).toBeDefined()
+    await ui.unmount()
+  })
+}
+
+test('mixed choices make one message with numbers and thread ids only', async ($, on) => {
+  withBrief(on, brief())
+  const sent: string[] = []
+  on('prompt.submit', (_, e) => {
+    sent.push(e.text)
+    return { text: e.text }
+  })
+  await writeHere($)
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+
+  await ui.press({ key: 'ok-i1' })
+  await ui.press({ key: 'open-i2' })
+  await ui.press({ key: 'send-i2-0' })
+  await ui.press({ key: 'fbt-i3' })
+  await ui.input({ key: 'fb-i3', text: 'pay these on Fridays' })
+  await ui.press({ key: 'rest-all' })
+  await ui.press({ key: 'send-all' })
+
+  expect(sent.length).toBe(1)
+  const text = sent[0] ?? ''
+  expect(text).toContain(`${day(0)}-morning`)
+  expect(text).toContain('ok 1 [t-one]')
+  expect(text).toContain('send 2 [t-two · draft r-77]')
+  expect(text).toContain('3 feedback: pay these on Fridays [tf:task-9]')
+  expect(text).toContain('ok rest')
+  // Email text never travels in the message.
+  expect(text).not.toContain('Supplier')
+  expect(text).not.toContain('Body of the first email')
+  await ui.unmount()
+})
+
+test('approve all in a group stages ok for each item, never a send', async ($, on) => {
+  withBrief(on, brief())
+  await writeHere($)
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  await ui.press({ key: 'all-high' })
+  expect((await ui.find({ type: 'Text', text: /ok 1 \[t-one\]/ }))?.text).toContain('ok 1')
+  // Item 2's recommendation is to send its draft: no Approve, no bulk.
+  expect(await ui.find({ type: 'Button', key: 'ok-i2' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'all-medium' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('a second press while the chat is busy sends nothing more', async ($, on) => {
+  withBrief(on, brief())
+  const sent: string[] = []
+  on('prompt.submit', (_, e) => {
+    sent.push(e.text)
+    return { text: e.text }
+  })
+  await writeHere($)
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  await ui.press({ key: 'ok-i1' })
+  await ui.press({ key: 'send-all' })
+  expect(await ui.find({ type: 'Button', key: 'send-all' })).toBeUndefined()
+  expect(sent.length).toBe(1)
+  await ui.unmount()
+})
+
+test('in a chat that did not write the brief the pane is view only', async ($, on) => {
+  withBrief(on, brief())
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /View only/ })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'ok-i1' })).toBeUndefined()
+  await ui.press({ key: 'open-i1' })
+  expect(await ui.find({ type: 'Text', text: /Body of the first email/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('a brief from another day cannot send', async ($, on) => {
+  withBrief(on, brief({ date: day(-1) }))
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /not today/ })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'ok-i1' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'send-all' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('a preview cannot send', async ($, on) => {
+  withBrief(on, brief({ preview: true }))
+  const sent: string[] = []
+  on('prompt.submit', (_, e) => {
+    sent.push(e.text)
+    return { text: e.text }
+  })
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /Preview built/ })).toBeDefined()
+  await ui.press({ key: 'ok-i1' })
+  expect(await ui.find({ type: 'Button', key: 'send-all' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'fill' })).toBeUndefined()
+  expect(sent.length).toBe(0)
+  await ui.unmount()
+})
+
+test('without a brief file the pane says how to get one', async ($, on) => {
+  on('fs.stat', () => {
+    throw new Error('ENOENT')
+  })
+  const ui = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /No brief yet/ })).toBeDefined()
+  await ui.unmount()
+})
+
+// ---------- the full window ----------
+
+const FULL = { ...PANE, props: { ...PANE.props, placement: 'full', bodyColumns: 160 } } as const
+
+test('full window: the urgent item shows on the right, another one on a press', async ($, on) => {
+  withBrief(on, brief())
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Text', text: /Needs you today/ })).toBeUndefined()
+  // Item 1 is urgent: it is focused first, its email shown without a press.
+  expect(await ui.find({ type: 'Text', text: /Body of the first email/ })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'send-i2-0' })).toBeUndefined()
+  await ui.press({ key: 'focus-i2' })
+  expect(await ui.find({ type: 'Text', text: /Body of the first email/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /Draft text/ })).toBeDefined()
+  await ui.press({ key: 'send-i2-0' })
+  expect((await ui.find({ type: 'Text', text: /send 2 \[t-two · draft r-77\]/ }))?.text).toContain('send 2')
+  await ui.unmount()
+})
+
+test('full window: a tab per category, each with its own items', async ($, on) => {
+  withBrief(on, brief())
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Button', key: 'tab-production' })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'tab-other' })).toBeDefined()
+  await ui.press({ key: 'tab-wholesale' })
+  expect(await ui.find({ type: 'Button', key: 'focus-i1' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'focus-i2' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Draft text/ })).toBeDefined()
+  await ui.press({ key: 'tab-all' })
+  await ui.press({ key: 'all-all-high' })
+  expect((await ui.find({ type: 'Text', text: /ok 1 \[t-one\]/ }))?.text).toContain('ok 1')
+  await ui.unmount()
+})
+
+test('full window: a stale brief shows the email but no actions', async ($, on) => {
+  withBrief(on, brief({ date: day(-1) }))
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Text', text: /Body of the first email/ })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'ok-i1' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'all-all-high' })).toBeUndefined()
+  await ui.press({ key: 'focus-i2' })
+  expect(await ui.find({ type: 'Button', key: 'send-i2-0' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('full window too narrow for two columns draws the one-column list', async ($, on) => {
+  withBrief(on, brief())
+  const ui = await $.ui.mount({ ...FULL, props: { ...FULL.props, bodyColumns: 80 }, surface: 'desktop' })
+  expect(await ui.find({ type: 'Button', key: 'open-i1' })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'tab-all' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('full window: in a chat that did not write the brief nothing can be chosen', async ($, on) => {
+  withBrief(on, brief())
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Text', text: /View only/ })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'ok-i1' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'sel-i1' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('full window: a preview written here is practice, its choices never sent', async ($, on) => {
+  withBrief(on, brief({ preview: true }))
+  const sent: string[] = []
+  on('prompt.submit', (_, e) => {
+    sent.push(e.text)
+    return { text: e.text }
+  })
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Text', text: /Practice/ })).toBeDefined()
+  await ui.press({ key: 'ok-i1' })
+  await ui.press({ key: 'focus-i2' })
+  await ui.press({ key: 'send-i2-0' })
+  expect((await ui.find({ type: 'Text', text: /ok 1 \[t-one\]/ }))?.text).toContain('ok 1')
+  expect(await ui.find({ type: 'Button', key: 'send-all' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'fill' })).toBeUndefined()
+  expect(sent.length).toBe(0)
+  await ui.unmount()
+})
+
+test('a preview opened in any chat shows the practice buttons', async ($, on) => {
+  withBrief(on, brief({ preview: true }))
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Text', text: /View only/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'ok-i1' })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'fbt-i1' })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'sel-i1' })).toBeDefined()
+  await ui.press({ key: 'ok-i1' })
+  expect(await ui.find({ type: 'Button', key: 'send-all' })).toBeUndefined()
+  await ui.unmount()
+  const dock = await $.ui.mount({ ...PANE, surface: 'desktop' })
+  await dock.press({ key: 'open-i1' })
+  expect(await dock.find({ type: 'Button', key: 'fbt-i1' })).toBeDefined()
+  await dock.unmount()
+})
+
+test('full window: filter by what to do, see who wrote last, close in bulk', async ($, on) => {
+  const b = brief()
+  b.items = [
+    { ...b.items![0]!, need: 'followup', last_by: 'me', last_at: 'Thu 03.12 12:45' },
+    { ...b.items![1]!, need: 'reply', last_by: 'them', last_at: 'Fri 04.12 09:00' },
+    { ...b.items![2]!, need: 'close' },
+    { n: 4, block: 'high', thread: 't-four', who: 'Newsletter', ask: 'FYI', conf: 'H', need: 'close', messages: [] },
+  ]
+  withBrief(on, b)
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  // Everything: the urgent follow-up is focused and says you wrote last.
+  expect(await ui.find({ type: 'Text', text: /You wrote last \(Thu 03\.12 12:45\): nothing new/ })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'need-reply' })).toBeDefined()
+  // Reply: only Supplier B.
+  await ui.press({ key: 'need-reply' })
+  expect(await ui.find({ type: 'Button', key: 'focus-i2' })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'focus-i1' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /They wrote last \(Fri 04\.12 09:00\)/ })).toBeDefined()
+  // Close: two items, one button closes both.
+  await ui.press({ key: 'need-close' })
+  expect(await ui.find({ type: 'Button', key: 'focus-i2' })).toBeUndefined()
+  await ui.press({ key: 'close-all' })
+  expect((await ui.find({ type: 'Text', text: /done 3/ }))?.text).toContain('done 3')
+  expect((await ui.find({ type: 'Text', text: /done 3/ }))?.text).toContain('done 4')
+  // Follow up with nothing in the Wholesale tab says so.
+  await ui.press({ key: 'tab-wholesale' })
+  await ui.press({ key: 'need-followup' })
+  expect(await ui.find({ type: 'Text', text: /waiting on no one/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('a brief without need fields shows no what-to-do filter', async ($, on) => {
+  withBrief(on, brief())
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Button', key: 'need-all' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('full window: an HR item sits under HR with its link and no content', async ($, on) => {
+  const b = brief()
+  b.items = [
+    ...(b.items ?? []),
+    {
+      n: 4,
+      block: 'low',
+      thread: 't-hr',
+      who: 'HR matter',
+      hr: true,
+      conf: 'L',
+      area: 'internal',
+      link: 'https://mail.google.com/mail/u/0/#all/t-hr',
+    },
+  ]
+  withBrief(on, b)
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  await ui.press({ key: 'tab-hr' })
+  expect(await ui.find({ type: 'Button', key: 'focus-i1' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /content is not shown/ })).toBeDefined()
+  const links = await ui.findAll({ type: 'Link' })
+  expect(links.map(l => (l as { href?: string }).href ?? JSON.stringify(l)).join(' ')).toContain('t-hr')
+  // Its area said internal; HR wins, so there is no Internal tab.
+  expect(await ui.find({ type: 'Button', key: 'tab-internal' })).toBeUndefined()
+  await ui.unmount()
+})
+
+// ---------- the Desk ----------
+
+const TASKS = [
+  { id: 'e-t1', title: 'Pay Cervotessile', due: day(-3), due_kind: 'hard', status: 'open', source: 'email:t1', area: 'production', changed: '2026-12-07T10:00:00.000+00:00' },
+  { id: 't-own', title: 'Call Siluete', due: day(-1), due_kind: 'soft', status: 'open', source: 'chat:2026-12-07', changed: '2026-12-07T10:00:00.000+00:00' },
+  { id: 't-today', title: 'Sign the lease', due: day(0), due_kind: 'hard', status: 'open', changed: '2026-12-07T10:00:00.000+00:00' },
+  { id: 't-hidden', title: 'Read the price list', due: day(2), status: 'later', later_until: day(5), changed: '2026-12-07T10:00:00.000+00:00' },
+  { id: 't-hardlater', title: 'File the VAT return', due: day(-1), due_kind: 'hard', status: 'later', later_until: day(5), changed: '2026-12-07T10:00:00.000+00:00' },
+  // An older line for e-t1 after a newer one: the newer (open) state must win.
+  { id: 'e-t1', title: 'Pay Cervotessile', status: 'done', changed: '2026-12-01T10:00:00.000+00:00' },
+  { id: 't-done', title: 'Old', status: 'done', changed: '2026-12-07T10:00:00.000+00:00' },
+]
+
+const withCalendar = (b: Brief): Brief => ({
+  ...b,
+  calendar: {
+    as_of: `${day(0)}T07:31`,
+    events: [
+      { start: `${day(0)}T09:00`, end: `${day(0)}T10:00`, title: 'Board meeting', attendees: 4, link: 'https://calendar.google.com/x' },
+      { start: `${day(0)}T17:00`, end: `${day(0)}T19:00`, busy: true },
+      { start: day(1), end: day(2), all_day: true, title: 'Invoice Deadline: LRET4470-12', needs_answer: true },
+    ],
+  },
+})
+
+test('the Desk opens on Today: overdue, meetings, due today, urgent email', async ($, on) => {
+  withBrief(on, withCalendar(brief()), TASKS)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /Desk ·/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^Pay Cervotessile$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /3 days late/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Board meeting/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Sign the lease/ })).toBeDefined()
+  // A hard date is never hidden by later; a soft later task is.
+  expect(await ui.find({ type: 'Text', text: /File the VAT return/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Read the price list/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /new date or drop/ })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'go-1' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^Old$/ })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('task choices collect and go to the chat from any chat', async ($, on) => {
+  withBrief(on, brief({ preview: true }), TASKS)
+  const sent: string[] = []
+  on('prompt.submit', (_: any, e: any) => {
+    sent.push(e.text)
+    return { text: e.text }
+  })
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'td-e-t1' })
+  await ui.press({ key: 'tx-t-own' })
+  expect((await ui.find({ type: 'Text', text: /done e-t1/ }))?.text).toContain('drop t-own')
+  await ui.press({ key: 'task-send' })
+  expect(sent.length).toBe(1)
+  expect(sent[0]).toContain('done e-t1 · Pay Cervotessile')
+  expect(sent[0]).toContain('drop t-own')
+  expect(await ui.find({ type: 'Button', key: 'task-send' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('This week shows the days, private time as busy only; Tasks filters', async ($, on) => {
+  withBrief(on, withCalendar(brief()), TASKS)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-week' })
+  expect(await ui.find({ type: 'Text', text: /Invoice Deadline/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /busy/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /invitation not answered/ })).toBeDefined()
+  await ui.press({ key: 'sec-tasks' })
+  expect(await ui.find({ type: 'Button', key: 'tf-overdue' })).toBeDefined()
+  await ui.press({ key: 'tf-later' })
+  expect(await ui.find({ type: 'Text', text: /Read the price list/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^Pay Cervotessile$/ })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('Today links an urgent email to the Emails section', async ($, on) => {
+  withBrief(on, brief(), TASKS)
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'go-1' })
+  expect(await ui.find({ type: 'Text', text: /Body of the first email/ })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'ok-i1' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('with no brief the Desk still shows the tasks', async ($, on) => {
+  on('fs.stat', (_: any, e: any) => {
+    if (!String(e.path).endsWith('tasks.jsonl')) throw new Error('ENOENT')
+    return { value: { kind: 'file', size: 1, mtimeMs: Math.random(), isLink: false } }
+  })
+  on('fs.read', () => ({ value: TASKS.map(t => JSON.stringify(t)).join('\n') }))
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /^Pay Cervotessile$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /no calendar yet/ })).toBeDefined()
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Text', text: /No brief yet/ })).toBeDefined()
+  await ui.unmount()
+})

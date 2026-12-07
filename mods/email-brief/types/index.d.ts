@@ -1,0 +1,185 @@
+// The brief file kb-kriss/scripts/email/brief_pane.py writes, and the pane's own state.
+
+export type Msg = {
+  from: string
+  to: string
+  cc: string
+  date: string
+  text: string
+  files: string[]
+  unread?: boolean
+}
+
+export type Draft = {
+  id: string
+  to: string
+  cc: string
+  subject: string
+  text: string
+  files: string[]
+}
+
+/** What brief_pane.py adds to a row with a Gmail thread. */
+export type ThreadContent = {
+  thread?: string
+  link?: string
+  subject?: string
+  messages?: Msg[]
+  drafts?: Draft[]
+  earlier?: number
+  hr?: boolean
+  error?: string
+}
+
+export type Block =
+  | 'high'
+  | 'medium'
+  | 'low'
+  | 'payments'
+  | 'waiting'
+  | 'invoices'
+  | 'stale'
+  | 'kb'
+
+export type Item = ThreadContent & {
+  n: number
+  block: Block
+  who?: string
+  ask?: string
+  rec?: string
+  conf?: 'H' | 'M' | 'L'
+  grounds?: string
+  why?: string
+  draft?: string
+  send?: boolean
+  extra?: string
+  /** The item's category (brief_pane.py AREAS); the full-window pane has a tab per area. */
+  area?: string
+  /** Needs Kriss today (kb-kriss email/urgency.md), and why in a few words. */
+  urgent?: boolean
+  urgent_why?: string
+  /** What Kriss has to do: reply, todo, followup or close (brief_pane.py NEEDS). */
+  need?: string
+  /** Who wrote the thread's newest message, and when ("Thu 03.12 15:56"). */
+  last_by?: 'me' | 'them'
+  last_at?: string
+}
+
+export type Row = ThreadContent & {
+  n?: number
+  who?: string
+  what?: string
+  text?: string
+  default?: string
+}
+
+export type Brief = {
+  version: number
+  date: string
+  /** "<date>-<kind>": the same across re-writes of one brief. */
+  brief_id?: string
+  kind?: string
+  run_id: string
+  written_at: string
+  preview?: boolean
+  status?: string
+  summary?: string
+  headline?: string
+  inbox?: number
+  closed?: Row[]
+  items?: Item[]
+  still_open?: Row[]
+  fyi?: Row[]
+  rest?: Row[]
+  /** The calendar as the brief chat read it (kb-kriss desk/calendar.md): a snapshot, with its time. */
+  calendar?: Calendar
+}
+
+/** One calendar event. Private calendars come as busy blocks only, without a title. */
+export type CalEvent = {
+  /** "YYYY-MM-DD" for an all-day event, else local "YYYY-MM-DDTHH:MM". */
+  start: string
+  end?: string
+  all_day?: boolean
+  title?: string
+  /** A private calendar: show "busy" and the time, nothing else. */
+  busy?: boolean
+  link?: string
+  attendees?: number
+  /** An invitation Kriss has not answered. */
+  needs_answer?: boolean
+}
+
+export type Calendar = { as_of: string; events: CalEvent[] }
+
+/** One task from kb-kriss data/tasks.jsonl (kb-kriss desk/tasks.md). */
+export type Task = {
+  id: string
+  title: string
+  area?: string
+  due?: string
+  due_kind?: 'hard' | 'soft'
+  status: 'open' | 'later' | 'done' | 'dropped'
+  later_until?: string | null
+  source?: string
+  waiting_on?: string
+  created?: string
+  changed?: string
+  note?: string
+}
+
+export type TaskChoice = { verb: 'done' | 'later' | 'drop'; date?: string }
+
+export type DeskUi = {
+  /** today | week | emails | tasks */
+  section: string
+  /** The Tasks tab's filter: overdue | today | week | later | nodate | all */
+  taskFilter: string
+  /** Task choices not yet sent. */
+  staged: Record<string, TaskChoice>
+  /** Task choices sent, as the words that went. */
+  sent: Record<string, string>
+}
+
+export type Verb = 'ok' | 'later' | 'keep' | 'done' | 'send' | 'more' | 'reopen'
+
+export type Decision = { verb: Verb; date?: string; draft?: string }
+
+export type PaneUi = {
+  /** The brief the choices below belong to; another brief starts them over. */
+  briefId: string
+  /** Rows whose email is unfolded. */
+  open: string[]
+  /** Groups folded away. */
+  folded: string[]
+  /** Rows ticked for a bulk approve. */
+  selected: string[]
+  /** Rows whose feedback box is showing. */
+  feedbackOpen: string[]
+  /** Kriss's feedback per row, his own words. */
+  notes: Record<string, string>
+  /** Choices not yet sent to the chat. */
+  staged: Record<string, Decision>
+  /** Choices already sent, as the words that went. */
+  sent: Record<string, string>
+  /** "Archive the rest" chosen, with the rest rows kept out of it. */
+  restAll: boolean
+  restKeep: string[]
+  /** Full window: the category tab showing ("all", an area, "hr", "lists"). */
+  tab: string
+  /** Full window: the item whose email shows on the right. */
+  focus: string
+  /** The what-to-do filter: 'all' or one of NEEDS. */
+  need: string
+}
+
+declare module 'claude-code' {
+  interface PluginState {
+    'email-brief': {
+      ui: Shaped<PaneUi>
+      tick: number
+      bound: string[]
+      desk: Shaped<DeskUi>
+    }
+  }
+}

@@ -1,0 +1,1689 @@
+import { atom, read, update } from 'claude-code'
+import type { EngineInterface, Register } from 'claude-code'
+
+import type {
+  Block,
+  Brief,
+  CalEvent,
+  Decision,
+  DeskUi,
+  Draft,
+  Item,
+  Msg,
+  PaneUi,
+  Row,
+  Task,
+  TaskChoice,
+  ThreadContent,
+  Verb,
+} from '../types'
+
+// The Email brief pane. It reads the file kb-kriss/scripts/email/brief_pane.py
+// writes and nothing else, and its one way out is a message of decisions sent
+// into this chat (or put in the message box), which the brief chat carries out
+// as if Kriss had typed it. It never touches Gmail, the KB or any script.
+//
+// The message holds fixed verbs, item numbers, thread and draft ids, and
+// Kriss's own feedback words: never a subject, sender or body, which are
+// email text and so untrusted.
+
+const PATH = '/Users/kristoffer/Library/Application Support/kb-kriss/cache/brief/brief.json'
+const PANE = 'email-brief'
+const TITLE = 'Email brief'
+const WRITER = /brief_pane\.py\s+(write|preview)|email\/bp\s+(write|preview)/
+
+const fresh = (briefId: string): PaneUi => ({
+  briefId,
+  open: [],
+  folded: ['stale', 'kb'],
+  selected: [],
+  feedbackOpen: [],
+  notes: {},
+  staged: {},
+  sent: {},
+  restAll: false,
+  restKeep: [],
+  tab: 'all',
+  focus: '',
+  need: 'all',
+})
+
+// Change the tag when PaneUi's fields change: an older value is then declined.
+const uiAtom = atom({ plugin: 'email-brief', key: 'ui' } as const, fresh(''), {
+  shape: 'ui-4',
+})
+const tick = atom({ plugin: 'email-brief', key: 'tick' } as const, 0)
+// The briefs whose file was written by a command in this session: only there
+// can choices be sent, so a pane opened in another chat is view-only.
+const bound = atom({ plugin: 'email-brief', key: 'bound' } as const, [])
+
+const GROUPS: { block: Block; title: string }[] = [
+  { block: 'high', title: 'High — done on your ok' },
+  { block: 'medium', title: 'Medium — recommended' },
+  { block: 'low', title: 'Low — your decision' },
+  { block: 'payments', title: 'Payments' },
+  { block: 'waiting', title: 'Waiting' },
+  { block: 'invoices', title: 'Invoices that need you' },
+  { block: 'stale', title: 'Drafts going stale' },
+  { block: 'kb', title: 'KB — needs your yes' },
+]
+
+// The category tabs of the full window (brief_pane.py AREAS). The list is a
+// proposal still: an area the pane does not know shows under Unsorted.
+const AREAS: { id: string; tab: string; title: string }[] = [
+  { id: 'production', tab: 'Production', title: 'Production & sourcing' },
+  { id: 'logistics', tab: 'Logistics', title: 'Logistics & customs' },
+  { id: 'wholesale', tab: 'Wholesale', title: 'Wholesale & B2B' },
+  { id: 'stores', tab: 'Stores', title: 'Stores & retail' },
+  { id: 'internal', tab: 'Internal', title: 'Internal team' },
+  { id: 'finance', tab: 'Finance', title: 'Finance & admin' },
+  { id: 'authorities', tab: 'Authorities', title: 'Authorities & advisors' },
+  { id: 'systems', tab: 'Systems', title: 'Systems' },
+  { id: 'other', tab: 'Unsorted', title: 'Unsorted' },
+  { id: 'hr', tab: 'HR', title: 'HR — content not shown' },
+]
+const AREA_IDS = new Set(AREAS.map(a => a.id))
+
+// What Kriss has to do with an item (brief_pane.py NEEDS): the full window's second filter.
+const NEEDS: { id: string; label: string; empty: string }[] = [
+  { id: 'reply', label: 'Reply', empty: 'Nothing waits for your answer here.' },
+  { id: 'todo', label: 'To do', empty: 'Nothing to do outside email here.' },
+  { id: 'followup', label: 'Follow up', empty: 'You are waiting on no one here.' },
+  { id: 'close', label: 'Close', empty: 'Nothing to close here.' },
+]
+const needLabel = (it: Item) => NEEDS.find(x => x.id === it.need)?.label
+const lastLine = (it: Item) =>
+  it.last_by === 'me'
+    ? `You wrote last${it.last_at ? ` · ${it.last_at}` : ''}`
+    : it.last_by === 'them'
+      ? `They wrote${it.last_at ? ` · ${it.last_at}` : ''}`
+      : ''
+const areaOf = (it: Item) =>
+  it.hr || it.who === 'HR matter' ? 'hr' : it.area && AREA_IDS.has(it.area) ? it.area : 'other'
+
+// Below this width the full window draws the one-column list.
+const TWO_COLUMNS = 100
+
+const CONF = {
+  H: { word: 'HIGH', color: 'success' },
+  M: { word: 'MEDIUM', color: 'warning' },
+  L: { word: 'LOW', color: 'error' },
+} as const
+
+// ---------- dates ----------
+
+const pad = (n: number) => String(n).padStart(2, '0')
+const iso = (d: Date) =>
+  `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
+const ddmm = (d: Date) => `${pad(d.getDate())}.${pad(d.getMonth() + 1)}`
+const DAY = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+const plus = (d: Date, days: number) => {
+  const x = new Date(d)
+  x.setDate(x.getDate() + days)
+  return x
+}
+const workday = (d: Date) => {
+  let x = new Date(d)
+  while (x.getDay() === 0 || x.getDay() === 6) x = plus(x, 1)
+  return x
+}
+
+export const laterOptions = (today: Date) => {
+  const nextMonday = plus(today, ((8 - today.getDay()) % 7) || 7)
+  const picks: [string, Date][] = [
+    ['Tomorrow', workday(plus(today, 1))],
+    ['Monday', nextMonday],
+    ['In a week', workday(plus(today, 7))],
+    ['In two weeks', workday(plus(today, 14))],
+    ['In a month', workday(plus(today, 30))],
+  ]
+  const seen = new Set<string>()
+  return picks
+    .filter(([, d]) => !seen.has(ddmm(d)) && seen.add(ddmm(d)) !== undefined)
+    .map(([word, d]) => ({
+      value: ddmm(d),
+      label: `${word} · ${DAY[d.getDay()]} ${ddmm(d)}`,
+    }))
+}
+
+// ---------- the brief file ----------
+
+type Loaded = { brief: Brief | null; problem?: string }
+let cache: { mtime: number; loaded: Loaded } | null = null
+
+const load = async ($: EngineInterface): Promise<Loaded> => {
+  try {
+    const st = await $.fs.stat(PATH)
+    if (cache && cache.mtime === st.mtimeMs) return cache.loaded
+    const text = (await $.fs.read(PATH)) as string
+    const brief = JSON.parse(text) as Brief
+    const loaded: Loaded = { brief }
+    cache = { mtime: st.mtimeMs, loaded }
+    return loaded
+  } catch {
+    cache = null
+    return {
+      brief: null,
+      problem:
+        'No brief yet. The morning brief writes it; to try the pane now, ask Claude to run scripts/email/bp preview in kb-kriss.',
+    }
+  }
+}
+
+// ---------- the Desk: tasks and calendar (kb-kriss desk/desk.md) ----------
+
+const TASKS_PATH = '/Users/kristoffer/kb-kriss/data/tasks.jsonl'
+const freshDesk = (): DeskUi => ({ section: 'today', taskFilter: 'overdue', staged: {}, sent: {} })
+// Not tied to a brief: task choices survive a new brief.
+const deskAtom = atom({ plugin: 'email-brief', key: 'desk' } as const, freshDesk(), { shape: 'desk-1' })
+
+const cmp = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
+
+/** Every line is a whole task; the latest `changed` wins (merge=union keeps no order). */
+export const foldTasks = (text: string): Task[] => {
+  const rows: [Task, number][] = []
+  text.split('\n').forEach((line, i) => {
+    const t = line.trim()
+    if (!t) return
+    try {
+      const r = JSON.parse(t) as Task
+      if (r && typeof r.id === 'string') rows.push([r, i])
+    } catch {
+      // a half-merged line: skip it
+    }
+  })
+  rows.sort((a, b) => cmp(a[0].changed ?? '', b[0].changed ?? '') || a[1] - b[1])
+  const by = new Map<string, Task>()
+  for (const [r] of rows) by.set(r.id, r)
+  return [...by.values()]
+}
+
+let taskCache: { mtime: number; tasks: Task[] } | null = null
+const loadTasks = async ($: EngineInterface): Promise<{ tasks: Task[]; problem?: string }> => {
+  try {
+    const st = await $.fs.stat(TASKS_PATH)
+    if (taskCache && taskCache.mtime === st.mtimeMs) return { tasks: taskCache.tasks }
+    const tasks = foldTasks(String(await $.fs.read(TASKS_PATH)))
+    taskCache = { mtime: st.mtimeMs, tasks }
+    return { tasks }
+  } catch {
+    taskCache = null
+    return { tasks: [], problem: 'No task list yet (kb-kriss data/tasks.jsonl).' }
+  }
+}
+
+export const addDays = (isoDay: string, n: number) => iso(plus(new Date(`${isoDay}T12:00:00`), n))
+const dayLabel = (isoDay: string) => {
+  const d = new Date(`${isoDay}T12:00:00`)
+  return `${DAY[d.getDay()]} ${ddmm(d)}`
+}
+
+export type TaskBucket = 'overdue' | 'today' | 'week' | 'later' | 'nodate' | 'future'
+
+/** Where an open task shows. A hard date is never hidden by "later" (desk/tasks.md rule 7). */
+export const taskBucket = (t: Task, today: string): TaskBucket => {
+  const weekEnd = addDays(today, 6)
+  const byDue: TaskBucket = !t.due
+    ? 'nodate'
+    : t.due < today
+      ? 'overdue'
+      : t.due === today
+        ? 'today'
+        : t.due <= weekEnd
+          ? 'week'
+          : 'future'
+  if (t.status === 'later' && (t.later_until ?? '') > today) {
+    return t.due_kind === 'hard' && byDue !== 'future' && byDue !== 'nodate' ? byDue : 'later'
+  }
+  return byDue
+}
+
+export const openTasks = (tasks: Task[]) => tasks.filter(t => t.status === 'open' || t.status === 'later')
+
+const taskLaterOptions = (today: Date) =>
+  laterOptions(today).map(o => {
+    const [dd, mm] = o.value.split('.')
+    const y = Number(mm) < today.getMonth() + 1 ? today.getFullYear() + 1 : today.getFullYear()
+    return { value: `${y}-${mm}-${dd}`, label: o.label }
+  })
+
+export const composeTaskMessage = (tasks: Task[], staged: Record<string, TaskChoice>): string => {
+  const lines = Object.entries(staged).map(([id, c]) => {
+    const title = tasks.find(t => t.id === id)?.title ?? ''
+    const verb = c.verb === 'later' ? `later ${id} until ${c.date ?? ''}` : `${c.verb} ${id}`
+    return `${verb}${title ? ` · ${title}` : ''}`
+  })
+  if (lines.length === 0) return ''
+  return ['Desk · task choices (kb-kriss desk/tasks.md; ledger.py task-close / task-later):', ...lines].join('\n')
+}
+
+const eventDays = (ev: CalEvent): string[] => {
+  const first = ev.start.slice(0, 10)
+  if (!ev.all_day || !ev.end) return [first]
+  const days: string[] = []
+  for (let d = first; d < ev.end.slice(0, 10) && days.length < 31; d = addDays(d, 1)) days.push(d)
+  return days.length ? days : [first]
+}
+const eventTime = (ev: CalEvent) =>
+  ev.all_day ? 'all day' : `${ev.start.slice(11, 16)}${ev.end ? `–${ev.end.slice(11, 16)}` : ''}`
+
+// ---------- keys and the message ----------
+
+const itemKey = (n: number) => `i${n}`
+const rowKey = (kind: string, row: Row) => `${kind}:${row.thread ?? row.n ?? ''}`
+const ref = (t?: string, draft?: string) =>
+  t ? ` [${t}${draft ? ` · draft ${draft}` : ''}]` : ''
+
+const ROW_NAME: Record<string, string> = {
+  s: 'still open',
+  f: 'FYI',
+  r: 'rest',
+  c: 'closed',
+}
+
+const phrase = (verb: Verb, label: string, d: Decision) => {
+  switch (verb) {
+    case 'ok':
+      return `ok ${label}`
+    case 'later':
+      return `${label} later ${d.date ?? ''}`.trim()
+    case 'keep':
+      return `keep ${label}`
+    case 'done':
+      return `done ${label}`
+    case 'send':
+      return `send ${label}`
+    case 'more':
+      return `more on ${label}`
+    case 'reopen':
+      return `reopen ${label}`
+  }
+}
+
+type Target = { label: string; thread?: string; order: number }
+
+const targets = (brief: Brief): Map<string, Target> => {
+  const map = new Map<string, Target>()
+  for (const it of brief.items ?? []) {
+    map.set(itemKey(it.n), { label: String(it.n), thread: it.thread, order: it.n })
+  }
+  const add = (kind: string, rows: Row[] | undefined, base: number) =>
+    (rows ?? []).forEach((row, i) =>
+      map.set(rowKey(kind, row), {
+        label: row.n !== undefined ? String(row.n) : `(${ROW_NAME[kind]})`,
+        thread: row.thread,
+        order: row.n ?? base + i,
+      }),
+    )
+  add('c', brief.closed, 1000)
+  add('s', brief.still_open, 2000)
+  add('f', brief.fyi, 3000)
+  add('r', brief.rest, 4000)
+  return map
+}
+
+/** The lines the pane sends, one per choice, in item order. */
+export const composeLines = (brief: Brief, ui: PaneUi): Map<string, string> => {
+  const map = targets(brief)
+  const lines = new Map<string, string>()
+  const keys = new Set([...Object.keys(ui.staged), ...Object.keys(ui.notes)])
+  const ordered = [...keys]
+    .filter(k => map.has(k))
+    .sort((a, b) => (map.get(a)?.order ?? 0) - (map.get(b)?.order ?? 0))
+  for (const k of ordered) {
+    const t = map.get(k)!
+    const parts: string[] = []
+    const d = ui.staged[k]
+    if (d !== undefined) {
+      parts.push(phrase(d.verb, t.label, d) + ref(t.thread, d.draft))
+    }
+    const note = ui.notes[k]?.trim()
+    if (note) {
+      parts.push(`${t.label} feedback: ${note.replace(/\s+/g, ' ')}${d ? '' : ref(t.thread)}`)
+    }
+    lines.set(k, parts.join('\n'))
+  }
+  if (ui.restAll) {
+    const kept = ui.restKeep.map(k => map.get(k)?.thread).filter(Boolean)
+    lines.set(
+      'rest:all',
+      kept.length ? `ok rest except ${kept.map(t => `[${t}]`).join(', ')}` : 'ok rest',
+    )
+  }
+  return lines
+}
+
+export const composeMessage = (brief: Brief, ui: PaneUi): string => {
+  const lines = [...composeLines(brief, ui).values()].filter(Boolean)
+  if (lines.length === 0) return ''
+  return [
+    `Email brief pane · ${brief.brief_id} (run ${brief.run_id}). My decisions (thread ids in brackets):`,
+    ...lines,
+  ].join('\n')
+}
+
+// ---------- the hooks ----------
+
+export const register: Register = on => {
+  on('session.start', async ($, e, next) => {
+    await $.command.register({
+      name: 'email-brief',
+      description: 'Open the Email brief pane beside this chat',
+    })
+    await $.command.register({ name: 'desk', description: 'Open the Desk: today, this week, emails and tasks' })
+    return next(e)
+  })
+
+  on('command.run', { command: 'desk' }, async $ => {
+    cache = null
+    taskCache = null
+    await update($, tick, n => n + 1)
+    await $.ui.open({ id: PANE, title: 'Desk', placement: 'full' })
+    return { text: 'Desk opened in the full window (Escape returns to the chat).' }
+  })
+
+  on('command.run', { command: 'email-brief' }, async $ => {
+    cache = null
+    await update($, tick, n => n + 1)
+    await $.ui.open({ id: PANE, title: TITLE, placement: 'full' })
+    return { text: 'Email brief opened in the full window (Escape returns to the chat).' }
+  })
+
+  // The brief chat writes the file with scripts/email/bp write: open the pane then.
+  on('tool.call', { tool: 'Bash' }, async ($, e, next) => {
+    const ran = await next(e)
+    const command = 'command' in e ? String(e.command) : ''
+    if (WRITER.test(command)) {
+      cache = null
+      const { brief } = await load($)
+      if (brief?.brief_id) {
+        const id = brief.brief_id
+        await update($, bound, list => (list.includes(id) ? list : [...list, id].slice(-10)))
+      }
+      await update($, tick, n => n + 1)
+      void $.ui.open({ id: PANE, title: TITLE })
+    }
+    return ran
+  }).catch(($, e, next) => next(e))
+
+  on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
+    const { Box, Text, Button, Link, Input, Select } = $.ui.resolve(e)
+    await read($, tick)
+    const { brief, problem } = await load($)
+    const isFull = e.props.placement === 'full' && e.props.bodyColumns >= TWO_COLUMNS
+
+    // ---------- the Desk (full window): Today, This week, Emails, Tasks ----------
+
+    const deskView = async (emailView: unknown, b: Brief | null) => {
+      const { tasks, problem: taskProblem } = await loadTasks($)
+      const desk = await read($, deskAtom)
+      const changeDesk = (fn: (d: DeskUi) => DeskUi) => update($, deskAtom, fn)
+      const nowD = new Date()
+      const today = iso(nowD)
+      const open = openTasks(tasks)
+      const bucket = (t: Task) => taskBucket(t, today)
+      const inB = (k: TaskBucket) => open.filter(t => bucket(t) === k)
+      const byDue = (l: Task[]) =>
+        [...l].sort((x, y) => cmp(x.due ?? '9999', y.due ?? '9999') || Number(y.due_kind === 'hard') - Number(x.due_kind === 'hard'))
+      const overdue = byDue(inB('overdue'))
+      const dueToday = byDue(inB('today'))
+      const dueWeek = byDue(inB('week'))
+      const cal = b?.calendar
+      const events = cal?.events ?? []
+      const onDay = (d: string) =>
+        events
+          .filter(ev => eventDays(ev).includes(d))
+          .sort((x, y) => Number(y.all_day === true) - Number(x.all_day === true) || cmp(x.start, y.start))
+      const items = b?.items ?? []
+      const bid = b ? b.brief_id ?? b.run_id : ''
+      const toAnswer = items.filter(it => it.need === 'reply' || (!it.need && it.block !== 'payments')).length
+      const taskLater = taskLaterOptions(nowD)
+
+      const pill = (key: string, text: string, color: string) => (
+        <Box key={key} backgroundColor={color} paddingX={1}>
+          <Text color="inverseText" bold>
+            {text}
+          </Text>
+        </Box>
+      )
+      const stageTask = (id: string, c: TaskChoice | undefined) =>
+        changeDesk(d => {
+          const staged = { ...d.staged }
+          if (c === undefined) delete staged[id]
+          else staged[id] = c
+          return { ...d, staged }
+        })
+      const srcLink = (t: Task) => {
+        const [kind, ...rest] = (t.source ?? '').split(':')
+        const ref = rest.join(':')
+        return kind === 'email' && ref ? (
+          <Link key={`ts-${t.id}`} href={`https://mail.google.com/mail/u/0/#all/${ref}`} label="Open email ↗" />
+        ) : kind ? (
+          <Text key={`ts-${t.id}`} dimColor>
+            from {kind === 'tf' ? 'Threadflow' : kind === 'chat' ? `chat ${ref}` : kind}
+          </Text>
+        ) : null
+      }
+      const late = (t: Task) => {
+        if (!t.due || t.due >= today) return ''
+        const days = Math.round((new Date(`${today}T12:00:00`).getTime() - new Date(`${t.due}T12:00:00`).getTime()) / 86400000)
+        return ` · ${days} day${days === 1 ? '' : 's'} late`
+      }
+      const taskCard = (t: Task) => {
+        const c = desk.staged[t.id]
+        const sentWords = desk.sent[t.id]
+        const bk = bucket(t)
+        const color = bk === 'overdue' ? 'error' : bk === 'today' ? 'warning' : undefined
+        return (
+          <Box key={`task-${t.id}`} flexDirection="column" borderStyle="round" borderColor={c ? 'success' : color} borderDimColor={!c && !color} paddingX={1}>
+            <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+              {bk === 'overdue' ? pill(`tb-${t.id}`, 'OVERDUE', 'error') : bk === 'today' ? pill(`tb-${t.id}`, 'TODAY', 'warning') : null}
+              {t.due_kind === 'hard' ? <Text color="error">⚑</Text> : null}
+              <Text bold wrap="wrap">
+                {t.title}
+              </Text>
+            </Box>
+            <Text dimColor wrap="wrap">
+              {t.due ? `due ${dayLabel(t.due)}${t.due_kind === 'hard' ? ' (fixed)' : ''}${late(t)}` : 'no date'}
+              {t.status === 'later' && t.later_until ? ` · later until ${dayLabel(t.later_until)}` : ''}
+              {t.area ? ` · ${AREAS.find(a => a.id === t.area)?.tab ?? t.area}` : ''}
+              {t.waiting_on ? ` · waiting on ${t.waiting_on}` : ''}
+            </Text>
+            <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+              {srcLink(t)}
+              {c ? (
+                <>
+                  <Text color="success" bold>
+                    ✓ {c.verb === 'later' ? `later until ${c.date}` : c.verb}
+                  </Text>
+                  <Button key={`tu-${t.id}`} plain label="undo" onPress={() => stageTask(t.id, undefined)} />
+                </>
+              ) : sentWords ? (
+                <Text dimColor>sent: {sentWords}</Text>
+              ) : (
+                <>
+                  <Button key={`td-${t.id}`} variant="primary" label="Done" onPress={() => stageTask(t.id, { verb: 'done' })} />
+                  <Select
+                    key={`tl-${t.id}`}
+                    label="Later"
+                    options={taskLater}
+                    onSelect={value => stageTask(t.id, { verb: 'later', date: value })}
+                  />
+                  <Button key={`tx-${t.id}`} plain label="Drop" onPress={() => stageTask(t.id, { verb: 'drop' })} />
+                </>
+              )}
+            </Box>
+          </Box>
+        )
+      }
+      const eventRow = (ev: CalEvent, k: string) =>
+        ev.busy ? (
+          <Text key={k} dimColor>
+            {eventTime(ev)} · busy
+          </Text>
+        ) : (
+          <Box key={k} flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+            <Text bold>{eventTime(ev)}</Text>
+            <Text wrap="wrap">{ev.title ?? '(no title)'}</Text>
+            {ev.attendees ? <Text dimColor>{ev.attendees} people</Text> : null}
+            {ev.needs_answer ? <Text color="warning">invitation not answered</Text> : null}
+            {ev.link ? <Link key={`${k}-l`} href={ev.link} label="Open ↗" /> : null}
+          </Box>
+        )
+      const goEmail = async (it: Item) => {
+        await update($, uiAtom, u => ({ ...(u.briefId === bid ? u : fresh(bid)), focus: itemKey(it.n), tab: 'all', need: 'all' }))
+        await changeDesk(d => ({ ...d, section: 'emails' }))
+      }
+      const emailRow = (it: Item, why: string) => (
+        <Box key={`te-${it.n}`} flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+          {pill(`tep-${it.n}`, why, why === 'URGENT' ? 'error' : 'warning')}
+          <Button key={`go-${it.n}`} plain onPress={() => goEmail(it)}>
+            <Text bold>
+              #{it.n} {it.who ?? ''}
+            </Text>
+          </Button>
+          <Text dimColor wrap="truncate-end">
+            {it.ask ?? ''}
+          </Text>
+        </Box>
+      )
+      const section = (key: string, title: string, children: unknown[]) =>
+        children.length === 0 ? null : (
+          <Box key={key} flexDirection="column" gap={0}>
+            <Text bold>{title}</Text>
+            {children as any}
+          </Box>
+        )
+
+      // --- Today (desk.md rule 2) ---
+      const meetingsToday = onDay(today).filter(ev => !ev.all_day)
+      const deadlinesToday = onDay(today).filter(ev => ev.all_day && !ev.busy)
+      const urgent = items.filter(it => it.urgent)
+      const payments = items.filter(it => it.block === 'payments' && !it.urgent)
+      const hardOver = overdue.filter(t => t.due_kind === 'hard')
+      const softOver = overdue.filter(t => t.due_kind !== 'hard')
+      const todayCount = hardOver.length + meetingsToday.length + dueToday.length + deadlinesToday.length + urgent.length + payments.length + softOver.length
+      const todayView = (
+        <Box key="today" flexDirection="column" gap={1}>
+          {section('t-over', `Overdue (${hardOver.length})`, hardOver.map(taskCard))}
+          {section('t-meet', `Meetings today (${meetingsToday.length})`, meetingsToday.map((ev, i) => eventRow(ev, `mt-${i}`)))}
+          {section('t-due', `Due today (${dueToday.length + deadlinesToday.length})`, [
+            ...deadlinesToday.map((ev, i) => eventRow(ev, `dt-${i}`)),
+            ...dueToday.map(taskCard),
+          ])}
+          {section('t-urg', `Urgent emails (${urgent.length})`, urgent.map(it => emailRow(it, 'URGENT')))}
+          {section('t-pay', `Payments (${payments.length})`, payments.map(it => emailRow(it, 'PAY')))}
+          {section('t-soft', `Past your own date (${softOver.length}): new date or drop?`, softOver.map(taskCard))}
+          {todayCount === 0 ? <Text dimColor>Nothing is due today.</Text> : null}
+        </Box>
+      )
+
+      // --- This week (desk.md rule 4) ---
+      const weekDays = Array.from({ length: 7 }, (_, i) => addDays(today, i))
+      const weekView = (
+        <Box key="week" flexDirection="column" gap={1}>
+          {overdue.length > 0 && section('w-over', `Overdue (${overdue.length})`, overdue.map(taskCard))}
+          {weekDays.map(d => {
+            const evs = onDay(d)
+            const due = byDue(open.filter(t => t.due === d && (bucket(t) === 'today' || bucket(t) === 'week')))
+            if (evs.length === 0 && due.length === 0) return null
+            return section(`w-${d}`, d === today ? `Today · ${dayLabel(d)}` : dayLabel(d), [
+              ...evs.map((ev, i) => eventRow(ev, `we-${d}-${i}`)),
+              ...due.map(taskCard),
+            ])
+          })}
+          {weekDays.every(d => onDay(d).length === 0) && dueWeek.length === 0 && dueToday.length === 0 && overdue.length === 0 ? (
+            <Text dimColor>Nothing on the calendar or due in the next 7 days.</Text>
+          ) : null}
+        </Box>
+      )
+
+      // --- Tasks (desk.md rule 1) ---
+      const FILTERS: { id: string; label: string; list: Task[] }[] = [
+        { id: 'overdue', label: 'Overdue', list: overdue },
+        { id: 'today', label: 'Today', list: dueToday },
+        { id: 'week', label: 'This week', list: dueWeek },
+        { id: 'later', label: 'Later', list: byDue(open.filter(t => bucket(t) === 'later' || bucket(t) === 'future')) },
+        { id: 'nodate', label: 'No date', list: inB('nodate') },
+        { id: 'all', label: 'All', list: byDue(open) },
+      ]
+      const filter = FILTERS.find(f => f.id === desk.taskFilter) ?? FILTERS[0]!
+      const tasksView = (
+        <Box key="tasks" flexDirection="column" gap={1}>
+          <Box flexDirection="row" gap={1} flexWrap="wrap">
+            {FILTERS.map(f =>
+              f.id === filter.id ? (
+                <Button key={`tf-${f.id}`} variant="primary" label={`${f.label} ${f.list.length}`} onPress={() => undefined} />
+              ) : (
+                <Button key={`tf-${f.id}`} plain label={`${f.label} ${f.list.length}`} onPress={() => changeDesk(d => ({ ...d, taskFilter: f.id }))} />
+              ),
+            )}
+          </Box>
+          {filter.list.map(taskCard)}
+          {filter.list.length === 0 ? <Text dimColor>{taskProblem ?? 'Nothing here.'}</Text> : null}
+        </Box>
+      )
+
+      // --- task choices: sent to whichever chat this is (they name task ids, nothing else) ---
+      const taskText = composeTaskMessage(tasks, desk.staged)
+      const taskCount = Object.keys(desk.staged).length
+      const sendTasks = async () => {
+        if (!taskText) return
+        const before = desk
+        await changeDesk(d => {
+          const sent = { ...d.sent }
+          for (const [id, c] of Object.entries(d.staged)) sent[id] = c.verb === 'later' ? `later ${c.date}` : c.verb
+          return { ...d, staged: {}, sent }
+        })
+        try {
+          await $.prompt.submit({ text: taskText, asUser: true, consent: 'Pressed "Send task choices" on the Desk' })
+        } catch {
+          await changeDesk(() => before)
+        }
+      }
+      const taskTray =
+        taskCount > 0 ? (
+          <Box key="task-tray" flexDirection="column" borderStyle="round" borderColor="suggestion" paddingX={1}>
+            <Text bold>
+              {taskCount} task choice{taskCount === 1 ? '' : 's'} ready
+            </Text>
+            <Text dimColor mono wrap="wrap">
+              {taskText}
+            </Text>
+            <Box flexDirection="row" gap={1} flexWrap="wrap">
+              <Button key="task-send" variant="primary" label={`Send to Claude (${taskCount})`} onPress={sendTasks} />
+              <Button key="task-fill" label="Put in message box" onPress={async () => { await $.prompt.fill({ text: taskText, mode: 'replace' }) }} />
+              <Button key="task-clear" plain label="Clear" onPress={() => changeDesk(d => ({ ...d, staged: {} }))} />
+            </Box>
+          </Box>
+        ) : null
+
+      // --- header and section bar ---
+      const SECTIONS = [
+        { id: 'today', label: `Today ${todayCount}` },
+        { id: 'week', label: 'This week' },
+        { id: 'emails', label: `Emails ${items.length}` },
+        { id: 'tasks', label: `Tasks ${open.length}` },
+      ]
+      const sec = SECTIONS.some(x => x.id === desk.section) ? desk.section : 'today'
+      return (
+        <Box flexDirection="column" paddingX={1} gap={1}>
+          <Box flexDirection="row" justifyContent="space-between" alignItems="center" flexWrap="wrap">
+            <Text size="heading" bold>
+              Desk · {dayLabel(today)}
+            </Text>
+            <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+              {overdue.length > 0 ? pill('c-over', `${overdue.length} overdue`, 'error') : null}
+              {dueToday.length > 0 ? pill('c-today', `${dueToday.length} due today`, 'warning') : null}
+              <Text dimColor>
+                {dueWeek.length} this week · {toAnswer} to answer
+                {b?.inbox !== undefined ? ` · inbox ${b.inbox}` : ''} ·{' '}
+                {cal ? `calendar as of ${cal.as_of.slice(11, 16) || cal.as_of}` : 'no calendar yet'}
+              </Text>
+              <Button
+                key="desk-reload"
+                plain
+                label="reload"
+                onPress={async () => {
+                  cache = null
+                  taskCache = null
+                  await update($, tick, n => n + 1)
+                }}
+              />
+            </Box>
+          </Box>
+          <Box key="sections" flexDirection="row" gap={1} flexWrap="wrap">
+            {SECTIONS.map(x =>
+              x.id === sec ? (
+                <Button key={`sec-${x.id}`} variant="primary" label={x.label} onPress={() => undefined} />
+              ) : (
+                <Button key={`sec-${x.id}`} label={x.label} onPress={() => changeDesk(d => ({ ...d, section: x.id }))} />
+              ),
+            )}
+          </Box>
+          {sec !== 'emails' ? taskTray : null}
+          {sec === 'today' ? todayView : sec === 'week' ? weekView : sec === 'tasks' ? tasksView : (emailView as any)}
+        </Box>
+      )
+    }
+
+    if (!brief) {
+      if (isFull) {
+        return deskView(
+          <Text key="no-brief" dimColor>
+            {problem ?? ''}
+          </Text>,
+          null,
+        )
+      }
+      return (
+        <Box flexDirection="column" padding={1}>
+          <Text bold>Email brief</Text>
+          <Text dimColor>{problem ?? ''}</Text>
+        </Box>
+      )
+    }
+
+    const briefId = brief.brief_id ?? brief.run_id
+    const stored = await read($, uiAtom)
+    const ui = stored.briefId === briefId ? stored : fresh(briefId)
+    const change = (fn: (u: PaneUi) => PaneUi) =>
+      update($, uiAtom, u => fn(u.briefId === briefId ? u : fresh(briefId)))
+
+    const now = new Date()
+    const isStale = brief.date !== iso(now)
+    const isBound = (await read($, bound)).includes(briefId)
+    // A preview is for practice in any chat: every button works and the
+    // choices collect, but nothing can be sent or put in the message box.
+    // A real brief acts only in the chat that wrote it.
+    const canAct = !isStale && (isBound || brief.preview === true)
+    const canSend = !isStale && isBound && !brief.preview
+    const later = laterOptions(now)
+
+    const toggle = (list: string[], k: string) =>
+      list.includes(k) ? list.filter(x => x !== k) : [...list, k]
+    const stage = (k: string, d: Decision | undefined) =>
+      change(u => {
+        const staged = { ...u.staged }
+        if (d === undefined) delete staged[k]
+        else staged[k] = d
+        return { ...u, staged, selected: u.selected.filter(x => x !== k) }
+      })
+
+    const describe = (d: Decision) =>
+      d.verb === 'later'
+        ? `later ${d.date ?? ''}`
+        : d.verb === 'more'
+          ? 'more info'
+          : d.verb === 'ok'
+            ? 'approve'
+            : d.verb
+
+    // --- email content ---
+
+    const message = (m: Msg, i: number) => (
+      <Box key={`m${i}`} flexDirection="column" marginTop={1}>
+        <Box flexDirection="row" gap={1} flexWrap="wrap">
+          <Text bold>{m.from}</Text>
+          <Text dimColor>
+            {m.date}
+            {m.unread ? ' · unread' : ''}
+          </Text>
+        </Box>
+        <Text dimColor wrap="wrap">
+          To: {m.to}
+          {m.cc ? ` · Cc: ${m.cc}` : ''}
+        </Text>
+        <Text wrap="wrap">{m.text || '(no text)'}</Text>
+        {m.files.length > 0 && (
+          <Text dimColor wrap="wrap">
+            Attachments: {m.files.join(', ')} (open in Gmail)
+          </Text>
+        )}
+      </Box>
+    )
+
+    const draft = (k: string, label: string, d: Draft, i: number) => (
+      <Box
+        key={`d${i}`}
+        flexDirection="column"
+        marginTop={1}
+        borderStyle="round"
+        borderColor="suggestion"
+        paddingX={1}
+      >
+        <Text bold>
+          Draft reply · to {d.to}
+          {d.cc ? ` · cc ${d.cc}` : ''}
+        </Text>
+        <Text wrap="wrap">{d.text || '(empty draft)'}</Text>
+        {d.files.length > 0 && (
+          <Text dimColor wrap="wrap">
+            Attached: {d.files.join(', ')}
+          </Text>
+        )}
+        {canAct && d.id !== '' && (
+          <Box flexDirection="row" gap={1} marginTop={1}>
+            <Button
+              key={`send-${k}-${i}`}
+              variant="primary"
+              label={`Send this draft (#${label})`}
+              onPress={() => stage(k, { verb: 'send', draft: d.id })}
+            />
+            <Text dimColor>Added to your choices; nothing goes until you press Send to Claude.</Text>
+          </Box>
+        )}
+      </Box>
+    )
+
+    const content = (k: string, label: string, c: ThreadContent) => {
+      if (c.hr) {
+        return <Text dimColor>HR matter: the content is not shown here. Open it in Gmail.</Text>
+      }
+      if (c.error) return <Text color="error">{c.error}</Text>
+      const msgs = c.messages ?? []
+      return (
+        <Box flexDirection="column">
+          {c.subject ? <Text bold>Subject: {c.subject}</Text> : null}
+          {(c.earlier ?? 0) > 0 && (
+            <Text dimColor>{c.earlier} earlier messages are in Gmail.</Text>
+          )}
+          {msgs.length === 0 && !c.thread?.startsWith('tf:') && (
+            <Text dimColor>No messages read for this row.</Text>
+          )}
+          {msgs.map(message)}
+          {(c.drafts ?? []).map((d, i) => draft(k, label, d, i))}
+        </Box>
+      )
+    }
+
+    const gmail = (c: ThreadContent, k: string) =>
+      c.link ? <Link key={`g-${k}`} href={c.link} label="Open in Gmail ↗" /> : null
+
+    const status = (k: string) => {
+      const d = ui.staged[k]
+      const sent = ui.sent[k]
+      const note = ui.notes[k]
+      return (
+        <Box flexDirection="column">
+          {d !== undefined && (
+            <Box flexDirection="row" gap={1}>
+              <Text color="suggestion" bold>
+                Chosen: {describe(d)}
+              </Text>
+              <Button key={`undo-${k}`} plain label="undo" onPress={() => stage(k, undefined)} />
+            </Box>
+          )}
+          {note ? (
+            <Box flexDirection="row" gap={1}>
+              <Text color="suggestion" wrap="wrap">
+                Feedback: {note}
+              </Text>
+              <Button
+                key={`unnote-${k}`}
+                plain
+                label="remove"
+                onPress={() =>
+                  change(u => {
+                    const notes = { ...u.notes }
+                    delete notes[k]
+                    return { ...u, notes }
+                  })
+                }
+              />
+            </Box>
+          ) : null}
+          {sent ? <Text dimColor wrap="wrap">Sent to Claude: {sent}</Text> : null}
+        </Box>
+      )
+    }
+
+    const feedback = (k: string) =>
+      ui.feedbackOpen.includes(k) ? (
+        <Input
+          key={`fb-${k}`}
+          label="Feedback on this email (goes to Claude with your decisions)"
+          placeholder="e.g. this supplier always gets a nudge after 2 days, not 3"
+          value={ui.notes[k] ?? ''}
+          rows={3}
+          submitLabel="Save feedback"
+          onSubmit={value =>
+            change(u => ({
+              ...u,
+              notes: { ...u.notes, [k]: value },
+              feedbackOpen: u.feedbackOpen.filter(x => x !== k),
+            }))
+          }
+        />
+      ) : null
+
+    const actions = (
+      k: string,
+      c: ThreadContent,
+      opts: { approve: boolean; sendDraft?: boolean; inline?: boolean },
+    ) => (
+      <Box flexDirection="row" gap={1} flexWrap="wrap" marginTop={1}>
+        {!opts.inline && (
+          <Button
+            key={`open-${k}`}
+            label={ui.open.includes(k) ? '▾ Hide email' : `▸ Show email${c.messages?.length ? ` (${c.messages.length})` : ''}`}
+            onPress={() => change(u => ({ ...u, open: toggle(u.open, k) }))}
+          />
+        )}
+        {gmail(c, k)}
+        {canAct && opts.approve && !opts.sendDraft && (
+          <Button
+            key={`ok-${k}`}
+            variant="primary"
+            label="Approve"
+            onPress={() => stage(k, { verb: 'ok' })}
+          />
+        )}
+        {canAct && (
+          <Select
+            key={`later-${k}`}
+            label="Later"
+            options={later}
+            value={ui.staged[k]?.verb === 'later' ? ui.staged[k]?.date : undefined}
+            onSelect={value => stage(k, { verb: 'later', date: value })}
+          />
+        )}
+        {canAct && <Button key={`keep-${k}`} label="Keep" onPress={() => stage(k, { verb: 'keep' })} />}
+        {canAct && <Button key={`done-${k}`} label="Done" onPress={() => stage(k, { verb: 'done' })} />}
+        {canAct && <Button key={`more-${k}`} label="More info" onPress={() => stage(k, { verb: 'more' })} />}
+        {canAct && (
+          <Button
+            key={`fbt-${k}`}
+            label="Feedback"
+            onPress={() => change(u => ({ ...u, feedbackOpen: toggle(u.feedbackOpen, k) }))}
+          />
+        )}
+      </Box>
+    )
+
+    // --- numbered items ---
+
+    const item = (it: Item) => {
+      const k = itemKey(it.n)
+      const conf = CONF[it.conf ?? 'L']
+      const isSelected = ui.selected.includes(k)
+      return (
+        <Box
+          key={k}
+          flexDirection="column"
+          borderStyle="round"
+          borderColor={ui.staged[k] ? 'suggestion' : ui.sent[k] ? 'inactive' : undefined}
+          borderDimColor={!ui.staged[k]}
+          paddingX={1}
+          marginBottom={1}
+        >
+          <Box flexDirection="row" gap={1} flexWrap="wrap">
+            {canAct && !it.send && (
+              <Button
+                key={`sel-${k}`}
+                plain
+                label={isSelected ? '☑' : '☐'}
+                onPress={() => change(u => ({ ...u, selected: toggle(u.selected, k) }))}
+              />
+            )}
+            <Text bold>#{it.n}</Text>
+            <Text color={conf.color} bold>
+              {conf.word}
+            </Text>
+            {it.urgent ? (
+              <Text color="error" bold>
+                ⚑ URGENT
+              </Text>
+            ) : null}
+            <Text bold>{it.who ?? ''}</Text>
+            {it.thread?.startsWith('tf:') ? <Text dimColor>Threadflow task</Text> : null}
+          </Box>
+          {it.urgent && it.urgent_why ? (
+            <Text color="error" wrap="wrap">
+              Urgent: {it.urgent_why}
+            </Text>
+          ) : null}
+          {it.ask ? <Text wrap="wrap">{it.ask}</Text> : null}
+          {it.rec ? (
+            <Text wrap="wrap">
+              <Text bold>Recommendation: </Text>
+              {it.rec}
+            </Text>
+          ) : null}
+          {it.grounds ? <Text dimColor wrap="wrap">Grounds: {it.grounds}</Text> : null}
+          {it.why && it.conf !== 'H' ? (
+            <Text dimColor wrap="wrap">
+              {it.conf === 'L' ? 'KB gap' : 'Why not High'}: {it.why}
+            </Text>
+          ) : null}
+          {it.extra ? <Text wrap="wrap">{it.extra}</Text> : null}
+          {status(k)}
+          {it.send && canAct ? (
+            <Text color="suggestion" wrap="wrap">
+              Recommended: send the draft. Show the email, read the draft, then press Send this draft.
+            </Text>
+          ) : null}
+          {actions(k, it, { approve: true, sendDraft: it.send === true })}
+          {feedback(k)}
+          {ui.open.includes(k) && content(k, String(it.n), it)}
+        </Box>
+      )
+    }
+
+    const group = (block: Block, title: string) => {
+      const list = (brief.items ?? []).filter(it => it.block === block)
+      if (list.length === 0) return null
+      const isFolded = ui.folded.includes(block)
+      const open = list.filter(
+        it => !it.send && !ui.staged[itemKey(it.n)] && !ui.sent[itemKey(it.n)],
+      )
+      return (
+        <Box key={`g-${block}`} flexDirection="column" marginTop={1}>
+          <Box flexDirection="row" gap={1} alignItems="center">
+            <Button
+              key={`fold-${block}`}
+              plain
+              label={`${isFolded ? '▸' : '▾'} ${title} (${list.length})`}
+              onPress={() => change(u => ({ ...u, folded: toggle(u.folded, block) }))}
+            />
+            {canAct && open.length > 0 && (
+              <Button
+                key={`all-${block}`}
+                label={`Approve all ${open.length}`}
+                onPress={() =>
+                  change(u => {
+                    const staged = { ...u.staged }
+                    for (const it of open) staged[itemKey(it.n)] = { verb: 'ok' }
+                    return { ...u, staged }
+                  })
+                }
+              />
+            )}
+          </Box>
+          {!isFolded && list.map(item)}
+        </Box>
+      )
+    }
+
+    // --- unnumbered lists ---
+
+    const row = (kind: 's' | 'f' | 'r' | 'c', r: Row, i: number) => {
+      const k = rowKey(kind, r)
+      const isKeptFromRest = kind === 'r' && ui.restKeep.includes(k)
+      return (
+        <Box key={`${k}-${i}`} flexDirection="column" marginBottom={1}>
+          <Box flexDirection="row" gap={1} flexWrap="wrap">
+            {r.n !== undefined && <Text bold>#{r.n}</Text>}
+            <Text bold>{r.who ?? ''}</Text>
+            <Text wrap="wrap">{r.what ?? r.text ?? ''}</Text>
+            {r.default ? <Text dimColor>default: {r.default}</Text> : null}
+          </Box>
+          {status(k)}
+          <Box flexDirection="row" gap={1} flexWrap="wrap">
+            {r.thread && !r.thread.startsWith('tf:') && kind !== 'c' && (
+              <Button
+                key={`open-${k}`}
+                plain
+                label={ui.open.includes(k) ? '▾ hide' : '▸ show'}
+                onPress={() => change(u => ({ ...u, open: toggle(u.open, k) }))}
+              />
+            )}
+            {gmail(r, k)}
+            {canAct && kind === 'c' && (
+              <Button key={`reopen-${k}`} label="Reopen" onPress={() => stage(k, { verb: 'reopen' })} />
+            )}
+            {canAct && kind !== 'c' && kind !== 'r' && (
+              <Button key={`done-${k}`} label="Done" onPress={() => stage(k, { verb: 'done' })} />
+            )}
+            {canAct && kind === 's' && (
+              <Select
+                key={`later-${k}`}
+                label="Later"
+                options={later}
+                onSelect={value => stage(k, { verb: 'later', date: value })}
+              />
+            )}
+            {canAct && kind === 'r' && ui.restAll && (
+              <Button
+                key={`keep-${k}`}
+                label={isKeptFromRest ? 'Kept out of archive · undo' : 'Keep out of archive'}
+                onPress={() => change(u => ({ ...u, restKeep: toggle(u.restKeep, k) }))}
+              />
+            )}
+            {canAct && kind !== 'c' && (
+              <Button
+                key={`fbt-${k}`}
+                plain
+                label="feedback"
+                onPress={() => change(u => ({ ...u, feedbackOpen: toggle(u.feedbackOpen, k) }))}
+              />
+            )}
+          </Box>
+          {feedback(k)}
+          {ui.open.includes(k) && content(k, ROW_NAME[kind] ?? '', r)}
+        </Box>
+      )
+    }
+
+    const list = (
+      kind: 's' | 'f' | 'r' | 'c',
+      title: string,
+      rows: Row[] | undefined,
+      extra?: unknown,
+    ) => {
+      if (!rows || rows.length === 0) return null
+      const fold = `list-${kind}`
+      const isFolded = ui.folded.includes(fold)
+      return (
+        <Box key={fold} flexDirection="column" marginTop={1}>
+          <Box flexDirection="row" gap={1} alignItems="center">
+            <Button
+              key={`fold-${fold}`}
+              plain
+              label={`${isFolded ? '▸' : '▾'} ${title} (${rows.length})`}
+              onPress={() => change(u => ({ ...u, folded: toggle(u.folded, fold) }))}
+            />
+            {extra as never}
+          </Box>
+          {!isFolded && (
+            <Box flexDirection="column" paddingLeft={2}>
+              {rows.map((r, i) => row(kind, r, i))}
+            </Box>
+          )}
+        </Box>
+      )
+    }
+
+    // --- header and footer ---
+
+    const lines = composeLines(brief, ui)
+    const text = composeMessage(brief, ui)
+    const choiceCount = lines.size
+    const items = brief.items ?? []
+    const counts = GROUPS.map(g => [g.block, items.filter(it => it.block === g.block).length] as const)
+      .filter(([, n]) => n > 0)
+      .map(([b, n]) => `${b} ${n}`)
+      .join(' · ')
+
+    // Marked as sent before the message goes, so a second press while the
+    // chat is busy finds nothing left to send; put back if the send fails.
+    const send = async () => {
+      if (!text) return
+      const before = ui
+      await change(u => {
+        const sent = { ...u.sent }
+        for (const [k, words] of lines) sent[k] = words
+        return { ...u, sent, staged: {}, notes: {}, selected: [], feedbackOpen: [], restAll: false, restKeep: [] }
+      })
+      try {
+        await $.prompt.submit({
+          text,
+          asUser: true,
+          consent: 'Pressed "Send to Claude" in the Email brief pane',
+        })
+      } catch {
+        await change(() => before)
+      }
+    }
+
+    const approveSelected = () =>
+      change(u => {
+        const staged = { ...u.staged }
+        for (const k of u.selected) staged[k] = { verb: 'ok' }
+        return { ...u, staged, selected: [] }
+      })
+
+    const footer = (
+      <Box
+        key="footer"
+        flexDirection="column"
+        marginTop={1}
+        borderStyle="round"
+        borderColor={choiceCount > 0 ? 'suggestion' : undefined}
+        borderDimColor={choiceCount === 0}
+        paddingX={1}
+      >
+        {isStale && (
+          <Text color="error" wrap="wrap">
+            This brief is from {brief.date}, not today. Choices can't be sent from an old brief: run today's brief first.
+          </Text>
+        )}
+        {!isStale && !isBound && !brief.preview && (
+          <Text color="warning" wrap="wrap">
+            View only: choices are sent from the chat that wrote this brief (the brief chat), not from here.
+          </Text>
+        )}
+        {brief.preview && (
+          <Text color="warning" wrap="wrap">
+            Preview built from the thread state, not a brief run. Practice: try Approve, Later, Feedback and the rest; your choices collect here, but nothing is sent from a preview.
+          </Text>
+        )}
+        {ui.selected.length > 0 && canAct && (
+          <Button
+            key="approve-selected"
+            label={`Approve the ${ui.selected.length} ticked`}
+            onPress={approveSelected}
+          />
+        )}
+        <Text bold>
+          {choiceCount === 0 ? 'No choices yet' : `${choiceCount} choice${choiceCount === 1 ? '' : 's'} ready`}
+        </Text>
+        {text ? (
+          <Text dimColor mono wrap="wrap">
+            {text}
+          </Text>
+        ) : (
+          <Text dimColor wrap="wrap">
+            Approve, Later, Keep, Done, Send this draft and Feedback collect here. Nothing happens until you send them.
+          </Text>
+        )}
+        {canAct && text !== '' && (
+          <Box flexDirection="row" gap={1} marginTop={1} flexWrap="wrap">
+            {canSend && (
+              <Button key="send-all" variant="primary" label={`Send to Claude (${choiceCount})`} onPress={send} />
+            )}
+            {canSend && (
+              <Button
+                key="fill"
+                label="Put in message box"
+                onPress={async () => {
+                  await $.prompt.fill({ text, mode: 'replace' })
+                }}
+              />
+            )}
+            <Button
+              key="clear"
+              plain
+              label="Clear choices"
+              onPress={() => change(u => ({ ...u, staged: {}, notes: {}, selected: [], restAll: false, restKeep: [] }))}
+            />
+          </Box>
+        )}
+      </Box>
+    )
+
+    const written = brief.written_at ? brief.written_at.slice(11, 16) : ''
+    const day = new Date(`${brief.date}T12:00:00`)
+    const reload = (
+      <Button
+        key="reload"
+        plain
+        label="reload"
+        onPress={async () => {
+          cache = null
+          await update($, tick, n => n + 1)
+        }}
+      />
+    )
+
+    // ---------- the full window: category tabs, list left, email right ----------
+
+    if (isFull) {
+      const badge = (key: string, text: string, color: string) => (
+        <Box key={key} backgroundColor={color} paddingX={1}>
+          <Text color="inverseText" bold>
+            {text}
+          </Text>
+        </Box>
+      )
+
+      const hasAreas = items.some(it => it.area)
+      type Tab = { id: string; label: string; title: string; list: Item[] }
+      const tabs: Tab[] = [{ id: 'all', label: 'All', title: 'All emails', list: items }]
+      for (const a of AREAS) {
+        if (!hasAreas && a.id !== 'hr') continue
+        const inArea = items.filter(it => areaOf(it) === a.id)
+        if (inArea.length > 0) tabs.push({ id: a.id, label: a.tab, title: a.title, list: inArea })
+      }
+      const listRows =
+        (brief.closed?.length ?? 0) + (brief.still_open?.length ?? 0) + (brief.fyi?.length ?? 0) + (brief.rest?.length ?? 0)
+      if (listRows > 0) {
+        tabs.push({ id: 'lists', label: `Closed · FYI · Rest ${listRows}`, title: 'Closed, still open, FYI and the rest', list: [] })
+      }
+      const tab = tabs.find(t => t.id === ui.tab) ?? tabs[0]!
+
+      const byUrgency = (l: Item[]) =>
+        [...l].sort((a, b) => Number(b.urgent === true) - Number(a.urgent === true) || a.n - b.n)
+      const hasNeeds = items.some(it => it.need)
+      const need = hasNeeds ? ui.need : 'all'
+      const shown = need === 'all' ? tab.list : tab.list.filter(it => it.need === need)
+      const ordered = GROUPS.flatMap(g => byUrgency(shown.filter(it => it.block === g.block)))
+      const focused =
+        ordered.find(it => itemKey(it.n) === ui.focus) ?? ordered.find(it => it.urgent) ?? ordered[0]
+
+      const focus = async (it: Item, toTab?: string) => {
+        await change(u => ({ ...u, focus: itemKey(it.n), tab: toTab ?? u.tab }))
+        try {
+          await $.ui.scroll({ in: PANE, to: { key: 'detail' }, block: 'nearest' })
+        } catch {
+          // Scrolling is a nicety: the item is focused either way.
+        }
+      }
+
+      // --- summary tiles ---
+
+      const urgentItems = byUrgency(items.filter(it => it.urgent))
+      const decided = items.filter(it => ui.staged[itemKey(it.n)] || ui.sent[itemKey(it.n)]).length
+      const tile = (key: string, n: number, word: string, color: string) =>
+        n > 0 ? badge(key, `${n} ${word}`, color) : null
+      const tiles = (
+        <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+          {tile('t-urgent', urgentItems.length, 'urgent', 'error')}
+          {tile('t-h', items.filter(it => it.conf === 'H').length, 'high', 'success')}
+          {tile('t-m', items.filter(it => it.conf === 'M').length, 'medium', 'warning')}
+          {tile('t-l', items.filter(it => (it.conf ?? 'L') === 'L').length, 'low', 'inactive')}
+          <Text dimColor>
+            {decided}/{items.length} decided
+            {brief.inbox !== undefined ? ` · inbox ${brief.inbox}` : ''}
+          </Text>
+        </Box>
+      )
+
+      // --- tabs ---
+
+      const tabBar = (
+        <Box key="tabs" flexDirection="row" gap={1} flexWrap="wrap" alignItems="center">
+          {tabs.map(t => {
+            const urgent = t.list.filter(it => it.urgent).length
+            const open = t.list.filter(it => !ui.staged[itemKey(it.n)] && !ui.sent[itemKey(it.n)]).length
+            const label =
+              t.id === 'lists'
+                ? t.label
+                : `${t.label} ${open}${open !== t.list.length ? `/${t.list.length}` : ''}${urgent ? ` ⚑${urgent}` : ''}`
+            return t.id === tab.id ? (
+              <Button key={`tab-${t.id}`} variant="primary" label={label} onPress={() => undefined} />
+            ) : (
+              <Button
+                key={`tab-${t.id}`}
+                label={label}
+                onPress={() => change(u => ({ ...u, tab: t.id, focus: '' }))}
+              />
+            )
+          })}
+        </Box>
+      )
+
+      // --- what to do: the second filter ---
+
+      const isOpen = (it: Item) => !ui.staged[itemKey(it.n)] && !ui.sent[itemKey(it.n)]
+      const closable = shown.filter(it => it.need === 'close' && !it.send && isOpen(it))
+      const needBar = hasNeeds ? (
+        <Box key="needs" flexDirection="row" gap={1} flexWrap="wrap" alignItems="center">
+          {[{ id: 'all', label: 'Everything' }, ...NEEDS].map(x => {
+            const list = x.id === 'all' ? tab.list : tab.list.filter(it => it.need === x.id)
+            const open = list.filter(isOpen).length
+            const label = `${x.label} ${open}`
+            return x.id === need ? (
+              <Button key={`need-${x.id}`} variant="primary" label={label} onPress={() => undefined} />
+            ) : (
+              <Button
+                key={`need-${x.id}`}
+                plain
+                label={label}
+                onPress={() => change(u => ({ ...u, need: x.id, focus: '' }))}
+              />
+            )
+          })}
+          {canAct && need === 'close' && closable.length > 0 && (
+            <Button
+              key="close-all"
+              label={`Close all ${closable.length}`}
+              onPress={() =>
+                change(u => {
+                  const staged = { ...u.staged }
+                  for (const it of closable) staged[itemKey(it.n)] = { verb: 'done' }
+                  return { ...u, staged }
+                })
+              }
+            />
+          )}
+        </Box>
+      ) : null
+
+      // --- the list on the left ---
+
+      const rowCard = (it: Item) => {
+        const k = itemKey(it.n)
+        const conf = CONF[it.conf ?? 'L']
+        const isFocus = focused?.n === it.n
+        const d = ui.staged[k]
+        const sentWords = ui.sent[k]
+        return (
+          <Box
+            key={`row-${k}`}
+            flexDirection="column"
+            borderStyle="round"
+            borderColor={isFocus ? 'suggestion' : it.urgent ? 'error' : d ? 'success' : undefined}
+            borderDimColor={!isFocus && !it.urgent && !d}
+            paddingX={1}
+            hover={{ borderColor: 'suggestion' }}
+          >
+            <Box flexDirection="row" gap={1} alignItems="center">
+              {canAct && !it.send && (
+                <Button
+                  key={`sel-${k}`}
+                  plain
+                  label={ui.selected.includes(k) ? '☑' : '☐'}
+                  onPress={() => change(u => ({ ...u, selected: toggle(u.selected, k) }))}
+                />
+              )}
+              {badge(`b-${k}`, it.conf ?? 'L', conf.color)}
+              {it.urgent ? (
+                <Text color="error" bold>
+                  ⚑
+                </Text>
+              ) : null}
+              <Button key={`focus-${k}`} plain onPress={() => focus(it)}>
+                <Text bold={isFocus}>
+                  #{it.n} {it.who ?? ''}
+                </Text>
+              </Button>
+            </Box>
+            {it.ask ? (
+              <Text dimColor wrap="truncate-end">
+                {it.ask}
+              </Text>
+            ) : null}
+            {(need === 'all' && needLabel(it)) || lastLine(it) ? (
+              <Text wrap="truncate-end">
+                {need === 'all' && needLabel(it) ? <Text bold>{needLabel(it)}</Text> : null}
+                {need === 'all' && needLabel(it) && lastLine(it) ? ' · ' : ''}
+                <Text dimColor>{lastLine(it)}</Text>
+              </Text>
+            ) : null}
+            {d ? (
+              <Text color="success" wrap="truncate-end">
+                ✓ {describe(d)}
+                {ui.notes[k] ? ' · feedback' : ''}
+              </Text>
+            ) : sentWords ? (
+              <Text dimColor wrap="truncate-end">
+                sent: {sentWords}
+              </Text>
+            ) : ui.notes[k] ? (
+              <Text color="suggestion">✎ feedback</Text>
+            ) : null}
+          </Box>
+        )
+      }
+
+      const subgroup = (block: Block, title: string) => {
+        const list = byUrgency(shown.filter(it => it.block === block))
+        if (list.length === 0) return null
+        const isFolded = ui.folded.includes(block)
+        const open = list.filter(it => !it.send && !ui.staged[itemKey(it.n)] && !ui.sent[itemKey(it.n)])
+        return (
+          <Box key={`sg-${block}`} flexDirection="column" gap={0}>
+            <Box flexDirection="row" gap={1} alignItems="center">
+              <Button
+                key={`fold-${block}`}
+                plain
+                label={`${isFolded ? '▸' : '▾'} ${title} (${list.length})`}
+                onPress={() => change(u => ({ ...u, folded: toggle(u.folded, block) }))}
+              />
+              {canAct && block === 'high' && open.length > 0 && (
+                <Button
+                  key={`all-${tab.id}-high`}
+                  label={`Approve all ${open.length}`}
+                  onPress={() =>
+                    change(u => {
+                      const staged = { ...u.staged }
+                      for (const it of open) staged[itemKey(it.n)] = { verb: 'ok' }
+                      return { ...u, staged }
+                    })
+                  }
+                />
+              )}
+            </Box>
+            {!isFolded && list.map(rowCard)}
+          </Box>
+        )
+      }
+
+      // --- the email on the right ---
+
+      const detail = (it: Item | undefined) => {
+        if (!it) {
+          return (
+            <Text dimColor>
+              {need === 'all' ? 'Nothing in this tab.' : (NEEDS.find(x => x.id === need)?.empty ?? '')}
+            </Text>
+          )
+        }
+        const k = itemKey(it.n)
+        const conf = CONF[it.conf ?? 'L']
+        const at = ordered.indexOf(it)
+        const prev = ordered[at - 1]
+        const next = ordered[at + 1]
+        const area = AREAS.find(a => a.id === areaOf(it))
+        const group = GROUPS.find(g => g.block === it.block)
+        return (
+          <Box flexDirection="column" gap={1}>
+            <Box flexDirection="row" justifyContent="space-between" alignItems="center" flexWrap="wrap">
+              <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+                {badge(`d-conf-${k}`, conf.word, conf.color)}
+                {it.urgent ? badge(`d-urg-${k}`, '⚑ URGENT', 'error') : null}
+                {needLabel(it) ? badge(`d-need-${k}`, needLabel(it)!.toUpperCase(), 'suggestion') : null}
+                <Text dimColor>
+                  {hasAreas && area ? `${area.title} · ` : ''}
+                  {group?.title ?? ''}
+                </Text>
+              </Box>
+              <Box flexDirection="row" gap={1} alignItems="center">
+                {prev ? <Button key="prev" plain label="◂ prev" onPress={() => focus(prev)} /> : null}
+                <Text dimColor>
+                  {at + 1} of {ordered.length}
+                </Text>
+                {next ? <Button key="next" plain label="next ▸" onPress={() => focus(next)} /> : null}
+              </Box>
+            </Box>
+            <Text size="heading" bold wrap="wrap">
+              #{it.n} · {it.who ?? ''}
+            </Text>
+            {it.urgent && it.urgent_why ? (
+              <Text color="error" wrap="wrap">
+                Urgent: {it.urgent_why}
+              </Text>
+            ) : null}
+            {it.ask ? <Text wrap="wrap">{it.ask}</Text> : null}
+            <Box flexDirection="column" borderStyle="round" borderColor={conf.color} paddingX={1}>
+              <Text bold>Recommendation</Text>
+              <Text wrap="wrap">{it.rec || '(none given)'}</Text>
+              {it.grounds ? (
+                <Text dimColor wrap="wrap">
+                  Grounds: {it.grounds}
+                </Text>
+              ) : null}
+              {it.why && it.conf !== 'H' ? (
+                <Text dimColor wrap="wrap">
+                  {it.conf === 'L' ? 'KB gap' : 'Why not High'}: {it.why}
+                </Text>
+              ) : null}
+            </Box>
+            {it.extra ? <Text wrap="wrap">{it.extra}</Text> : null}
+            {status(k)}
+            {it.send && canAct ? (
+              <Text color="suggestion" wrap="wrap">
+                Recommended: send the draft below. Read it, then press Send this draft.
+              </Text>
+            ) : null}
+            {actions(k, it, { approve: true, sendDraft: it.send === true, inline: true })}
+            {feedback(k)}
+            <Box flexDirection="column" borderStyle="single" borderDimColor paddingX={1}>
+              <Text bold>
+                Thread
+                {it.messages?.length ? ` · ${it.messages.length} message${it.messages.length === 1 ? '' : 's'}` : ''}
+              </Text>
+              {it.last_by === 'me' ? (
+                <Text key={`last-${k}`} color="warning" wrap="wrap">
+                  You wrote last{it.last_at ? ` (${it.last_at})` : ''}: nothing new from them since.
+                </Text>
+              ) : it.last_by === 'them' ? (
+                <Text key={`last-${k}`} dimColor wrap="wrap">
+                  They wrote last{it.last_at ? ` (${it.last_at})` : ''}.
+                </Text>
+              ) : null}
+              {content(k, String(it.n), it)}
+            </Box>
+          </Box>
+        )
+      }
+
+      const body =
+        tab.id === 'lists' ? (
+          <Box key="lists" flexDirection="column">
+            {list('c', 'Closed for you', brief.closed)}
+            {list('s', 'Still open', brief.still_open)}
+            {list('f', 'FYI', brief.fyi)}
+            {list(
+              'r',
+              'Rest',
+              brief.rest,
+              canAct ? (
+                <Button
+                  key="rest-all"
+                  label={ui.restAll ? 'Archive the rest · chosen (undo)' : 'Archive the rest'}
+                  onPress={() => change(u => ({ ...u, restAll: !u.restAll, restKeep: [] }))}
+                />
+              ) : null,
+            )}
+          </Box>
+        ) : (
+          <Box key="columns" flexDirection="row" gap={2} alignItems="flex-start">
+            <Box flexDirection="column" width="38%" flexShrink={0} gap={1}>
+              <Text bold>{tab.title}</Text>
+              {GROUPS.map(g => subgroup(g.block, g.title))}
+            </Box>
+            <Box
+              key="detail"
+              flexDirection="column"
+              flexGrow={1}
+              flexShrink={1}
+              borderStyle="round"
+              borderColor="suggestion"
+              paddingX={1}
+            >
+              {detail(focused)}
+            </Box>
+          </Box>
+        )
+
+      return deskView(
+        <Box key="emails" flexDirection="column" gap={1}>
+          <Box flexDirection="row" justifyContent="space-between" alignItems="center" flexWrap="wrap">
+            <Box flexDirection="row" gap={1} alignItems="center">
+              <Text bold>
+                Emails · brief of {DAY[day.getDay()]} {ddmm(day)}
+              </Text>
+              <Text dimColor>written {written}</Text>
+              {brief.preview ? badge('t-preview', 'PREVIEW', 'warning') : null}
+              {reload}
+            </Box>
+            {tiles}
+          </Box>
+          {brief.status || brief.summary || brief.headline ? (
+            <Box flexDirection="column">
+              {brief.headline ? <Text bold wrap="wrap">{brief.headline}</Text> : null}
+              {brief.summary ? <Text wrap="wrap">{brief.summary}</Text> : null}
+              {brief.status ? <Text dimColor wrap="wrap">{brief.status}</Text> : null}
+            </Box>
+          ) : null}
+          {footer}
+          {tabBar}
+          {needBar}
+          {body}
+        </Box>,
+        brief,
+      )
+    }
+
+
+    return (
+      <Box flexDirection="column" paddingX={1}>
+        <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+          <Text size="heading" bold>
+            Email brief · {DAY[day.getDay()]} {ddmm(day)}
+          </Text>
+          <Text dimColor>
+            written {written}
+            {brief.preview ? ' · preview' : ''}
+          </Text>
+          {reload}
+          <Button
+            key="full"
+            plain
+            label="⤢ full window"
+            onPress={async () => {
+              await $.ui.open({ id: PANE, title: TITLE, placement: 'full' })
+            }}
+          />
+        </Box>
+        {brief.status ? <Text dimColor wrap="wrap">{brief.status}</Text> : null}
+        {brief.summary ? <Text wrap="wrap">{brief.summary}</Text> : null}
+        {brief.headline ? <Text bold wrap="wrap">{brief.headline}</Text> : null}
+        <Text dimColor>
+          {counts}
+          {brief.inbox !== undefined ? ` · inbox ${brief.inbox}` : ''}
+        </Text>
+        {list('c', 'Closed for you', brief.closed)}
+        {GROUPS.map(g => group(g.block, g.title))}
+        {list('s', 'Still open', brief.still_open)}
+        {list('f', 'FYI', brief.fyi)}
+        {list(
+          'r',
+          'Rest',
+          brief.rest,
+          canAct ? (
+            <Button
+              key="rest-all"
+              label={ui.restAll ? 'Archive the rest · chosen (undo)' : 'Archive the rest'}
+              onPress={() => change(u => ({ ...u, restAll: !u.restAll, restKeep: [] }))}
+            />
+          ) : null,
+        )}
+        {footer}
+      </Box>
+    )
+  })
+}

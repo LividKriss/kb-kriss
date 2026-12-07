@@ -25,6 +25,7 @@ Part B of the [daily run](/email/daily-run.md), and the afternoon sweep (part D:
 
 0. **Status line**: did part A run, any `[STOP-SENDING]` draft, and whether the PowerOffice payments check is still running (its results are added when they come; the brief never waits for it).
 1. **Closed for you**: one line listing what the brief closed before presenting, each with its evidence in a few words (e.g. "Bube 0017 (paid 14.11, PO ledger) · Frameless task (SH-00180/181 exist)"), and a short number so "reopen 5" undoes it.
+1b. **Tasks** (Kriss, 2026-12-07, [tasks](/desk/tasks.md)): from the task list (`ledger.py task-get --open`), checked like any item before they are shown: every overdue task and every task due today is a numbered row in the block its confidence puts it in (`# · Task (due, how late) · Recommendation · Grounds`; e.g. "close: PowerOffice shows it paid 04.12", "pay today", "new date or drop?" for a soft date passed). One line after the rows: `This week: n tasks (who – what · day, …) · meetings: <day time title>, …` from the task list and the calendar ([calendar](/desk/calendar.md)). A task and an email about the same matter are **one row**: the email row names the task.
 2. **Summary**: one line of counts (`High 6 · Medium 5 · Low 4 · Payments 9 · Waiting 3 · FYI 18 · Noise 41`), then one sentence on the most important thing today.
 3. **High: will do on "ok high"**: `# · Item (who, what) · Action · Grounds`. Actions: close or archive (with evidence it is settled), execute a prepared task, file or forward a voucher per its Process. Kriss can exclude items: "ok high except 4". **Sending email is never part of "ok high":** a recommended send shows the full draft text and waits for "send 3" on that email ([send policy](/email/send-policy.md)), until the send policy itself is changed.
 4. **Medium: recommend**: `# · Item · Recommendation · Why not High` (e.g. "rule is draft", "first time", "PDF not read"). Drafts are linked, and shown in full when the recommendation is to send.
@@ -45,15 +46,16 @@ Part B of the [daily run](/email/daily-run.md), and the afternoon sweep (part D:
 
 **Inbox zero — the brief's finish line** (Kriss, 2026-11-26): the brief is done when the inbox is empty except for what Kriss chose to keep. Every thread in the inbox when the brief starts ends as one of:
 - **done**: settled, sent or decided as no action → archived and read;
-- **waiting**: waits on someone else → archived with `AI/Waiting` (the follow-up rule brings it back if nobody answers);
-- **later**: put off to a date → archived and read with `AI/Later`, back in the inbox on that date (`bs later`, `bs due`);
+- **waiting**: waits on someone else → archived with `AI/Waiting` and a follow-up task due on the nudge date;
+- **task**: work that is not a reply (pay, decide, read, a system task) → a task in the task list, the thread archived (Kriss, 2026-12-07, [tasks](/desk/tasks.md));
+- **later**: put off to a date → a task with that date (`ledger.py task-add` with `status: later`, `later_until`), the thread archived and read; the Desk brings the task back on the date. (Threads put off before 2026-12-07 still come back through `bs due`.)
 - **keep**: Kriss wants it in the inbox unprocessed for now → stays, marked read (`bs keep`). Keep is for a handful of items, not a parking place: a thread kept three briefs in a row is asked about as "later or done?".
 
 After Kriss's answers the brief runs `bs inbox`, asks once about anything left with a default ("12 left: 9 → archive, 3 → later Mon; ok?"), and ends on `inbox: 0 left (keep K)`. Approval mode is unchanged: nothing is archived, put off or closed without Kriss's word, except what the sort run already archives (FYI, Noise, Waiting, HR, threads whose last message is Kriss's own).
 
 **Answers are recorded:** every numbered item's recommendation and Kriss's answer go into the decision ledger (`scripts/email/ledger.py decision-add`): `agree` when he accepts it as given, `changed` when he decides otherwise or edits it, `rejected`, `later`. Facts and decisions in his answers are written to the KB at once (livid-kb AGENTS.md §8).
 
-**Decisions are remembered:** "skip", "handled", "no action" → the thread is closed (`gmail_tool.py done`); "later 5 fri" → archived with `AI/Later` and hidden until that date (brief state, `docs/brief-run.md`); "keep 5" → stays in the inbox, read. The brief never asks about the same thread again unless new mail has arrived in it or a hidden item's date has come.
+**Decisions are remembered:** "skip", "handled", "no action" → the thread is closed (`gmail_tool.py done`) and its task, if any, closed; "later 5 fri" → a task until that date and the thread archived (`docs/brief-run.md`); "task 5" → a task with no date unless Kriss gives one, the thread archived; "keep 5" → stays in the inbox, read. The brief never asks about the same thread again unless new mail has arrived in it or a hidden item's date has come.
 
 **Documents:** a row whose thread has a `[Doc]` draft carries its key facts ("PL: 3 ctn, ETD 30.10"); the full summary on request.
 

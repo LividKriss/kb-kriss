@@ -32,7 +32,14 @@ Input (written by the brief chat; every field optional unless named):
                    "urgent": true when it needs Kriss today (email/urgency.md), "urgent_why": str}],
    "still_open": [{"thread": id, "who": str, "what": str, "default": str}],
    "fyi":        [{"thread": id, "who": str, "what": str}],
-   "rest":       [{"thread": id, "who": str, "what": str}]}
+   "rest":       [{"thread": id, "who": str, "what": str}],
+   "calendar":   {"as_of": "YYYY-MM-DDTHH:MM", "events": [{"start": "YYYY-MM-DD" or "YYYY-MM-DDTHH:MM",
+                  "end": same, "all_day": bool, "title": str, "busy": true for a private calendar,
+                  "link": str, "attendees": int, "needs_answer": bool}]}}
+
+The calendar is the Desk's snapshot of the next 7 days (kb/desk/calendar.md). Events marked "busy" (Kriss's
+private calendars) keep only their times: any title, link or attendee count is removed here, so private
+events never reach the Desk's file.
 
 AREAS (the pane's category tabs): production, logistics, wholesale, stores, internal, finance,
 authorities, systems, other. HR items always show under HR, whatever their area.
@@ -236,7 +243,24 @@ def guess_need(item: dict) -> str:
     return "followup" if item.get("last_by") == "me" else "reply"
 
 
+def clean_calendar(brief: dict) -> None:
+    """Private calendars are busy/free only (kb/desk/calendar.md rule 2): keep the times, drop the rest."""
+    cal = brief.get("calendar")
+    if not isinstance(cal, dict):
+        brief.pop("calendar", None)
+        return
+    events = []
+    for ev in cal.get("events", []):
+        if not isinstance(ev, dict) or not ev.get("start"):
+            continue
+        if ev.get("busy"):
+            ev = {k: ev[k] for k in ("start", "end", "all_day") if k in ev} | {"busy": True}
+        events.append(ev)
+    brief["calendar"] = {"as_of": cal.get("as_of") or now()[:16], "events": events}
+
+
 def enrich(brief: dict, preview: bool = False) -> dict:
+    clean_calendar(brief)
     f = Fetcher()
     people, orgs = counterpart_index() if preview else ({}, {})
     for it in brief.get("items", []):
