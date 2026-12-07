@@ -23,6 +23,7 @@ Kriss engaged her in Nov 2025 to extend LIVID trademark protection beyond Norway
 Norwegian, "Hei Stine", very short decisions ("Det er ok"). Copies Jens Olav Dankertsen, who signs formal documents.
 
 # History
+- 2026-12-04: Jens Olav and Kriss both told her Livid has no need for class 35 in Japan and is fine to limit or drop it; no formal instruction to file yet in the thread ([thread](https://mail.google.com/mail/u/0/#all/1a23c1dda3fa6242)).
 - 2026-12-03: Reported a provisional refusal in Japan for IR 1904269, class 35 only; reply due 2027-02-19; recommends limiting via WIPO (about NOK 6,900) ([thread](https://mail.google.com/mail/u/0/#all/1a23c1dda3fa6242)).
 - 2026-11-12: Bryn Aarflot (Inger Viig, cc Stine) reported the US registration of LIVID (IR 1904269, US reg. 8537777, classes 25 and 35) granted 2026-11-10; proof of use due 2031-11-10. Kriss informed Jens Olav on 11-17; no action ([thread](https://mail.google.com/mail/u/0/#all/1a1cf471b3385f45))
 - 2026-11-17: Closed, no mail since 2026-10-20: SV: HASTER! Nektelse i Kina — Livid IR 1904269
@@ -37,6 +38,7 @@ Norwegian, "Hei Stine", very short decisions ("Det er ok"). Copies Jens Olav Dan
 - 2025-11-19: Kriss asked for options and prices to register LIVID in the US, Japan, South Korea and China.
 
 # Open threads
+- Japan class 35 refusal (IR 1904269): Livid agreed to limit/drop class 35; waits for Livid's instruction to file the limitation with WIPO before 2027-02-19 ([thread](https://mail.google.com/mail/u/0/#all/1a23c1dda3fa6242))
 - None.
 
 # Links

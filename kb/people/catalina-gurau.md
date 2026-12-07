@@ -23,6 +23,7 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-12-04: Christopher replied: Beige Drill QR labels now ordered from Nilorn (rush being checked); asked her the latest date she needs them, otherwise production continues without ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399)).
 - 2026-12-03: Confirmed receipt of QR labels shipped 26.11 but reported labels for Solace Chino Japan Beige Drill (61 pcs) missing ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399)).
 - 2026-12-03: Kriss asked her for a copy of invoice 137 ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6fbfa6f821)).
 - 2026-12-02: Closed, no mail since 2026-11-18: Label order TRO-00007 · Siluete
@@ -63,7 +64,7 @@ English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands techni
 - MO-0019 barcode sticker: waiting for Siluete to centre the barcode, then Christopher approves (2026-12-01) ([thread](https://mail.google.com/mail/u/0/#all/1a0a02ce2074d1dc))
 - FW26 Production Booking — Fuller Chino quantities agreed 2026-11-18 (Navy 200, Khaki 230). Livid owes the updated MO (MO-0019 must go back to draft before sizes can change) and an answer on which sizes may be reduced if fabric falls short ([thread](https://mail.google.com/mail/u/0/#all/19f4728d6467edf1))
 - MO-SS27-10 prices — Kriss offered EUR 24,185.50 on 19.11 (priority items without surcharge); Catalina rejected it on 24.11 (surcharge stays) and on 03.12 added EUR 3.50 dyeing to Kaylan (EUR 39.00). Livid owes an answer; order not yet locked ([thread](https://mail.google.com/mail/u/0/#all/1a0ee4cffb383fc5))
-- Livid — SS27 Production — Transparency/QR Code — Siluete — labels for Fuller Chino and Solace Chino ship 27 November; Christopher owes the tracking number ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399))
+- Livid — SS27 Production — Transparency/QR Code — Siluete — Fuller/Solace labels shipped 26.11 (DHL); Beige Drill labels (61 pcs) missing, ordered from Nilorn 2026-12-04, Siluete to say the latest date it needs them ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399))
 
 # Links
 - Organization: [Siluete Prod](kb://livid/organizations/manufacturers/siluete-prod.md)

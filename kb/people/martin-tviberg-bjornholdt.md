@@ -23,6 +23,7 @@ He has been Livid's account manager since the first freight talks in 2024-10. Li
 Norwegian, informal: "Hei Martin," and signs "Kristoffer" or with his signature only. Short and direct, and open about payment delays and the reasons for them. He sometimes copies support@quickship.no on operational questions. In the 2025-08 billing dispute he was firm and spelled out what he expected as compensation.
 
 # History
+- 2026-12-04: Asked Kriss to review Quickship's overdue invoices to Livid Jeans AS (list in an image) and revert ([thread](https://mail.google.com/mail/u/0/#all/1a24074eb2a4222e)).
 - 2026-12-01: Closed, no mail since 2026-11-16: Fraktrapport 300687
 - 2026-11-19: Overdue invoices 69570 (NOK 23,310) and 69772 (NOK 15,302.50) found paid 13.11 in PowerOffice; his 13.11 chase closed in the morning brief.
 - 2026-11-17: Closed, no mail since 2026-10-27: Utestående forfalte fakturaer — "Livid Jeans AS"
@@ -43,7 +44,7 @@ Norwegian, informal: "Hei Martin," and signs "Kristoffer" or with his signature 
 - 2025-03-26: Quickship sent its offer to Livid Jeans AS (subject only), followed by Webshipper/DEAR setup.
 
 # Open threads
-- None.
+- Overdue invoices to Livid Jeans AS: Martin waits for Kriss's feedback (asked 2026-12-04) ([thread](https://mail.google.com/mail/u/0/#all/1a24074eb2a4222e))
 
 # Links
 - Organization: [Quickship Logistics AS](kb://livid/organizations/suppliers/quickship.md)

@@ -23,6 +23,7 @@ Kriss deals with him on money (payments, statements, import VAT and clearance co
 English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always copies Paulo Teixeira and Ana Costa. Kriss is brief and firm when disputing costs, e.g. on the point that Norway is outside the EU.
 
 # History
+- 2026-12-04: Christopher (Kriss in copy) reported that the Nox Navy Starch production arrived with CF zippers too short on S and M (gap about 1.5–2 cm at collar and hem; L and the approved PPS are fine) and asked Dia to take back the S/M jackets, send measured lengths, and cover replacement and freight both ways. Luís answered that he would check; the zippers were ordered per the pattern maker's information, and it is common to split a shortage of up to about 3 cm between top and bottom. Lengths used came from his 2026-07-21 mail (Nox S 53, M 54.5, L 58, XL 60 cm) ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5)).
 - 2026-12-02: Confirmed Hayes Wide Suitpant Black and Fir Black Cady are in production, aim end of December ([thread](https://mail.google.com/mail/u/0/#all/1a1ef19933ceccfd)).
 - 2026-12-01: Kriss asked whether Hayes and Fir are in production; no answer as of 12-02. 2026-11-19: Kriss said Hayes Wide Suitpant Black (80 pcs) and Fir Black Cady (100 pcs) can go ahead; blazers and matching suit trousers are delayed because of budget; asked whether very long payment terms on the delayed items could keep everything in one production ([thread](https://mail.google.com/mail/u/0/#all/1a1ef19933ceccfd)).
 - 2026-11-30: Closed, no mail since 2026-11-16: DIA EXEMPLAR: Account statement
@@ -49,6 +50,7 @@ English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always co
 - 2025-09/10: SS26 production booking and PO (inferred from the subjects).
 
 # Open threads
+- Nox CF zipper shortage on S and M: Luís to check and come back; Livid asked Dia to cover replacement and freight, not yet confirmed ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5))
 - Styles cancelled · MO-0011 — Luís asked 2026-11-18 to confirm that all 310 trousers can be made together; production about to start; Livid owes an answer ([thread](https://mail.google.com/mail/u/0/#all/1a1ef19933ceccfd))
 
 # Links

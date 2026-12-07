@@ -23,12 +23,13 @@ Wholesale customer served through [Morten Solberg Anfinsen](/people/morten-solbe
 Norwegian, "Hei Jørgen,", short and practical, signed "Kristoffer".
 
 # History
+- 2026-12-04: Sent a restock request to Standard Agency (Kriss in copy): shelves need refilling with olabukser; restock form attached ("Livid supplering 4.des 26 Retro OT.xlsx") ([thread](https://mail.google.com/mail/u/0/#all/1a240163d3058557)).
 - 2026-11-12: Asked Kriss to send order confirmations to him directly instead of to Jørgen Sagmo (Retro) ([thread](https://mail.google.com/mail/u/0/#all/1a1bf02869bc8de9))
 - 2026-11-10: Kriss confirmed the restock as LO-0094, 37 of 48 pieces. Most ships from the central warehouse and some from the Trondheim store, so two parcels; the missing sizes were listed in the reply ([thread](https://mail.google.com/mail/u/0/#all/1a1bf02869bc8de9)).
 - 2026-10-15: Restock of Fuller, Miko and Fuller Rinse sent after the best sellers came back in stock; Kriss confirmed shipping the next day ([thread](https://mail.google.com/mail/u/0/#all/1a13f316b34ed3c8)).
 
 # Open threads
-- None.
+- Restock request of 2026-12-04 (form attached); no order confirmation yet ([thread](https://mail.google.com/mail/u/0/#all/1a240163d3058557))
 
 # Links
 - Organization: [Retro](kb://livid/organizations/customers/retro.md)

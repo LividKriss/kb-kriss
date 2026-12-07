@@ -19,6 +19,7 @@ Daily working contact: about 2,100 threads in 3 years, 117 with Kriss replying i
 # How Kriss communicates with them
 Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), often with no greeting. Longer mails start "Hei ole," or "Hei dere,". When Kriss writes in English to the wholesale customers and vintage suppliers Ole manages, he copies Ole.
 # History
+- 2026-12-04: Replied on Kriss's Gardener Pant SS27 margin review (Jens Olav suggested producing it and keeping all but the SSENSE pieces): with a fit photo he can take up the dialogue with Bube und Koenig, Lost in Pablos and Bogart; if the retail price (utpris) is raised, the wholesale price (innpris) can be adjusted to about cost price; SSENSE must keep its wholesale price, and he can tell them the retail price rises ([thread](https://mail.google.com/mail/u/0/#all/1a23c5100a65d219)). Same day he sent Kriss purchase planner feedback: creating a line per size one by one is slow (wants to pick a size system and add more), and the planner has no discount field, so he entered Mizuno at net price ([thread](https://mail.google.com/mail/u/0/#all/1a240d1f95e23318)).
 - 2026-12-04: Closed, no mail since 2026-11-19: Feillevering, Norda
 - 2026-12-04: Closed, no mail since 2026-11-20: Camperlab payment plan / overdue reminder
 - 2026-12-03: Kriss asked him to set the Neil trunks SS27 size distribution (250 Black, 250 Grey) in the purchase planner in Loom; he asked whether it can wait until tomorrow ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f6b8fefc0)).

@@ -23,6 +23,7 @@ Day-to-day order contact since 2026-05: Christopher Stangeby and Charlie Selvig 
 English, "Hello Francesca," / "Hello,", one to three lines; signs "Kristoffer". Usually cc's Christopher (and Charlie/Alessandro when they are on the thread).
 
 # History
+- 2026-12-04: Sent the final invoice for PO-00174 (shipment to Dia, UPS AWB 1ZW459840491705357 sent 11-23); Christopher said Kriss will follow up on payment ([thread](https://mail.google.com/mail/u/0/#all/1a19c6b3d220d27e)).
 - 2026-11-17: Closed, no mail since 2026-09-16: Purchase Order — PO-00128
 - 2026-11-06: Sent order confirmation 5/2853 for PO-00174 (series 16 snaps, hidden and visible head; delivery 23.11) to Christopher. It is marked as a sample order, and its price and split differ from the PO.
 - 2026-09-16: PO-00128 (2,000 snap buttons series 16 + two EURO die sets, FW26) shipped to Dia Exemplar on Livid's UPS account after Kriss confirmed it; delayed from 11 to 16 Sep by a plating problem.
@@ -35,7 +36,7 @@ English, "Hello Francesca," / "Hello,", one to three lines; signs "Kristoffer". 
 - 2026-06-04: Offered leather buttons at 150 pcs, below the 300 pcs MOQ, as a one-off.
 
 # Open threads
-- Purchase Order — PO-00174: the order confirmation's total and split don't match the PO, and it says sample where the PO says Bulk. Christopher/Kriss to check ([thread](https://mail.google.com/mail/u/0/#all/1a19c6b3d220d27e))
+- Purchase Order — PO-00174: final invoice received 2026-12-04, Kriss to pay; the order confirmation's total and split don't match the PO, and it says sample where the PO says Bulk. Christopher/Kriss to check ([thread](https://mail.google.com/mail/u/0/#all/1a19c6b3d220d27e))
 
 # Links
 - Organization: [Metalbottoni](kb://livid/organizations/suppliers/metalbottoni.md)

@@ -23,14 +23,15 @@ Sends statements for Livid Jeans' customer account at Rangel and asks for settle
 English, "Hello Susana", one or two lines promising a payment date. Copies wholesale@livid.no and help@livid.no.
 
 # History
+- 2026-12-04: New overdue statement, two invoices (11.09 and 30.09.2026, 30-day terms), EUR 3,898.56 in total; she asked for a settlement date. Livid support replied the same day that the invoice was forwarded to the correct entity and asked her to address invoices to invoice@livid.no ([thread](https://mail.google.com/mail/u/0/#all/199a3ce148cba409)).
 - 2026-08-10: Kriss promised same-day settlement of a seriously overdue statement (about EUR 6.9k).
 - 2026-08-05: Overdue statement sent, asking urgently for a payment schedule.
 - 2026-03-24: Overdue invoices (about EUR 1.7k); Kriss promised payment that week.
 - 2025-12-16: Asked for a settlement date on the current statement.
-- 2025-10-02: Overdue statement; Kriss replied (inferred from index).
+- 2025-10-02: Overdue statement (two invoices, EUR 4,998.63) with a warning that she would report it to credit insurance; Kriss replied that the payment had failed in Livid's system, that he had re-submitted it and that it should be paid that day ([thread](https://mail.google.com/mail/u/0/#all/199a3ce148cba409)).
 
 # Open threads
-- None.
+- Overdue statement of 2026-12-04 (EUR 3,898.56): settlement date asked; forwarded internally by support ([thread](https://mail.google.com/mail/u/0/#all/199a3ce148cba409))
 
 # Links
 - Organization: [Rangel Internacional Aérea e Marítima, S.A.](kb://livid/organizations/suppliers/rangel.md)

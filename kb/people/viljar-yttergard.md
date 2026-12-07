@@ -23,6 +23,7 @@ Since 2024-03 (first thread in index). Orders go through the agent Tue Duc Nguye
 Norwegian, "Hei Viljar," short and practical; signs "Kristoffer".
 
 # History
+- 2026-12-06: Sent Tue and Kriss a customer complaint on Kai Japan New Blue 30/32, bought 16.01.2026 (photos attached) ([thread](https://mail.google.com/mail/u/0/#all/1a24c3c69ec43a05)).
 - 2026-04-27: Kriss sent an overview of goods delivered on the SS26 order so BJ Sentrum could specify what to return.
 - 2026-04-07: Via Tue: BJ Sentrum wants to return the rest of the SS26 base-programme order (separate from an earlier Jekta return Kriss had processed).
 - 2026-02-17: Masterdata sent for the Sentrum order.
@@ -32,7 +33,7 @@ Norwegian, "Hei Viljar," short and practical; signs "Kristoffer".
 - 2024-03: "SWAP" thread forwarded (subject only).
 
 # Open threads
-- None.
+- Reklamasjon, Kai Japan New Blue 30/32 (bought 16.01.2026): waits for Livid/Standard Agency to look at the photos ([thread](https://mail.google.com/mail/u/0/#all/1a24c3c69ec43a05))
 
 # Links
 - Organization: [Brødrene Johannessen](kb://livid/organizations/customers/brodrene-johannessen.md)

@@ -23,6 +23,7 @@ Day-to-day contact between the Norwegian retailers and Livid. He forwards restoc
 Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC attached). He copies Jens Olav or Ole Eivind when a decision is theirs, and when retailers write to him directly he replies to them with Tue in copy.
 
 # History
+- 2026-12-04: Kriss answered his 11-30 Chimi chase (two overdue invoices, collection threatened): apology, capital round closing next week, payment within a few weeks; Tue to relay to Chimi ([thread](https://mail.google.com/mail/u/0/#all/1a22bc826be3083b)).
 - 2026-12-03: Replied to MAS (Anne), Kriss in cc: Rambler Walnut return taken back as part of the swap; MAS pays freight; asked Kriss to give Anne the return address ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54)).
 - 2026-12-03: Forwarded a Brødrene Johannessen warranty claim (same model and wash as the Modo claim); Ole answered Livid credits it ([thread](https://mail.google.com/mail/u/0/#all/1a23c2b989103792)).
 - 2026-12-01 — NNor: Kriss spoke with Tue; LO-0047 cancelled. Chimi: reply drafted promising both overdue invoices paid by 18.12.
