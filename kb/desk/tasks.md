@@ -25,13 +25,15 @@ Every agent that finds, adds, closes or shows something Kriss has to do: the ema
    - `status`: `open`, `later` (with `later_until: YYYY-MM-DD`), `done` or `dropped`;
    - `source`: `email:<thread id>`, `meeting:<event id>`, `tf:<Threadflow task id>`, `calendar:<event id>`, `chat:<YYYY-MM-DD>`, or `kriss` (he said it);
    - `waiting_on`: a name, when the task is to follow someone up;
-   - `created`, `changed` (timestamps), `by` (`human:kriss` or the agent and run), `note` (one line, optional: the evidence when closed).
+   - `created`, `changed` (timestamps), `by` (`human:kriss` or the agent and run), `note` (one line, optional: the evidence when closed, or `new mail dd.mm: …`);
+   - `also`: further email threads the task covers, set only by `task-merge` (rule 10).
 4. **Adding** (knowledge, no approval: livid-kb AGENTS.md §5a): an agent adds a task without asking when the source names an action for Kriss: he says so in chat ("remind me to…", "I need to…"); a meeting's action items assign it to him; he answers "later <date>" or "task" on a brief item; an authority letter, contract or invoice sets a date he must act by. Anything less clear is offered in the brief as "add as task?" and added on his yes. Every addition is one short `kb/log.md` line and shows in the next brief's KB digest.
 5. **Dates.** A `hard` date is copied exactly from its source, with the source in `source`. Never guess a due date: no date in the source → empty `due`, and the task sits under *No date* on the Desk.
 6. **Closing.** `done` only on Kriss's word, or with evidence checked in the run (PowerOffice shows the invoice paid, Threadflow shows the task complete, the email he sent): the evidence goes in `note`, and the closure is listed in the brief's *Closed for you* so "reopen" undoes it. `dropped` only on Kriss's word.
 7. **Later.** "later <date>" sets `status: later` and `later_until`; the task is hidden until then and comes back as `open` on that date. A hard due date is never moved by "later"; the Desk keeps showing it.
 8. **One fact, one place.** A task links its source; it never copies the email, meeting notes or Threadflow text. A task that comes from an email thread is also noted on that thread's line in `data/threads.jsonl` (its task id), so new mail in the thread is shown next to the task.
 9. **Overdue** = `open` with `due` before today. An overdue `hard` task is always on the Desk's *Today*; an overdue `soft` task is asked about once ("new date or drop?") and then follows the answer.
+10. **One task per obligation** (Kriss, 2026-12-07). A newer mail about the same obligation as an open task (a newer reminder for the same invoice, a second request for the same filing) does not get a task of its own: add it, then `ledger.py task-merge <existing id> <new id>`. The new one is dropped as a duplicate and its thread joins the existing task (`also`), so the superseded reminder's task is closed and both threads count as tasked. If the newer mail changes the amount or the date, update the existing task's title or `due` with `task-set`. Related invoices from one supplier may share one task ("Pay Diemme 8454 and 200654/200655").
 
 # Exceptions
 - HR: never a task with content. "HR matter" and the Gmail link only, as in the brief.

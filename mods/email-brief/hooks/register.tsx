@@ -252,11 +252,14 @@ export const composeTaskMessage = (tasks: Task[], staged: Record<string, TaskCho
   const lines = Object.entries(staged).map(([id, c]) => {
     const title = tasks.find(t => t.id === id)?.title ?? ''
     const verb = c.verb === 'later' ? `later ${id} until ${c.date ?? ''}` : `${c.verb} ${id}`
-    return `${verb}${title ? ` · ${title}` : ''}`
+    return `${verb}${title ? ` · ${title}` : ''}${c.verb === 'ok' && c.rec ? ` → ${c.rec}` : ''}`
   })
   if (lines.length === 0) return ''
   return ['Desk · task choices (kb-kriss desk/tasks.md; ledger.py task-close / task-later):', ...lines].join('\n')
 }
+
+/** Today shows at most this many rows (kb-kriss desk/desk.md rule 2). */
+const TODAY_CAP = 10
 
 const eventDays = (ev: CalEvent): string[] => {
   const first = ev.start.slice(0, 10)
@@ -402,7 +405,7 @@ export const register: Register = on => {
         await update($, bound, list => (list.includes(id) ? list : [...list, id].slice(-10)))
       }
       await update($, tick, n => n + 1)
-      void $.ui.open({ id: PANE, title: TITLE })
+      void $.ui.open({ id: PANE, title: 'Desk' })
     }
     return ran
   }).catch(($, e, next) => next(e))
@@ -439,6 +442,8 @@ export const register: Register = on => {
       const bid = b ? b.brief_id ?? b.run_id : ''
       const toAnswer = items.filter(it => it.need === 'reply' || (!it.need && it.block !== 'payments')).length
       const taskLater = taskLaterOptions(nowD)
+      const recs = b?.task_recs ?? {}
+      const CONF: Record<string, string> = { high: 'success', medium: 'warning', low: 'error' }
 
       const pill = (key: string, text: string, color: string) => (
         <Box key={key} backgroundColor={color} paddingX={1}>
@@ -495,6 +500,17 @@ export const register: Register = on => {
                 ✉ {t.note}
               </Text>
             ) : null}
+            {recs[t.id] ? (
+              <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+                {pill(`tc-${t.id}`, recs[t.id]!.conf.toUpperCase(), CONF[recs[t.id]!.conf] ?? 'warning')}
+                <Text wrap="wrap">→ {recs[t.id]!.rec}</Text>
+                {recs[t.id]!.grounds ? (
+                  <Text dimColor wrap="wrap">
+                    ({recs[t.id]!.grounds})
+                  </Text>
+                ) : null}
+              </Box>
+            ) : null}
             <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
               {srcLink(t)}
               {c ? (
@@ -508,7 +524,10 @@ export const register: Register = on => {
                 <Text dimColor>sent: {sentWords}</Text>
               ) : (
                 <>
-                  <Button key={`td-${t.id}`} variant="primary" label="Done" onPress={() => stageTask(t.id, { verb: 'done' })} />
+                  {recs[t.id] ? (
+                    <Button key={`tok-${t.id}`} variant="primary" label="OK" onPress={() => stageTask(t.id, { verb: 'ok', rec: recs[t.id]!.rec })} />
+                  ) : null}
+                  <Button key={`td-${t.id}`} variant={recs[t.id] ? undefined : 'primary'} label="Done" onPress={() => stageTask(t.id, { verb: 'done' })} />
                   <Select
                     key={`tl-${t.id}`}
                     label="Later"
@@ -534,6 +553,11 @@ export const register: Register = on => {
             {ev.attendees ? <Text dimColor>{ev.attendees} people</Text> : null}
             {ev.needs_answer ? <Text color="warning">invitation not answered</Text> : null}
             {ev.link ? <Link key={`${k}-l`} href={ev.link} label="Open ↗" /> : null}
+            {ev.prep ? (
+              <Text key={`${k}-p`} dimColor wrap="wrap">
+                · prep: {ev.prep}
+              </Text>
+            ) : null}
           </Box>
         )
       const goEmail = async (it: Item) => {
@@ -569,17 +593,40 @@ export const register: Register = on => {
       const hardOver = overdue.filter(t => t.due_kind === 'hard')
       const softOver = overdue.filter(t => t.due_kind !== 'hard')
       const todayCount = hardOver.length + meetingsToday.length + dueToday.length + deadlinesToday.length + urgent.length + payments.length + softOver.length
+      // At most TODAY_CAP rows, taken in the rule's order; "+n more" shows the rest.
+      let room = desk.todayAll ? Infinity : TODAY_CAP
+      const take = <T,>(l: T[]): T[] => {
+        const t = l.slice(0, Math.max(0, room))
+        room -= t.length
+        return t
+      }
+      const hardOverT = take(hardOver)
+      const meetT = take(meetingsToday)
+      const deadT = take(deadlinesToday)
+      const dueT = take(dueToday)
+      const urgT = take(urgent)
+      const payT = take(payments)
+      const softT = take(softOver)
+      const hidden = todayCount - (hardOverT.length + meetT.length + deadT.length + dueT.length + urgT.length + payT.length + softT.length)
       const todayView = (
         <Box key="today" flexDirection="column" gap={1}>
-          {section('t-over', `Overdue (${hardOver.length})`, hardOver.map(taskCard))}
-          {section('t-meet', `Meetings today (${meetingsToday.length})`, meetingsToday.map((ev, i) => eventRow(ev, `mt-${i}`)))}
+          {section('t-over', `Overdue (${hardOver.length})`, hardOverT.map(taskCard))}
+          {section('t-meet', `Meetings today (${meetingsToday.length})`, meetT.map((ev, i) => eventRow(ev, `mt-${i}`)))}
           {section('t-due', `Due today (${dueToday.length + deadlinesToday.length})`, [
-            ...deadlinesToday.map((ev, i) => eventRow(ev, `dt-${i}`)),
-            ...dueToday.map(taskCard),
+            ...deadT.map((ev, i) => eventRow(ev, `dt-${i}`)),
+            ...dueT.map(taskCard),
           ])}
-          {section('t-urg', `Urgent emails (${urgent.length})`, urgent.map(it => emailRow(it, 'URGENT')))}
-          {section('t-pay', `Payments (${payments.length})`, payments.map(it => emailRow(it, 'PAY')))}
-          {section('t-soft', `Past your own date (${softOver.length}): new date or drop?`, softOver.map(taskCard))}
+          {section('t-urg', `Urgent emails (${urgent.length})`, urgT.map(it => emailRow(it, 'URGENT')))}
+          {section('t-pay', `Payments (${payments.length})`, payT.map(it => emailRow(it, 'PAY')))}
+          {section('t-soft', `Past your own date (${softOver.length}): new date or drop?`, softT.map(taskCard))}
+          {hidden > 0 ? (
+            <Box flexDirection="row" gap={1} alignItems="center">
+              <Text dimColor>+{hidden} more</Text>
+              <Button key="today-all" plain label="show all" onPress={() => changeDesk(d => ({ ...d, todayAll: true }))} />
+            </Box>
+          ) : desk.todayAll && todayCount > TODAY_CAP ? (
+            <Button key="today-less" plain label={`show the first ${TODAY_CAP}`} onPress={() => changeDesk(d => ({ ...d, todayAll: false }))} />
+          ) : null}
           {todayCount === 0 ? <Text dimColor>Nothing is due today.</Text> : null}
         </Box>
       )
@@ -614,6 +661,21 @@ export const register: Register = on => {
         { id: 'all', label: 'All', list: byDue(open) },
       ]
       const filter = FILTERS.find(f => f.id === desk.taskFilter) ?? FILTERS[0]!
+      const areasHere = AREAS.filter(a => filter.list.some(t => t.area === a.id))
+      const area = desk.taskArea && desk.taskArea !== 'all' && areasHere.some(a => a.id === desk.taskArea) ? desk.taskArea : 'all'
+      const shownTasks = area === 'all' ? filter.list : filter.list.filter(t => t.area === area)
+      const areaBar =
+        areasHere.length > 1 ? (
+          <Box key="task-areas" flexDirection="row" gap={1} flexWrap="wrap">
+            {[{ id: 'all', tab: 'All areas' }, ...areasHere].map(a =>
+              a.id === area ? (
+                <Button key={`ta-${a.id}`} variant="primary" label={a.tab} onPress={() => undefined} />
+              ) : (
+                <Button key={`ta-${a.id}`} plain label={a.tab} onPress={() => changeDesk(d => ({ ...d, taskArea: a.id }))} />
+              ),
+            )}
+          </Box>
+        ) : null
       const tasksView = (
         <Box key="tasks" flexDirection="column" gap={1}>
           <Box flexDirection="row" gap={1} flexWrap="wrap">
@@ -625,8 +687,9 @@ export const register: Register = on => {
               ),
             )}
           </Box>
-          {filter.list.map(taskCard)}
-          {filter.list.length === 0 ? <Text dimColor>{taskProblem ?? 'Nothing here.'}</Text> : null}
+          {areaBar}
+          {shownTasks.map(taskCard)}
+          {shownTasks.length === 0 ? <Text dimColor>{taskProblem ?? 'Nothing here.'}</Text> : null}
         </Box>
       )
 
@@ -665,6 +728,7 @@ export const register: Register = on => {
         ) : null
 
       // --- header and section bar ---
+      const invites = events.filter(ev => ev.needs_answer && !ev.busy && (ev.end ?? ev.start).slice(0, 10) >= today).length
       const SECTIONS = [
         { id: 'today', label: `Today ${todayCount}` },
         { id: 'week', label: 'This week' },
@@ -681,6 +745,7 @@ export const register: Register = on => {
             <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
               {overdue.length > 0 ? pill('c-over', `${overdue.length} overdue`, 'error') : null}
               {dueToday.length > 0 ? pill('c-today', `${dueToday.length} due today`, 'warning') : null}
+              {invites > 0 ? pill('c-inv', `${invites} invitation${invites === 1 ? '' : 's'} to answer`, 'suggestion') : null}
               <Text dimColor>
                 {dueWeek.length} this week · {toAnswer} to answer
                 {b?.inbox !== undefined ? ` · inbox ${b.inbox}` : ''} ·{' '}

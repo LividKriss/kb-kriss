@@ -21,17 +21,16 @@ Decided by Kriss in chat on 2026-12-07:
 4. The email brief pane becomes a **Desk**: a daily view of the most pressing things, plus a separate part for going through email ([desk](/desk/desk.md)).
 5. Kriss prefers **inbox zero with tasks kept separately** over keeping work in email under labels, so the inbox does not get cluttered. He expects this to change the email rules, the routines and the scheduled runs. He was shown the plan and told the assistant to build it in full the same day ("Go ahead and build the full plan until done"); the changed docs stay `draft`.
 
-Open (TODO(kriss)), saved while Kriss was away on 2026-12-07:
-1. Hard deadlines in the calendar, and time blocking ([calendar](/desk/calendar.md) rules 6–7; leans written there).
-2. The all-day invoice-deadline invitation on 11.12 in the work calendar: is it Kriss's task, or only the sender's own invoicing? No task added.
-3. PrintCollect ([task-triggers](/email/task-triggers.md) rule 9) still keeps its threads in the inbox, as set after a missed order. Keep it, or let it become a task too?
-4. The morning brief writes the Desk file with `scripts/email/bp`, which is not on the allowlist in `.claude/settings.json` (permission change → second confirmation). Until then that step may stop and ask. The hourly Mac agent's allowlist covers `gmail_tool.py` only, so it cannot add tasks; its hourly clean-up only archives threads that already have one.
-5. Install the Desk for good: it loads only in the chat it was built in. Copy kept in `mods/email-brief/`; install from there, or name the folder in `CLAUDE_CODE_PLUGIN_DIRS`.
-6. Likely duplicates from the migration, one task per thread: NAVAPI (2), Diemme (2), Fazile (3). Merge or keep?
-7. Superseded payment reminders: should an older reminder's task be closed when a newer one for the same invoice arrives?
-8. Waiting threads get follow-up tasks from the next email run (A2 step 4); none were made in the migration.
-9. Old `AI/Later` threads are not migrated; they return through `bs due` on their dates and become tasks then.
-10. The Desk layout is tested in code only (24 tests), not looked at on screen. Today's preview brief still lists the 25 migrated threads as emails; the next real brief will show them as tasks.
+Answered by Kriss in chat later on 2026-12-07 (to the open questions saved while he was away):
+6. **No deadlines in the calendar and no time blocking** ([calendar](/desk/calendar.md) rules 6–7).
+7. The 11.12 all-day invitation is from Abel Odor: the second date of the payment plan Kriss proposed on 13.11 and Abel approved on 16.11. Both payments became tasks ([Abel Odor](kb://livid/organizations/suppliers/abel-odor.md)).
+8. **PrintCollect mail keeps staying in the inbox** ([task-triggers](/email/task-triggers.md) rule 9), also under inbox zero.
+9. **`scripts/email/bp write` is allowlisted for good** (second confirmation in the same chat). The cloud sort may write task lines (`docs/routine.md` A1 allowed list), also confirmed a second time.
+10. **The Desk is installed** for every session, read from `mods/email-brief/` (local marketplace `kb-kriss-mods`, user scope). It opens by itself only when the morning brief writes its file; otherwise with `/desk`.
+11. **Duplicate tasks are merged** (NAVAPI, Diemme, Fazile), and from now on a newer reminder or request for the same obligation joins the open task ([tasks](/desk/tasks.md) rule 10).
+12. **Build the rest of the Desk** ([desk](/desk/desk.md)): the 10-row cap, the area filter, recommendations on task rows, meeting prep lines and the invitations count — built the same day.
+
+Still open: the Waiting follow-up tasks come with tomorrow's A2 run; old `AI/Later` threads become tasks when `bs due` brings them back; the Desk has not been looked at on screen yet. Another Mac needs `claude plugin marketplace add ~/kb-kriss/mods` and `claude plugin install email-brief@kb-kriss-mods` once to get the Desk.
 
 # Alternatives considered
 - Tasks in livid-kb: rejected; they are Kriss's own, not how Livid works.

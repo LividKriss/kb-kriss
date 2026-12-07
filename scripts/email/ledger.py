@@ -30,6 +30,7 @@ Tasks (Kriss's own to-do list, kb/desk/tasks.md)
   ledger.py task-due                   later tasks whose date has come become open again
   ledger.py task-for <thread>...       the open task id for each email thread (thread, then id or "-")
   ledger.py task-missing <thread>...   the threads among these with no open task (one per line)
+  ledger.py task-merge <keep> <id>...  drop the others as duplicates; their threads join <keep> (field `also`)
 
 Housekeeping (weekly KB review)
   ledger.py compact                    rewrite threads.jsonl to one line per thread; drop threads closed > 30 days;
@@ -61,7 +62,7 @@ DECISIONS = os.path.join(DATA, "decisions.jsonl")
 TASKS = os.path.join(DATA, "tasks.jsonl")
 TASK_STATUS = {"open", "later", "done", "dropped"}
 TASK_FIELDS = {"id", "title", "area", "due", "due_kind", "status", "later_until", "source", "waiting_on",
-               "created", "changed", "by", "note"}
+               "created", "changed", "by", "note", "also"}
 ANSWERS = {"agree", "changed", "rejected", "later", "none"}
 
 
@@ -331,9 +332,35 @@ def cmd_task_due(_args):
     print(f"{len(due)} back from later")
 
 
+def task_threads(t: dict) -> list[str]:
+    """The email threads a task covers: its source thread plus any merged in (`also`)."""
+    src = t.get("source") or ""
+    return ([src[6:]] if src.startswith("email:") else []) + list(t.get("also") or [])
+
+
 def open_task_by_thread() -> dict[str, str]:
-    return {t["source"][6:]: t["id"] for t in tasks().values()
-            if is_open(t) and (t.get("source") or "").startswith("email:")}
+    return {th: t["id"] for t in tasks().values() if is_open(t) for th in task_threads(t)}
+
+
+def cmd_task_merge(args):
+    """task-merge <keep id> <id>...: the others are dropped as duplicates; their email threads join `keep`."""
+    if len(args) < 2:
+        sys.exit("task-merge <keep id> <id>...")
+    state = tasks()
+    keep, others = args[0], args[1:]
+    if keep not in state or any(o not in state for o in others):
+        sys.exit("unknown task id")
+    also = list(state[keep].get("also") or [])
+    for o in others:
+        for th in task_threads(state[o]):
+            if th not in also and th not in task_threads({**state[keep], "also": []}):
+                also.append(th)
+    now = tstamp()
+    rows = [{**state[keep], "also": also, "changed": now}]
+    rows += [{**state[o], "status": "dropped", "later_until": None, "note": f"merged into {keep}", "changed": now}
+             for o in others]
+    write_tasks(rows)
+    print(f"{keep} now covers {len(also) + 1} threads; {len(others)} dropped as duplicates")
 
 
 def cmd_task_for(args):
@@ -370,7 +397,7 @@ CMDS = {"thread-set": cmd_thread_set, "thread-get": cmd_thread_get, "thread-clos
         "decision-add": cmd_decision_add, "stats": cmd_stats, "repeats": cmd_repeats, "uses": cmd_uses,
         "compact": cmd_compact, "task-add": cmd_task_add, "task-set": cmd_task_set, "task-get": cmd_task_get,
         "task-close": cmd_task_close, "task-later": cmd_task_later, "task-due": cmd_task_due,
-        "task-for": cmd_task_for, "task-missing": cmd_task_missing}
+        "task-for": cmd_task_for, "task-missing": cmd_task_missing, "task-merge": cmd_task_merge}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in CMDS:

@@ -23,8 +23,8 @@ Every agent with the Google Calendar connector (connected by Kriss 2026-12-07): 
    - all-day events and events whose title says deadline, frist or due, shown under the day's deadlines;
    - invitations Kriss has not answered, as a short line ("2 invitations to answer").
 5. **Writing to the calendar** (creating, moving or deleting an event, answering an invitation) only after Kriss approves that specific event in chat. An event with other attendees sends them an invitation, so it follows the [send policy](/email/send-policy.md) like an email: the full event is shown first.
-6. **Deadlines in the calendar.** TODO(kriss): should hard deadlines from the task list also be put in the calendar? Lean: no by default, because the Desk is where Kriss looks; yes only for hard deadlines with a penalty or an outside party (authority filings, contract dates, board meetings) where a phone reminder helps. Such an entry would be an all-day event titled `⏰ <task title>`, with no attendees, after Kriss's yes.
-7. **Time blocking.** TODO(kriss): Kriss is unsure (2026-12-07). Lean: no automatic blocking. When the week's tasks clearly need more time than the free hours left, the Desk says so and offers one block ("Block 2 h Thursday 09:00 for the Q4 VAT?"), created only on his yes.
+6. **No deadlines in the calendar** (Kriss, 2026-12-07): tasks and their due dates stay in the task list and on the Desk; an agent never copies them into the calendar.
+7. **No time blocking** (Kriss, 2026-12-07): an agent neither creates nor offers blocks of time for tasks.
 
 # Exceptions
 
@@ -32,4 +32,4 @@ Every agent with the Google Calendar connector (connected by Kriss 2026-12-07): 
 - Week of 07.12.2026: the work calendar held one event, a supplier contact's all-day invoice-deadline invitation on 11.12 (not answered). The Desk would show it under Friday's deadlines and count it among invitations to answer.
 
 # Source / history
-Kriss, chat 2026-12-07: connected the Google Calendar connector; wants it used actively for meetings, deadlines and things that are going to happen; unsure about time blocking and about putting deadlines in the calendar; private calendars busy/free only.
+Kriss, chat 2026-12-07: connected the Google Calendar connector; wants it used actively for meetings, deadlines and things that are going to happen; unsure about time blocking and about putting deadlines in the calendar (answered later the same day: no to both); private calendars busy/free only.

@@ -11,6 +11,7 @@
       "Bash(scripts/email/gt pdfs:*)",
       "Bash(scripts/email/gt text:*)",
       "Bash(scripts/email/bs:*)",
+      "Bash(scripts/email/bp write:*)",
       "Bash(python3 scripts/email/ledger.py:*)",
       "Bash(python3 ../livid-kb/tools/kb_find.py:*)",
       "Bash(python3 tools/build_index.py)",

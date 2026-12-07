@@ -475,3 +475,54 @@ test('with no brief the Desk still shows the tasks', async ($, on) => {
   expect(await ui.find({ type: 'Text', text: /No brief yet/ })).toBeDefined()
   await ui.unmount()
 })
+
+test('Today shows at most 10 rows, then "+n more" and show all', async ($, on) => {
+  const many = Array.from({ length: 13 }, (_, i) => ({
+    id: `t-m${i}`, title: `Overdue job ${i}`, due: day(-2), due_kind: 'hard', status: 'open', changed: '2026-12-07T10:00:00.000+00:00',
+  }))
+  withBrief(on, brief(), many)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /^Overdue job 9$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^Overdue job 10$/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /^\+\d+ more$/ })).toBeDefined()
+  await ui.press({ key: 'today-all' })
+  expect(await ui.find({ type: 'Text', text: /^Overdue job 12$/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('Tasks filter by area; a task with a recommendation gets OK, confidence and grounds', async ($, on) => {
+  const tasks = [
+    { id: 'e-a', title: 'Pay Nilorn', status: 'open', area: 'production', changed: '2026-12-07T10:00:00.000+00:00' },
+    { id: 'e-b', title: 'Approve AutoStore voucher', status: 'open', area: 'systems', changed: '2026-12-07T10:00:00.000+00:00' },
+  ]
+  withBrief(on, { ...brief({ preview: true }), task_recs: { 'e-a': { rec: 'pay Friday', conf: 'medium', grounds: 'draft rule' } } }, tasks)
+  const sent: string[] = []
+  on('prompt.submit', (_: any, e: any) => {
+    sent.push(e.text)
+    return { text: e.text }
+  })
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-tasks' })
+  await ui.press({ key: 'tf-all' })
+  await ui.press({ key: 'ta-systems' })
+  expect(await ui.find({ type: 'Text', text: /^Approve AutoStore voucher$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^Pay Nilorn$/ })).toBeUndefined()
+  await ui.press({ key: 'ta-all' })
+  expect(await ui.find({ type: 'Text', text: /MEDIUM/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /draft rule/ })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'tok-e-b' })).toBeUndefined()
+  await ui.press({ key: 'tok-e-a' })
+  await ui.press({ key: 'task-send' })
+  expect(sent[0]).toContain('ok e-a · Pay Nilorn → pay Friday')
+  await ui.unmount()
+})
+
+test('invitations are counted and a meeting shows its prep line', async ($, on) => {
+  const b = withCalendar(brief())
+  b.calendar!.events[0]!.prep = 'open task: Pay Cervotessile'
+  withBrief(on, b, TASKS)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /1 invitation to answer/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /prep: open task: Pay Cervotessile/ })).toBeDefined()
+  await ui.unmount()
+})

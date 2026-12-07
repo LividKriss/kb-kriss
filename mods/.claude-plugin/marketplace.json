@@ -1,0 +1,7 @@
+{
+  "name": "kb-kriss-mods",
+  "owner": { "name": "Livid CFO" },
+  "plugins": [
+    { "name": "email-brief", "source": "./email-brief", "description": "Kriss's Desk: today, this week, emails and tasks." }
+  ]
+}

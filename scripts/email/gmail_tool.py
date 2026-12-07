@@ -146,9 +146,9 @@ def task_changed_ms() -> dict:
         import ledger
         out = {}
         for t in ledger.tasks().values():
-            src = t.get("source") or ""
-            if ledger.is_open(t) and src.startswith("email:"):
-                out[src[6:]] = int(dt.datetime.fromisoformat(t["changed"]).timestamp() * 1000)
+            if ledger.is_open(t):
+                for th in ledger.task_threads(t):
+                    out[th] = int(dt.datetime.fromisoformat(t["changed"]).timestamp() * 1000)
         return out
     except Exception:  # noqa: BLE001
         return {}

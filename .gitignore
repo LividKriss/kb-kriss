@@ -13,3 +13,6 @@ token*.json
 cache/
 *.eml
 *.mbox
+
+# Types the Claude Code engine writes into a loaded mod (generated, large)
+mods/*/.claude-plugin/types/

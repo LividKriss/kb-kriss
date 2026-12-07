@@ -35,7 +35,9 @@ Input (written by the brief chat; every field optional unless named):
    "rest":       [{"thread": id, "who": str, "what": str}],
    "calendar":   {"as_of": "YYYY-MM-DDTHH:MM", "events": [{"start": "YYYY-MM-DD" or "YYYY-MM-DDTHH:MM",
                   "end": same, "all_day": bool, "title": str, "busy": true for a private calendar,
-                  "link": str, "attendees": int, "needs_answer": bool}]}}
+                  "link": str, "attendees": int, "needs_answer": bool,
+                  "prep": str (one line: the open task or email with the same counterpart)}]},
+   "task_recs":  {"<task id>": {"rec": str, "conf": "high" | "medium" | "low", "grounds": str}}}
 
 The calendar is the Desk's snapshot of the next 7 days (kb/desk/calendar.md). Events marked "busy" (Kriss's
 private calendars) keep only their times: any title, link or attendee count is removed here, so private
@@ -254,7 +256,7 @@ def clean_calendar(brief: dict) -> None:
         if not isinstance(ev, dict) or not ev.get("start"):
             continue
         if ev.get("busy"):
-            ev = {k: ev[k] for k in ("start", "end", "all_day") if k in ev} | {"busy": True}
+            ev = {**{k: ev[k] for k in ("start", "end", "all_day") if k in ev}, "busy": True}
         events.append(ev)
     brief["calendar"] = {"as_of": cal.get("as_of") or now()[:16], "events": events}
 

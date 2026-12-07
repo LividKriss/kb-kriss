@@ -93,6 +93,8 @@ export type Brief = {
   rest?: Row[]
   /** The calendar as the brief chat read it (kb-kriss desk/calendar.md): a snapshot, with its time. */
   calendar?: Calendar
+  /** Recommendation per task id, written by the morning brief. */
+  task_recs?: Record<string, TaskRec>
 }
 
 /** One calendar event. Private calendars come as busy blocks only, without a title. */
@@ -108,9 +110,14 @@ export type CalEvent = {
   attendees?: number
   /** An invitation Kriss has not answered. */
   needs_answer?: boolean
+  /** The brief's prep line: an open task or email with the same counterpart (desk.md rule 2.2). */
+  prep?: string
 }
 
 export type Calendar = { as_of: string; events: CalEvent[] }
+
+/** The brief's recommendation for one task (livid-kb AGENTS.md §7a). */
+export type TaskRec = { rec: string; conf: 'high' | 'medium' | 'low'; grounds?: string }
 
 /** One task from kb-kriss data/tasks.jsonl (kb-kriss desk/tasks.md). */
 export type Task = {
@@ -126,9 +133,11 @@ export type Task = {
   created?: string
   changed?: string
   note?: string
+  /** Further email threads the task covers (ledger.py task-merge). */
+  also?: string[]
 }
 
-export type TaskChoice = { verb: 'done' | 'later' | 'drop'; date?: string }
+export type TaskChoice = { verb: 'done' | 'later' | 'drop' | 'ok'; date?: string; rec?: string }
 
 export type DeskUi = {
   /** today | week | emails | tasks */
@@ -139,6 +148,10 @@ export type DeskUi = {
   staged: Record<string, TaskChoice>
   /** Task choices sent, as the words that went. */
   sent: Record<string, string>
+  /** Today shows every row, not only the first 10. */
+  todayAll?: boolean
+  /** The Tasks tab's area filter: 'all' or an area id. */
+  taskArea?: string
 }
 
 export type Verb = 'ok' | 'later' | 'keep' | 'done' | 'send' | 'more' | 'reopen'
