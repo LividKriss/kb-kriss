@@ -23,6 +23,7 @@ Day-to-day contact between the Norwegian retailers and Livid. He forwards restoc
 Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC attached). He copies Jens Olav or Ole Eivind when a decision is theirs, and when retailers write to him directly he replies to them with Tue in copy.
 
 # History
+- 2026-12-07: Sent BJ's restock (30 units) and asked about a Burley missing from Friday's delivery. Kriss's reply drafted (not yet sent): OC LO-0115 (Jekta), 16 shipped, 5 backordered; the Burley went separately from Livid Stavanger 30.11 ([thread](https://mail.google.com/mail/u/0/#all/1a24f5dae055126d)).
 - 2026-12-04: Kriss answered his 11-30 Chimi chase (two overdue invoices, collection threatened): apology, capital round closing next week, payment within a few weeks; Tue to relay to Chimi ([thread](https://mail.google.com/mail/u/0/#all/1a22bc826be3083b)).
 - 2026-12-03: Replied to MAS (Anne), Kriss in cc: Rambler Walnut return taken back as part of the swap; MAS pays freight; asked Kriss to give Anne the return address ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54)).
 - 2026-12-03: Forwarded a Brødrene Johannessen warranty claim (same model and wash as the Modo claim); Ole answered Livid credits it ([thread](https://mail.google.com/mail/u/0/#all/1a23c2b989103792)).
