@@ -25,6 +25,7 @@ Kriss has worked with Sónia since at least 2025-11 (earliest listed thread 2025
 - Always copies Paulo Teixeira (Tex Challenge) and usually Christopher Stangeby. Charlie Selvig and Jens Olav Dankertsen are added on planning emails.
 
 # History
+- 2026-12-07: Closed, no mail since 2026-11-23: Afonso — SS27 production plan
 - 2026-11-17: Deliberate (SS27): fabric short at Afonso, so Kriss issued MO-SS27-16 replacing MO-SS27-07 (cancelled) with the reduced quantities; Afonso to report final quantities if the fabric yields extra pieces.
 - 2026-11-17: Closed, no mail since 2026-10-20: Livid: SS27 HYDRA
 - 2026-11-17: Closed, no mail since 2026-10-12: Incoming Shipment for Livid — SH-00128
@@ -42,7 +43,7 @@ Kriss has worked with Sónia since at least 2025-11 (earliest listed thread 2025
 - 2026-03-13: Kriss asked that all fabric meterage be used up in production, with no leftover stock unless planned. He received an updated stock list.
 
 # Open threads
-- Afonso - SS27 production plan — Batch 1 confirmed; Afonso (Sónia/Conceição) owes confirmation of batches 1b and 3 and the Deliberate Cream Crust question (asked 2026-11-10). It also shows as pending in the portal. ([thread](https://mail.google.com/mail/u/0/#all/1a1594006685a74c))
+- None.
 
 # Links
 - Organization: [AFONSO – Produção de Vestuário, Lda.](kb://livid/organizations/manufacturers/afonso.md)
