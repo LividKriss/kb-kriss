@@ -1,0 +1,219 @@
+#!/usr/bin/env python3
+"""Data file for the Email brief pane (a Claude Code mod beside the brief chat).
+
+    brief_pane.py write <brief.json>   the brief as the chat composed it -> adds each thread's messages,
+                                       draft and Gmail link -> writes the pane's file (below)
+    brief_pane.py preview              a preview from the open thread state (ledger.py), for trying the
+                                       pane outside a brief; the pane marks it as a preview and sends nothing
+    brief_pane.py clear                remove the pane's file
+
+The pane only reads this file. It never calls Gmail or any script; its buttons send one message of
+decisions ("ok 3 [thread]", "send 4 [thread, draft]") into the brief chat, which carries them out as
+if Kriss had typed them.
+
+The file holds email text, so it lives outside every repo (AGENTS.md §2.1):
+  ~/Library/Application Support/kb-kriss/brief/brief.json   overwritten on every write
+
+Input (written by the brief chat; every field optional unless named):
+  {"status": str, "summary": str, "headline": str, "inbox": int,
+   "closed":     [{"n": int, "thread": id, "text": str}],
+   "items":      [{"n": int (required), "block": high|medium|low|payments|waiting|invoices|stale|kb,
+                   "thread": Gmail thread id or "tf:<task id>", "who": str, "ask": str, "rec": str,
+                   "conf": "H"|"M"|"L", "grounds": str, "why": str (why not High / KB gap),
+                   "draft": draft id, "send": true when the recommendation is to send that draft,
+                   "extra": str (task blocks, price control, as plain text), "hr": true}],
+   "still_open": [{"thread": id, "who": str, "what": str, "default": str}],
+   "fyi":        [{"thread": id, "who": str, "what": str}],
+   "rest":       [{"thread": id, "who": str, "what": str}]}
+
+Threads labelled AI/HR (or items with "hr": true) get no sender, ask or content: "HR matter" and the
+Gmail link only (daily-run.md step 3c). Quoted history is cut from each message; at most the last
+MAX_MSGS messages of a thread and MAX_CHARS characters of each are kept.
+"""
+from __future__ import annotations  # venv is Python 3.9
+
+import datetime as dt
+import json
+import os
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from gmail_auth import APP_DIR, gmail_service  # noqa: E402
+from gmail_tool import (attachments, body_text, headers, html_to_text, label_map,  # noqa: E402
+                        new_text, with_backoff)
+
+OUT_DIR = os.path.join(APP_DIR, "brief")
+OUT = os.path.join(OUT_DIR, "brief.json")
+MAX_MSGS = 8          # per numbered item
+MAX_MSGS_LIST = 3     # per FYI / Rest / Still-open thread
+MAX_CHARS = 4000
+BLOCKS = ("high", "medium", "low", "payments", "waiting", "invoices", "stale", "kb")
+LINK = "https://mail.google.com/mail/u/0/#all/{}"
+
+
+def now() -> str:
+    return dt.datetime.now(dt.timezone.utc).astimezone().isoformat(timespec="seconds")
+
+
+def clip(text: str, n: int = MAX_CHARS) -> str:
+    text = "\n".join(line.rstrip() for line in text.replace("\r\n", "\n").splitlines())
+    while "\n\n\n" in text:
+        text = text.replace("\n\n\n", "\n\n")
+    text = text.strip()
+    return text if len(text) <= n else text[:n].rstrip() + "\n[… cut — open in Gmail for the rest]"
+
+
+def message_text(svc, msg) -> str:
+    plain = body_text(svc, msg["id"], msg, "text/plain")
+    if plain.strip():
+        return new_text(plain)
+    return new_text(html_to_text(body_text(svc, msg["id"], msg, "text/html")))
+
+
+def when(msg) -> str:
+    return dt.datetime.fromtimestamp(int(msg["internalDate"]) / 1000).strftime("%a %d.%m %H:%M")
+
+
+class Fetcher:
+    def __init__(self):
+        self.svc = gmail_service()
+        self.hr_label = label_map(self.svc).get("AI/HR")
+        self.drafts = {}  # message id -> draft id
+        page = None
+        while True:
+            r = with_backoff(self.svc.users().drafts().list(userId="me", maxResults=500, pageToken=page))
+            for d in r.get("drafts", []):
+                self.drafts[d["message"]["id"]] = d["id"]
+            page = r.get("nextPageToken")
+            if not page:
+                break
+
+    def thread(self, tid: str, max_msgs: int, hr: bool = False) -> dict:
+        out = {"link": LINK.format(tid)}
+        try:
+            t = with_backoff(self.svc.users().threads().get(userId="me", id=tid, format="full"))
+        except Exception as exc:  # noqa: BLE001 — a missing thread must not stop the brief
+            out["error"] = f"could not read the thread ({type(exc).__name__})"
+            return out
+        msgs = t.get("messages", [])
+        if hr or any(self.hr_label and self.hr_label in m.get("labelIds", []) for m in msgs):
+            out["hr"] = True
+            return out
+        real = [m for m in msgs if "DRAFT" not in m.get("labelIds", [])]
+        drafts = [m for m in msgs if "DRAFT" in m.get("labelIds", [])]
+        if real:
+            out["subject"] = headers(real[0]).get("subject", "")
+        out["earlier"] = max(0, len(real) - max_msgs)
+        out["messages"] = []
+        for m in real[-max_msgs:]:
+            h = headers(m)
+            out["messages"].append({
+                "from": h.get("from", ""), "to": h.get("to", ""), "cc": h.get("cc", ""),
+                "date": when(m), "text": clip(message_text(self.svc, m)),
+                "files": [p["filename"] for p in attachments(m)],
+                "unread": "UNREAD" in m.get("labelIds", []),
+            })
+        out["drafts"] = []
+        for m in drafts:
+            h = headers(m)
+            out["drafts"].append({
+                "id": self.drafts.get(m["id"], ""), "to": h.get("to", ""), "cc": h.get("cc", ""),
+                "subject": h.get("subject", ""), "text": clip(message_text(self.svc, m)),
+                "files": [p["filename"] for p in attachments(m)],
+            })
+        return out
+
+
+def enrich(brief: dict) -> dict:
+    f = Fetcher()
+    for it in brief.get("items", []):
+        if it.get("block") not in BLOCKS:
+            it["block"] = {"H": "high", "M": "medium"}.get(it.get("conf"), "low")
+        tid = it.get("thread", "")
+        if tid and not tid.startswith("tf:"):
+            it.update(f.thread(tid, MAX_MSGS, hr=bool(it.get("hr"))))
+        if it.get("hr"):
+            for k in ("who", "ask", "subject", "messages", "drafts"):
+                it.pop(k, None)
+            it["who"] = "HR matter"
+    for key in ("still_open", "fyi", "rest", "closed"):
+        for row in brief.get(key, []):
+            tid = row.get("thread", "")
+            if tid and not tid.startswith("tf:"):
+                row.update(f.thread(tid, MAX_MSGS_LIST if key != "closed" else 0))
+                if row.get("hr"):
+                    row["who"], row["what"] = "HR matter", ""
+    return brief
+
+
+def save(brief: dict, preview: bool = False):
+    brief.update({
+        "version": 1,
+        "date": dt.date.today().isoformat(),
+        "run_id": dt.datetime.now().strftime("%Y%m%d-%H%M%S"),
+        "written_at": now(),
+        "preview": preview,
+    })
+    os.makedirs(OUT_DIR, exist_ok=True)
+    tmp = OUT + ".tmp"
+    with open(tmp, "w") as fh:
+        json.dump(brief, fh, ensure_ascii=False)
+    os.replace(tmp, OUT)
+    n = len(brief.get("items", []))
+    size = os.path.getsize(OUT) // 1024
+    print(f"brief pane: {n} items, {size} KB, run {brief['run_id']}{' (preview)' if preview else ''} -> {OUT}")
+
+
+def from_ledger() -> dict:
+    """A preview brief from the open thread state: blocks by confidence, numbered in order."""
+    ledger = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ledger.py")
+    r = subprocess.run([sys.executable, ledger, "thread-get", "--open"], capture_output=True, text=True, check=True)
+    rows = [json.loads(line) for line in r.stdout.splitlines() if line.strip()]
+    order = {"H": 0, "M": 1, "L": 2}
+    rows.sort(key=lambda s: (order.get(s.get("conf"), 3), s.get("last_msg_at", "")))
+    items = []
+    for s in rows:
+        label = (s.get("label") or "").replace("AI/", "")
+        block = {"Payments": "payments", "Waiting": "waiting", "Invoice": "invoices"}.get(label) \
+            or {"H": "high", "M": "medium"}.get(s.get("conf"), "low")
+        items.append({
+            "n": len(items) + 1, "block": block, "thread": s["thread"],
+            "who": s.get("who", ""), "ask": s.get("ask", "") or s.get("state", ""),
+            "rec": s.get("rec", ""), "conf": s.get("conf", "L"), "grounds": s.get("grounds", ""),
+            "why": "" if s.get("conf") == "H" else ("needs a check" if s.get("conf") == "M" else "no recommendation yet"),
+            "draft": s.get("draft", ""), "hr": label == "HR",
+        })
+        if len(items) >= 25:
+            break
+    return {
+        "status": "Preview built from the open thread state (ledger.py) — not a brief run.",
+        "summary": f"{len(items)} open threads with a state line",
+        "items": items,
+    }
+
+
+def main():
+    if len(sys.argv) < 2 or sys.argv[1] not in ("write", "preview", "clear"):
+        sys.exit(__doc__)
+    cmd = sys.argv[1]
+    if cmd == "clear":
+        if os.path.exists(OUT):
+            os.remove(OUT)
+        print("brief pane: cleared")
+        return
+    if cmd == "write":
+        if len(sys.argv) < 3:
+            sys.exit("usage: brief_pane.py write <brief.json>")
+        with open(sys.argv[2]) as fh:
+            brief = json.load(fh)
+        missing = [i for i, it in enumerate(brief.get("items", [])) if "n" not in it]
+        if missing:
+            sys.exit(f"items without 'n': {missing}")
+        save(enrich(brief))
+    else:
+        save(enrich(from_ledger()), preview=True)
+
+
+if __name__ == "__main__":
+    main()
