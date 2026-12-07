@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-07
+
+- **Update** Email sort (cloud 2026-12-07 06:47): 1 ✓ SINCE = last sort 04.12 06:47 minus 12 h (`after:2026/12/03`, a superset) · 2 ✓ S1 first page 50 of est. 221, S3 first page 50, S2 21; no page token returned, later pages not paged · 3 ✓ Urgent 1 (Intrum 44332470 collection notice), Reply 4 (Brødrene Johannessen claim, MAS return address, Lampo zippers, Threadflow comment), Action 1 (Fazile MVA); archived Noise 32, FYI 8 (Loom ×4, Elite Foto, weekly report, Japan trademark thread already answered by Kriss 04.12, UPS customs), Waiting 1 (Intrum 2026 thread) · 4 ✓ Manteco PO-00168 (sample shipment, T2) → AI/Task · 5 ✓ Invoice 3 (Manteco, Vercel, Soundtrack), Customs 1 (UPS Innførsel) · 6 ✓ thread state 7 lines · 7 ✓ S2 0 · S3 0 · 8 ✓. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
+
 ## 2026-12-05
 
 - **Update** Mac agent run 10:26: 2 forwarded (Renovasjonen Næring → Livid Retail AS; Lisama 1498 → Livid Jeans AS, `[Doc]` draft written, thread kept `AI/Task`), 0 to Ole Eivind, 0 customs filed. Left for the brief 4: Glass Onion HQ826/HQ827 (payment-reference receipts, not invoices), AutoStore 100656 (Channels not recorded, possible EHF), Cofacredit follow-up letter for Le Parfumeur invoices (Livid Retail AS, via Ole Eivind; invoices probably already in PowerOffice), Tibber (private, not forwarded). Navapi reminder not forwarded (already forwarded 26.11); Passamar GT 2026/926 is a delivery note, label `AI/Invoice` removed.
