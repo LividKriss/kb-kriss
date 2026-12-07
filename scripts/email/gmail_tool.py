@@ -14,7 +14,8 @@
                                                   note above the quote
     gmail_tool.py label <msg_id> +A -B ...        add/remove labels by name (missing ones are created)
     gmail_tool.py archive <msg_id>                archive + mark read the message's whole thread, unless it still needs
-                                                  Kriss (a KEEP_IN_INBOX label on any message in it)
+                                                  Kriss (a KEEP_IN_INBOX label on any message in it; a work label
+                                                  in TASKABLE does not count once the thread has an open task)
     gmail_tool.py draft <thread_id> <subject> <body-file>
                                                   [Doc] summary draft, no recipient; the thread link is
                                                   appended; replaces an earlier [Doc] draft for the thread
@@ -45,7 +46,9 @@
                                                   archive and mark read
     gmail_tool.py inbox-cleanup                   hourly from mac_agent.sh, no Claude: close threads whose
                                                   latest message is Kriss's, fix conflicting class labels,
-                                                  archive threads left with only FYI/Noise/Waiting/HR
+                                                  archive threads left with only FYI/Noise/Waiting/HR, and
+                                                  archive work threads (Action/Task/Payments/Invoice/Docs) that
+                                                  have an open task in data/tasks.jsonl (kb/desk/tasks.md)
     gmail_tool.py clean-draft <draft_id> ... | --all [--dry]
                                                   remove stray inline images (quoted signature logos/screenshots
                                                   whose cid: is not in the body) that would go out as attachments;
@@ -123,6 +126,20 @@ KEEP_IN_INBOX = {"AI/Urgent", "AI/Reply", "AI/Action", "AI/Invoice", "AI/Payment
 OPEN_LABELS = {"AI/Urgent", "AI/Reply", "AI/Action", "AI/Payments", "AI/HR", "AI/FYI", "AI/Noise"}
 WORK_LABELS = {"AI/Task", "AI/Invoice", "AI/Docs"}
 WAITING = "AI/Waiting"
+# Inbox zero with tasks kept apart (kb/desk/tasks.md; Kriss, 2026-12-07): work under these labels may leave
+# the inbox once the thread has an open task in data/tasks.jsonl, because the Desk then shows it. Without
+# one it stays, as before, so a task that failed to be written never loses the thread. The label stays on
+# the archived thread as a marker; Urgent and Reply always stay in the inbox.
+TASKABLE = {"AI/Action", "AI/Invoice", "AI/Payments", "AI/Task", "AI/Docs", "AI/Docs-read"}
+
+
+def tasked_threads() -> set:
+    """Email threads with an open (or later) task. Unreadable task file → none (keep everything)."""
+    try:
+        import ledger  # same folder; standard library only
+        return set(ledger.open_task_by_thread())
+    except Exception:  # noqa: BLE001
+        return set()
 # One of these per thread (kb/email/labels.md); on a conflict the first in this order wins.
 EXCLUSIVE_ORDER = ["AI/Urgent", "AI/Reply", "AI/Action", "AI/Waiting", "AI/FYI", "AI/Noise"]
 QUOTE_START = re.compile(r"^\s*(>|On .{0,200}wrote:|.{0,120}\bskrev\b.{0,200}:\s*$|-{2,} ?(Original|Opprinnelig|"
@@ -777,7 +794,10 @@ def archive_thread(svc, thread_id, dry) -> str:
     names = {v: k for k, v in label_map(svc).items()}
     t = svc.users().threads().get(userId="me", id=thread_id, format="minimal").execute()
     on = {names.get(i, i) for m in t.get("messages", []) for i in m.get("labelIds", [])}
-    keep = sorted(on & KEEP_IN_INBOX)
+    keep = on & KEEP_IN_INBOX
+    if keep and thread_id in tasked_threads():
+        keep -= TASKABLE
+    keep = sorted(keep)
     if keep:
         return f"KEEP {thread_id} in the inbox: {', '.join(keep)}"
     if "INBOX" not in on and "UNREAD" not in on:
@@ -861,6 +881,9 @@ def close_thread(svc, thread_id, *, waiting, dry, explicit=False, forwarded=Fals
     add -= on
     left = (on - remove) & WORK_LABELS
     still_open = (on - remove) & OPEN_LABELS  # only possible with strip_open=False
+    if (left or still_open) and thread_id in tasked_threads():
+        left -= TASKABLE
+        still_open -= TASKABLE
     archive = not left and not still_open and bool({"INBOX", "UNREAD"} & on)
     if not (add or remove or archive):
         return f"unchanged {thread_id}" + (f" (stays in the inbox: {', '.join(sorted(left))})" if left else "")
@@ -914,7 +937,8 @@ def cmd_inbox_cleanup(svc, args):
         token = r.get("nextPageToken")
         if not token:
             break
-    counts = {"A": 0, "B": 0, "C": 0}
+    counts = {"A": 0, "B": 0, "C": 0, "D": 0}
+    tasked = tasked_threads()
     for tid in tids:
         t = with_backoff(svc.users().threads().get(userId="me", id=tid, format="metadata",
                                                    metadataHeaders=["From", "To", "Cc", "Bcc"]))
@@ -967,8 +991,13 @@ def cmd_inbox_cleanup(svc, args):
             res = archive_thread(svc, tid, dry)
             if "archive" in res and "KEEP" not in res and "already" not in res:
                 counts["C"] += 1; print(res)
+        elif tid in tasked and cls and cls <= TASKABLE | {"AI/FYI", "AI/Noise", WAITING, "AI/HR"}:
+            res = archive_thread(svc, tid, dry)  # D. its work is a task on the Desk now
+            if "archive" in res and "KEEP" not in res and "already" not in res:
+                counts["D"] += 1; print(res + " (open task)")
     print(f"inbox-cleanup: {len(tids)} inbox threads; closed after Kriss's reply {counts['A']}, "
-          f"label conflicts fixed {counts['B']}, FYI/Noise/Waiting/HR archived {counts['C']}"
+          f"label conflicts fixed {counts['B']}, FYI/Noise/Waiting/HR archived {counts['C']}, "
+          f"moved to tasks {counts['D']}"
           + (" (dry run)" if dry else ""))
 
 
@@ -1072,7 +1101,10 @@ def cmd_housekeep(svc, args):
                 print(f"{'DRY would delete' if dry else 'deleted'} {folder.name}/ (older than {args.days} days)")
                 if not dry:
                     shutil.rmtree(folder)
+    tasked = tasked_threads()  # a [Doc] summary an open task points to is kept while the task is open
     for d in doc_drafts(svc):
+        if d["thread"] in tasked:
+            continue
         old = dt.datetime.fromisoformat(d["date"]).timestamp() < cutoff
         if old or not d["thread"] or thread_archived(svc, d["thread"]):
             why = f"older than {args.days} days" if old else "thread archived" if d["thread"] else "no thread"

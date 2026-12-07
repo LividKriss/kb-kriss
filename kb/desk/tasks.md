@@ -15,10 +15,10 @@ applies_to: all
 Every agent that finds, adds, closes or shows something Kriss has to do: the email runs, the morning brief, the [Desk](/desk/desk.md), and any chat with Kriss. Livid's own processes stay in livid-kb; this list holds only what **Kriss** has to do ([decision](/notes/tasks-and-calendar-home.md)).
 
 # Rules
-1. **One list.** Kriss's tasks live in `data/tasks.jsonl`, one JSON line per change, written with the task script (TODO(kriss): script not built yet; until then agents append lines by hand in the format below). The newest line for an `id` is that task's state. Append-only, merged with `merge=union`, compacted in the weekly KB review, like `data/threads.jsonl`.
+1. **One list.** Kriss's tasks live in `data/tasks.jsonl`, written only with `python3 scripts/email/ledger.py task-add | task-set | task-close | task-later | task-due` (the same script as the thread state, so the cloud run and the Mac can both use it). Every line is the whole task; the line with the latest `changed` (UTC, milliseconds) is its state, because `merge=union` does not keep line order. Append-only, compacted in the weekly KB review (`ledger.py compact`), like `data/threads.jsonl`.
 2. **A task is something Kriss himself has to do**, with or without a date: pay, decide, sign, call, read, prepare a meeting, chase someone. Not a task: a Livid process step an agent does under its Process (that is the Process's own queue), a reply that is still only an email (that is an email in the inbox), or something only someone else has to do (that is a *follow up* task only if Kriss has to chase it).
 3. **Fields** (all short; no email text, no third-party personal details beyond a name, nothing HR):
-   - `id`: `t-YYYYMMDD-nn` (creation date and a counter);
+   - `id`: set by the script from the source, so two runs adding the same task meet on one id: `e-<thread id>` for an email, `tf-<task id>` for Threadflow, `c-<event id>` for a meeting or calendar event; `t-YYYYMMDD-<random>` for a task with no source id (chat, Kriss). Adding a task for a source that already has an open task updates that task;
    - `title`: what to do, starting with a verb ("Pay Cervotessile C/2609250", "Decide Japan TM class 35");
    - `area`: one of the email areas (production, logistics, wholesale, stores, internal, finance, authorities, systems, other);
    - `due`: `YYYY-MM-DD` or empty; `due_kind`: `hard` (a date set by someone else: an authority, a contract, a payment term, a meeting) or `soft` (Kriss's own target);

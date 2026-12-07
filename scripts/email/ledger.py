@@ -19,14 +19,32 @@ Decisions
   ledger.py repeats [--min N]          (kind, decision_key) pairs decided N+ times (default 2), with counter-cases
   ledger.py uses <doc-path>...         how often recommendations resting on these docs were accepted unchanged
 
+Tasks (Kriss's own to-do list, kb/desk/tasks.md)
+  ledger.py task-add                   read task objects on stdin (title required) and add them; a task whose
+                                       source already has a task updates that task instead (prints the ids)
+  ledger.py task-set                   read objects with id on stdin; each changes only the fields it names
+  ledger.py task-get <id>...           current state per task (JSON lines); --open: open and later tasks;
+                                       --all: every task
+  ledger.py task-close <id>... [--dropped] [--note TEXT]   done (or dropped), with the evidence as note
+  ledger.py task-later <id> <YYYY-MM-DD>                   hide until that date
+  ledger.py task-due                   later tasks whose date has come become open again
+  ledger.py task-for <thread>...       the open task id for each email thread (thread, then id or "-")
+  ledger.py task-missing <thread>...   the threads among these with no open task (one per line)
+
 Housekeeping (weekly KB review)
-  ledger.py compact                    rewrite threads.jsonl to one line per thread; drop threads closed > 30 days
+  ledger.py compact                    rewrite threads.jsonl to one line per thread; drop threads closed > 30 days;
+                                       rewrite tasks.jsonl to one line per task; drop tasks done or dropped > 60 days
 
 Thread fields (all optional except thread): thread, last_msg_at, label, who, ask (<=12 words), state,
 deadline, draft, handled (evidence it is already settled), kind, rec, conf (H|M|L), grounds, closed, by.
 Decision fields: thread, kind, decision_key (short slug, e.g. close-handled, hold-payment, send-draft),
 counterpart, rec, conf, answer (agree|changed|rejected|later|none), decision, reason, docs (list of KB
 paths the recommendation rested on), by. No email body text in either file.
+Task fields: id, title, area, due, due_kind (hard|soft), status (open|later|done|dropped), later_until,
+source (email:<thread> | tf:<task> | meeting:<event> | calendar:<event> | chat:<date> | kriss), waiting_on,
+created, changed, by, note. Every line is the whole task; the line with the latest `changed` wins, since
+merge=union does not keep line order. An id comes from the source (email:<thread> → e-<thread>), so two
+runs adding the same task meet on one id; a task with no source id gets t-<date>-<random>.
 """
 from __future__ import annotations
 
@@ -40,6 +58,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 DATA = os.path.join(ROOT, "data")
 THREADS = os.path.join(DATA, "threads.jsonl")
 DECISIONS = os.path.join(DATA, "decisions.jsonl")
+TASKS = os.path.join(DATA, "tasks.jsonl")
+TASK_STATUS = {"open", "later", "done", "dropped"}
+TASK_FIELDS = {"id", "title", "area", "due", "due_kind", "status", "later_until", "source", "waiting_on",
+               "created", "changed", "by", "note"}
 ANSWERS = {"agree", "changed", "rejected", "later", "none"}
 
 
@@ -177,6 +199,156 @@ def cmd_uses(args):
         print(f"{doc} · used {len(used)} · unchanged {c['agree']} · changed {c['changed']} · rejected {c['rejected']}")
 
 
+# --- tasks (kb/desk/tasks.md) ---
+
+def tstamp() -> str:
+    """UTC with milliseconds, so lines from the cloud run (UTC) and the Mac (Oslo) sort as strings, and
+    two changes to one task in the same second still sort."""
+    return dt.datetime.now(dt.timezone.utc).isoformat(timespec="milliseconds")
+
+
+def task_id(source: str) -> str:
+    kind, _, ref = (source or "").partition(":")
+    prefix = {"email": "e", "tf": "tf", "meeting": "c", "calendar": "c"}.get(kind)
+    if prefix and ref:
+        return f"{prefix}-{ref}"
+    return f"t-{dt.date.today():%Y%m%d}-{os.urandom(2).hex()}"
+
+
+def tasks() -> dict[str, dict]:
+    state: dict[str, dict] = {}
+    rows = read(TASKS)
+    for i, r in sorted(enumerate(rows), key=lambda x: (x[1].get("changed", ""), x[0])):
+        if r.get("id"):
+            state[r["id"]] = r
+    return state
+
+
+def write_tasks(rows: list[dict]) -> None:
+    for r in rows:
+        if r.get("status") not in TASK_STATUS:
+            sys.exit(f"status must be one of {sorted(TASK_STATUS)}: {r.get('id')}")
+        bad = set(r) - TASK_FIELDS
+        if bad:
+            sys.exit(f"unknown task fields {sorted(bad)}: {r.get('id')}")
+    append(TASKS, rows)
+
+
+def is_open(t: dict) -> bool:
+    return t.get("status") in ("open", "later")
+
+
+def cmd_task_add(_args):
+    state = tasks()
+    out = []
+    for r in stdin_rows("title"):
+        r.pop("at", None)
+        tid = r.get("id") or task_id(r.get("source", ""))
+        cur = state.get(tid)
+        stamp = tstamp()
+        if cur and is_open(cur):
+            row = {**cur, **{k: v for k, v in r.items() if v is not None}, "id": tid, "changed": stamp}
+        else:  # new, or the same source again after the old task was closed: a fresh task
+            row = {"status": "open", **r, "id": tid, "created": stamp, "changed": stamp}
+        row.setdefault("by", "agent")
+        state[tid] = row
+        out.append(row)
+    write_tasks(out)
+    for row in out:
+        print(row["id"])
+
+
+def cmd_task_set(_args):
+    state = tasks()
+    out = []
+    for r in stdin_rows("id"):
+        r.pop("at", None)
+        cur = state.get(r["id"])
+        if not cur:
+            sys.exit(f"no task {r['id']}")
+        row = {**cur, **{k: v for k, v in r.items() if v is not None}, "changed": tstamp()}
+        state[r["id"]] = row
+        out.append(row)
+    write_tasks(out)
+    print(f"{len(out)} tasks changed")
+
+
+def cmd_task_get(args):
+    state = tasks()
+    if args == ["--open"]:
+        sel = [t for t in state.values() if is_open(t)]
+    elif args == ["--all"]:
+        sel = list(state.values())
+    else:
+        sel = [state[i] for i in args if i in state]
+        for i in args:
+            if i not in state:
+                print(json.dumps({"id": i, "unknown": True}))
+    for t in sorted(sel, key=lambda t: (t.get("due") or "9999", t.get("created", ""))):
+        print(json.dumps(t, ensure_ascii=False, sort_keys=True))
+
+
+def change_tasks(ids: list[str], **fields) -> None:
+    state = tasks()
+    missing = [i for i in ids if i not in state]
+    if missing:
+        sys.exit(f"no task {', '.join(missing)}")
+    stamp = tstamp()
+    write_tasks([{**state[i], **fields, "changed": stamp} for i in ids])
+
+
+def cmd_task_close(args):
+    status, note, ids = "done", None, []
+    it = iter(args)
+    for a in it:
+        if a == "--dropped":
+            status = "dropped"
+        elif a == "--note":
+            note = next(it, "")
+        else:
+            ids.append(a)
+    fields = {"status": status, "later_until": None}
+    if note:
+        fields["note"] = note
+    change_tasks(ids, **fields)
+    print(f"{len(ids)} {status}")
+
+
+def cmd_task_later(args):
+    if len(args) != 2:
+        sys.exit("task-later <id> <YYYY-MM-DD>")
+    dt.date.fromisoformat(args[1])
+    change_tasks([args[0]], status="later", later_until=args[1])
+    print(f"{args[0]} later until {args[1]}")
+
+
+def cmd_task_due(_args):
+    today = dt.date.today().isoformat()
+    due = [t["id"] for t in tasks().values()
+           if t.get("status") == "later" and (t.get("later_until") or "") <= today]
+    if due:
+        change_tasks(due, status="open", later_until=None)
+    print(f"{len(due)} back from later")
+
+
+def open_task_by_thread() -> dict[str, str]:
+    return {t["source"][6:]: t["id"] for t in tasks().values()
+            if is_open(t) and (t.get("source") or "").startswith("email:")}
+
+
+def cmd_task_for(args):
+    by = open_task_by_thread()
+    for th in args:
+        print(f"{th} {by.get(th, '-')}")
+
+
+def cmd_task_missing(args):
+    by = open_task_by_thread()
+    for th in args:
+        if th not in by:
+            print(th)
+
+
 def cmd_compact(_args):
     state = merged_threads()
     cut = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=30)).isoformat()[:19]
@@ -185,11 +357,20 @@ def cmd_compact(_args):
         for s in sorted(keep, key=lambda s: s.get("at", "")):
             f.write(json.dumps(s, ensure_ascii=False, sort_keys=True) + "\n")
     print(f"threads: {len(state)} → {len(keep)}")
+    ts = tasks()
+    cut60 = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=60)).isoformat()[:19]
+    keep_t = [t for t in ts.values() if is_open(t) or t.get("changed", "") >= cut60]
+    with open(TASKS, "w") as f:
+        for t in sorted(keep_t, key=lambda t: t.get("changed", "")):
+            f.write(json.dumps(t, ensure_ascii=False, sort_keys=True) + "\n")
+    print(f"tasks: {len(ts)} → {len(keep_t)}")
 
 
 CMDS = {"thread-set": cmd_thread_set, "thread-get": cmd_thread_get, "thread-close": cmd_thread_close,
         "decision-add": cmd_decision_add, "stats": cmd_stats, "repeats": cmd_repeats, "uses": cmd_uses,
-        "compact": cmd_compact}
+        "compact": cmd_compact, "task-add": cmd_task_add, "task-set": cmd_task_set, "task-get": cmd_task_get,
+        "task-close": cmd_task_close, "task-later": cmd_task_later, "task-due": cmd_task_due,
+        "task-for": cmd_task_for, "task-missing": cmd_task_missing}
 
 if __name__ == "__main__":
     if len(sys.argv) < 2 or sys.argv[1] not in CMDS:
