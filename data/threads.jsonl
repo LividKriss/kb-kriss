@@ -838,3 +838,16 @@
 {"at": "2026-12-07T08:49:25+01:00", "by": "brief 07.12 payments", "conf": "M", "grounds": "PowerOffice 07.12", "rec": "complete with comment: Stork paid 30.11, PowerOffice", "thread": "tf:11924603-5b26-4ff3-a96e-4643e011482a"}
 {"at": "2026-12-07T08:49:25+01:00", "by": "brief 07.12 payments", "conf": "M", "grounds": "PowerOffice 07.12", "rec": "close: Svea items paid 13.11 and 03.12", "thread": "1a23a80337f4b98e"}
 {"at": "2026-12-07T08:49:25+01:00", "by": "brief 07.12 payments", "conf": "L", "grounds": "PowerOffice 07.12 not found", "rec": "new case: 44332470 not in either ledger; read PDF in Digipost, find the underlying invoice", "thread": "1a2460c344a5fe01"}
+{"at": "2026-12-07T13:39:18+01:00", "closed": true, "thread": "1a23fb23ed9c99cd"}
+{"at": "2026-12-07T13:39:18+01:00", "closed": true, "thread": "1a23bc6fbfa6f821"}
+{"at": "2026-12-07T13:39:18+01:00", "closed": true, "thread": "1a134968c16208a6"}
+{"at": "2026-12-07T13:39:18+01:00", "closed": true, "thread": "1a1f931efd717878"}
+{"at": "2026-12-07T13:39:18+01:00", "closed": true, "thread": "1a235cec1c3b8c14"}
+{"at": "2026-12-07T13:39:18+01:00", "closed": true, "thread": "1a240848290b963d"}
+{"at": "2026-12-07T13:39:18+01:00", "closed": true, "thread": "1a2408452e6e6425"}
+{"at": "2026-12-07T13:39:18+01:00", "closed": true, "thread": "1a2371e59d05ca6d"}
+{"at": "2026-12-07T13:39:18+01:00", "closed": true, "thread": "1a235c31fdb23518"}
+{"at": "2026-12-07T13:39:18+01:00", "closed": true, "thread": "1a23b5f6db608af0"}
+{"at": "2026-12-07T13:39:25+01:00", "closed": true, "thread": "1a20c81cc0040031"}
+{"at": "2026-12-07T13:40:21+01:00", "closed": true, "thread": "1a22f364aa7a729c"}
+{"at": "2026-12-07T13:40:21+01:00", "closed": true, "thread": "tf:1d429946-892f-49c4-a3e1-4f49d9b3d783"}

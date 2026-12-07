@@ -2,6 +2,7 @@
 
 ## 2026-12-07
 
+- **Update** Brief 07.12, Kriss's answers (ok high + medium): closed 10 threads (Siluete 137 ×2, Manteco PO-00168 task (SH-00194), Terje Berg, Ole samples grid, Glass Onion HQ826/827, Tibber, Loom alert LOOM-20261130-002, Afonso FT 2/7480 task) and Margit (Kriss replied 08:42); Cervotessile lining relabelled Payments; Threadflow task "Confirm Emmetex E-546 is paid" completed with comment (paid 17.11, voucher 15705, no emails); draft to Christopher (TR-0161 shipped + Afonso SSS question) made, not sent; 13 Altinn/Digipost threads later 08.12. Rows 11–20 deferred by Kriss. Nothing sent.
 - **Update** `scripts/email/brief_pane.py`: brief items may carry `area` (category) and `urgent` + `urgent_why`; the preview guesses `area` from Person note `category` and Organization `kind` (preview only, not a category rule) and lists urgent threads first. Category list proposed to Kriss, not confirmed. Source: chat 2026-12-07.
 - **Creation** `scripts/email/brief_pane.py` (+ `bp` wrapper): writes the Email brief pane's data file (each brief item's messages, draft and Gmail link; HR threads link only) to `cache/brief/brief.json` outside the repo. The pane itself is a Claude Code mod, on trial in one chat; not yet part of the brief run (run-doc changes proposed, awaiting Kriss). Source: chat 2026-12-07.
 - **Update** Mac agent 11:07: forwarded 1 invoice (Soundtrack, Livid Retail AS), 0 to Ole Eivind, 0 filed. Passamar PO-00183 and label-order PDFs are Livid's own orders, not vouchers.
