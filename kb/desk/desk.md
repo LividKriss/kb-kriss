@@ -18,8 +18,8 @@ The Desk: a Claude Code pane (the mod that is today the *Email brief* pane) fill
 1. **Four parts**, each a tab:
    - **Today**: what needs Kriss today, at most 10 rows;
    - **This week**: the next 7 days, by day;
-   - **Emails**: the email brief as it is now (categories, then Reply / To do / Follow up / Close, confidence groups, approve and feedback);
-   - **Tasks**: every open task, filterable by area and by *Overdue · Today · This week · Later · No date*.
+   - **Emails**: the email brief (categories, then Reply / To do / Follow up / Close, confidence groups). A list of cards on the left, the whole card clickable, the arrow keys moving from card to card (still to be tried on screen); on the right the chosen email in separate parts: their ask, the recommended action beside the confidence, what is recommended in detail, why, the draft reply (editable, sent with Kriss's edits), a feedback box, and the thread with the newest message first, one box per message ([brief format](/email/brief.md));
+   - **Tasks**: every open task, filterable by area and by *Overdue · Today · This week · Later · No date*; a task card folds open on its title to show its `details` ([tasks](/desk/tasks.md) rule 3).
 2. **Today, in this order:**
    1. overdue `hard` tasks, oldest first;
    2. today's meetings, in time order, each with its prep line ([calendar](/desk/calendar.md) rule 4);

@@ -1,6 +1,6 @@
 {
   "name": "email-brief",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Kriss's Desk: today, this week, emails and tasks. Opens by itself when the morning brief writes its file; otherwise /desk (or /email-brief).",
   "types": "./types/index.d.ts"
 }

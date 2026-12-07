@@ -62,7 +62,7 @@ DECISIONS = os.path.join(DATA, "decisions.jsonl")
 TASKS = os.path.join(DATA, "tasks.jsonl")
 TASK_STATUS = {"open", "later", "done", "dropped"}
 TASK_FIELDS = {"id", "title", "area", "due", "due_kind", "status", "later_until", "source", "waiting_on",
-               "created", "changed", "by", "note", "also"}
+               "created", "changed", "by", "note", "also", "details"}
 ANSWERS = {"agree", "changed", "rejected", "later", "none"}
 
 

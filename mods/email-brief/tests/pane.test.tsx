@@ -213,7 +213,7 @@ test('full window: the urgent item shows on the right, another one on a press', 
   expect(await ui.find({ type: 'Button', key: 'send-i2-0' })).toBeUndefined()
   await ui.press({ key: 'focus-i2' })
   expect(await ui.find({ type: 'Text', text: /Body of the first email/ })).toBeUndefined()
-  expect(await ui.find({ type: 'Text', text: /Draft text/ })).toBeDefined()
+  expect(await ui.find({ type: 'Input', key: 'edit-i2-0' })).toBeDefined()
   await ui.press({ key: 'send-i2-0' })
   expect((await ui.find({ type: 'Text', text: /send 2 \[t-two · draft r-77\]/ }))?.text).toContain('send 2')
   await ui.unmount()
@@ -229,7 +229,7 @@ test('full window: a tab per category, each with its own items', async ($, on) =
   await ui.press({ key: 'tab-wholesale' })
   expect(await ui.find({ type: 'Button', key: 'focus-i1' })).toBeUndefined()
   expect(await ui.find({ type: 'Button', key: 'focus-i2' })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /Draft text/ })).toBeDefined()
+  expect(await ui.find({ type: 'Input', key: 'edit-i2-0' })).toBeDefined()
   await ui.press({ key: 'tab-all' })
   await ui.press({ key: 'all-all-high' })
   expect((await ui.find({ type: 'Text', text: /ok 1 \[t-one\]/ }))?.text).toContain('ok 1')
@@ -294,7 +294,7 @@ test('a preview opened in any chat shows the practice buttons', async ($, on) =>
   await ui.press({ key: 'sec-emails' })
   expect(await ui.find({ type: 'Text', text: /View only/ })).toBeUndefined()
   expect(await ui.find({ type: 'Button', key: 'ok-i1' })).toBeDefined()
-  expect(await ui.find({ type: 'Button', key: 'fbt-i1' })).toBeDefined()
+  expect(await ui.find({ type: 'Input', key: 'fbi-i1' })).toBeDefined()
   expect(await ui.find({ type: 'Button', key: 'sel-i1' })).toBeDefined()
   await ui.press({ key: 'ok-i1' })
   expect(await ui.find({ type: 'Button', key: 'send-all' })).toBeUndefined()
@@ -537,7 +537,76 @@ test('the brief writing its file opens the Desk', async ($, on) => {
     return { value: { isPlaced: true } }
   })
   await writeHere($)
-  await new Promise(r => setTimeout(r, 0))
   // The ui.open event carries id and title only; the placement ('full') is the engine's to apply.
   expect(opened.some(o => o.id === 'email-brief' && o.title === 'Desk')).toBe(true)
+})
+
+test('the email shows action, detail, reason and confidence apart; newest message first', async ($, on) => {
+  const b = brief()
+  b.items![0] = {
+    ...b.items![0]!,
+    rec: 'Pay the proforma today',
+    detail: 'Pay EUR 1,200 on PI 55 from Livid Jeans AS; then tell them it is paid.',
+    reason: 'The shipment waits for payment and the rule says pay before shipping.',
+    conf: 'M',
+    why: 'first time',
+    messages: [
+      { from: 'A <a@x.com>', to: 'k@livid.no', cc: '', date: 'Tue 01.12 09:00', text: 'Older message', files: [] },
+      { from: 'A <a@x.com>', to: 'k@livid.no', cc: '', date: 'Thu 03.12 12:45', text: 'Newer message', files: [] },
+    ],
+  }
+  withBrief(on, b)
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Text', text: /^RECOMMENDED ACTION$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^Pay the proforma today$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Pay EUR 1,200 on PI 55/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /waits for payment and the rule/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Not High because: first time/ })).toBeDefined()
+  const texts = (await ui.findAll({ type: 'Text' })).map(t => (t as { text?: string }).text ?? '')
+  expect(texts.findIndex(t => /Newer message/.test(t))).toBeLessThan(texts.findIndex(t => /Older message/.test(t)))
+  await ui.unmount()
+})
+
+test('an edited draft goes to Claude with the edits', async ($, on) => {
+  withBrief(on, brief())
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  await ui.press({ key: 'focus-i2' })
+  await ui.input({ key: 'edit-i2-0', text: 'Draft text, with my change', kind: 'submit' })
+  const tray = (await ui.findAll({ type: 'Text' })).map(t => (t as { text?: string }).text ?? '').join('\n')
+  expect(tray).toContain('send 2 with my edits [t-two · draft r-77]')
+  expect(tray).toContain('Draft text, with my change')
+  await ui.unmount()
+})
+
+test('a task card folds open to show its details', async ($, on) => {
+  const tasks = [
+    { id: 'e-d', title: 'Pay Nilorn', status: 'open', details: 'EUR 1,915.62 on EUC108908; statement of 30.11.', changed: '2026-12-07T10:00:00.000+00:00' },
+  ]
+  withBrief(on, brief(), tasks)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-tasks' })
+  await ui.press({ key: 'tf-all' })
+  expect(await ui.find({ type: 'Text', text: /EUC108908/ })).toBeUndefined()
+  await ui.press({ key: 'tt-e-d' })
+  expect(await ui.find({ type: 'Text', text: /EUC108908/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('typing in the draft and pressing Send carries the edits', async ($, on) => {
+  withBrief(on, brief())
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  await ui.press({ key: 'focus-i2' })
+  await ui.input({ key: 'edit-i2-0', text: 'Typed but not submitted', kind: 'change' })
+  expect(await ui.find({ type: 'Button', key: 'unedit-i2-0' })).toBeDefined()
+  await ui.press({ key: 'send-i2-0' })
+  const tray = (await ui.findAll({ type: 'Text' })).map(t => (t as { text?: string }).text ?? '').join('\n')
+  expect(tray).toContain('send 2 with my edits')
+  expect(tray).toContain('Typed but not submitted')
+  await ui.unmount()
 })

@@ -20,6 +20,7 @@ Every agent that finds, adds, closes or shows something Kriss has to do: the ema
 3. **Fields** (all short; no email text, no third-party personal details beyond a name, nothing HR):
    - `id`: set by the script from the source, so two runs adding the same task meet on one id: `e-<thread id>` for an email, `tf-<task id>` for Threadflow, `c-<event id>` for a meeting or calendar event; `t-YYYYMMDD-<random>` for a task with no source id (chat, Kriss). Adding a task for a source that already has an open task updates that task;
    - `title`: what to do, starting with a verb ("Pay Cervotessile C/2609250", "Decide Japan TM class 35");
+   - `details` (Kriss, 2026-12-07): a few lines that make the task workable without opening the email: what exactly to do, amounts, invoice or order numbers, the entity, who asked and when, the source of a date, what was suggested. Written in the agent's own words, never pasted email text; shown when the task is unfolded on the Desk;
    - `area`: one of the email areas (production, logistics, wholesale, stores, internal, finance, authorities, systems, other);
    - `due`: `YYYY-MM-DD` or empty; `due_kind`: `hard` (a date set by someone else: an authority, a contract, a payment term, a meeting) or `soft` (Kriss's own target);
    - `status`: `open`, `later` (with `later_until: YYYY-MM-DD`), `done` or `dropped`;

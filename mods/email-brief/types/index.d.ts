@@ -46,7 +46,12 @@ export type Item = ThreadContent & {
   block: Block
   who?: string
   ask?: string
+  /** The recommended action, one line ("Reply with a delivery date"). */
   rec?: string
+  /** What exactly is recommended: steps, amounts, who, dates (a few lines). */
+  detail?: string
+  /** Why this is recommended (a few lines). */
+  reason?: string
   conf?: 'H' | 'M' | 'L'
   grounds?: string
   why?: string
@@ -131,10 +136,13 @@ export type Task = {
   source?: string
   waiting_on?: string
   created?: string
+  by?: string
   changed?: string
   note?: string
   /** Further email threads the task covers (ledger.py task-merge). */
   also?: string[]
+  /** What exactly to do and the context, a few lines (kb-kriss desk/tasks.md rule 3). */
+  details?: string
 }
 
 export type TaskChoice = { verb: 'done' | 'later' | 'drop' | 'ok'; date?: string; rec?: string }
@@ -152,11 +160,19 @@ export type DeskUi = {
   todayAll?: boolean
   /** The Tasks tab's area filter: 'all' or an area id. */
   taskArea?: string
+  /** Task cards unfolded to show their details. */
+  openTasks?: string[]
 }
 
 export type Verb = 'ok' | 'later' | 'keep' | 'done' | 'send' | 'more' | 'reopen'
 
-export type Decision = { verb: Verb; date?: string; draft?: string }
+export type Decision = {
+  verb: Verb
+  date?: string
+  draft?: string
+  /** The draft as Kriss edited it in the pane, sent in place of the stored draft. */
+  text?: string
+}
 
 export type PaneUi = {
   /** The brief the choices below belong to; another brief starts them over. */
@@ -184,6 +200,8 @@ export type PaneUi = {
   focus: string
   /** The what-to-do filter: 'all' or one of NEEDS. */
   need: string
+  /** Draft text Kriss is editing, by "<item key>:<draft id>", kept as he types. */
+  edits?: Record<string, string>
 }
 
 declare module 'claude-code' {
