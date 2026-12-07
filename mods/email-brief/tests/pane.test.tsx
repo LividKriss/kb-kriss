@@ -396,7 +396,7 @@ const withCalendar = (b: Brief): Brief => ({
     events: [
       { start: `${day(0)}T09:00`, end: `${day(0)}T10:00`, title: 'Board meeting', attendees: 4, link: 'https://calendar.google.com/x' },
       { start: `${day(0)}T17:00`, end: `${day(0)}T19:00`, busy: true },
-      { start: day(1), end: day(2), all_day: true, title: 'Invoice Deadline: LRET4470-12', needs_answer: true },
+      { start: day(1), end: day(2), all_day: true, title: 'Invoice Deadline: INV-0001', needs_answer: true },
     ],
   },
 })

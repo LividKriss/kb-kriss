@@ -38,7 +38,7 @@ Every agent that finds, adds, closes or shows something Kriss has to do: the ema
 
 # Examples
 - Kriss in chat, 07.12: "remind me to call Siluete Thursday" → `{"id":"t-20261207-01","title":"Call Siluete","area":"production","due":"2026-12-10","due_kind":"soft","status":"open","source":"chat:2026-12-07",…}`.
-- Abel's calendar invite "Invoice Deadline: LRET4470-12 (2/2)" on 11.12: a deadline set by a supplier. If Kriss has to act on it, it becomes a `hard` task with `source: calendar:<event id>`; if it only concerns Abel's own invoicing, it stays a calendar item on the Desk and no task is added (TODO(kriss): which is it?).
+- A supplier contact's all-day invoice-deadline invitation on 11.12: a deadline set by someone else. If Kriss has to act on it, it becomes a `hard` task with `source: calendar:<event id>`; if it only concerns the sender's own invoicing, it stays a calendar item on the Desk and no task is added (TODO(kriss): which is it? See the [decision](/notes/tasks-and-calendar-home.md) open list.).
 
 # Source / history
 Kriss, chat 2026-12-07: tasks and deadlines are kept in kb-kriss, not livid-kb; the Desk should show what is overdue, due today and due this week. He prefers an empty inbox with tasks kept separately over keeping work in email labels; the email runs were changed for it the same day, on his go-ahead ([decision](/notes/tasks-and-calendar-home.md)).

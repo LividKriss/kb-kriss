@@ -490,6 +490,11 @@ export const register: Register = on => {
               {t.area ? ` · ${AREAS.find(a => a.id === t.area)?.tab ?? t.area}` : ''}
               {t.waiting_on ? ` · waiting on ${t.waiting_on}` : ''}
             </Text>
+            {t.note && /^new mail/i.test(t.note) ? (
+              <Text color="warning" wrap="wrap">
+                ✉ {t.note}
+              </Text>
+            ) : null}
             <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
               {srcLink(t)}
               {c ? (

@@ -33,6 +33,8 @@ The Desk: a Claude Code pane (the mod that is today the *Email brief* pane) fill
 5. **Counts at the top:** overdue n · today n · this week n · emails to answer n · inbox n. No banners: urgency is a mark on the row (Kriss, 2026-12-07: "a very clean interface with only the filters, emails, bulk actions and stuff to do").
 6. **Nothing is sent from the Desk.** As in the email pane, a choice is put to the brief chat, which acts within each Process's `autonomy` and the [send policy](/email/send-policy.md).
 
+TODO(kriss): not built yet in the pane (2026-12-07): the 10-row cap on Today with "+n more"; the area filter on Tasks; a recommendation, confidence and grounds on task rows (rule 3: tasks carry no such fields yet, only email rows do); the meeting prep line (rule 2.2); the invitations count (each unanswered invitation is marked on its own row instead).
+
 # Exceptions
 - HR: "HR matter" and the Gmail link only, in every part.
 

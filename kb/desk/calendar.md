@@ -29,7 +29,7 @@ Every agent with the Google Calendar connector (connected by Kriss 2026-12-07): 
 # Exceptions
 
 # Examples
-- Week of 07.12.2026: the work calendar held one event, Abel's all-day "Invoice Deadline: LRET4470-12 (2/2)" on 11.12 (an invitation, not answered). The Desk would show it under Friday's deadlines and count it among invitations to answer.
+- Week of 07.12.2026: the work calendar held one event, a supplier contact's all-day invoice-deadline invitation on 11.12 (not answered). The Desk would show it under Friday's deadlines and count it among invitations to answer.
 
 # Source / history
 Kriss, chat 2026-12-07: connected the Google Calendar connector; wants it used actively for meetings, deadlines and things that are going to happen; unsure about time blocking and about putting deadlines in the calendar; private calendars busy/free only.

@@ -23,7 +23,7 @@ Decided by Kriss in chat on 2026-12-07:
 
 Open (TODO(kriss)), saved while Kriss was away on 2026-12-07:
 1. Hard deadlines in the calendar, and time blocking ([calendar](/desk/calendar.md) rules 6–7; leans written there).
-2. Abel's all-day "Invoice Deadline: LRET4470-12 (2/2)" on 11.12: is it Kriss's task, or only Abel's own invoicing? No task added.
+2. The all-day invoice-deadline invitation on 11.12 in the work calendar: is it Kriss's task, or only the sender's own invoicing? No task added.
 3. PrintCollect ([task-triggers](/email/task-triggers.md) rule 9) still keeps its threads in the inbox, as set after a missed order. Keep it, or let it become a task too?
 4. The morning brief writes the Desk file with `scripts/email/bp`, which is not on the allowlist in `.claude/settings.json` (permission change → second confirmation). Until then that step may stop and ask. The hourly Mac agent's allowlist covers `gmail_tool.py` only, so it cannot add tasks; its hourly clean-up only archives threads that already have one.
 5. Install the Desk for good: it loads only in the chat it was built in. Copy kept in `mods/email-brief/`; install from there, or name the folder in `CLAUDE_CODE_PLUGIN_DIRS`.

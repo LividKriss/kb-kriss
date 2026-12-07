@@ -140,6 +140,20 @@ def tasked_threads() -> set:
         return set(ledger.open_task_by_thread())
     except Exception:  # noqa: BLE001
         return set()
+def task_changed_ms() -> dict:
+    """Email thread → when its open task last changed (epoch ms). Unreadable → {} (part D then archives nothing)."""
+    try:
+        import ledger
+        out = {}
+        for t in ledger.tasks().values():
+            src = t.get("source") or ""
+            if ledger.is_open(t) and src.startswith("email:"):
+                out[src[6:]] = int(dt.datetime.fromisoformat(t["changed"]).timestamp() * 1000)
+        return out
+    except Exception:  # noqa: BLE001
+        return {}
+
+
 # One of these per thread (kb/email/labels.md); on a conflict the first in this order wins.
 EXCLUSIVE_ORDER = ["AI/Urgent", "AI/Reply", "AI/Action", "AI/Waiting", "AI/FYI", "AI/Noise"]
 QUOTE_START = re.compile(r"^\s*(>|On .{0,200}wrote:|.{0,120}\bskrev\b.{0,200}:\s*$|-{2,} ?(Original|Opprinnelig|"
@@ -938,7 +952,7 @@ def cmd_inbox_cleanup(svc, args):
         if not token:
             break
     counts = {"A": 0, "B": 0, "C": 0, "D": 0}
-    tasked = tasked_threads()
+    tasked = task_changed_ms()  # part D: only threads with no mail newer than their task
     for tid in tids:
         t = with_backoff(svc.users().threads().get(userId="me", id=tid, format="metadata",
                                                    metadataHeaders=["From", "To", "Cc", "Bcc"]))
@@ -991,6 +1005,8 @@ def cmd_inbox_cleanup(svc, args):
             res = archive_thread(svc, tid, dry)
             if "archive" in res and "KEEP" not in res and "already" not in res:
                 counts["C"] += 1; print(res)
+        elif tid in tasked and int(last["internalDate"]) > tasked[tid]:
+            print(f"KEEP {tid}: new mail since its task (the sort updates the task first)")
         elif tid in tasked and cls and cls <= TASKABLE | {"AI/FYI", "AI/Noise", WAITING, "AI/HR"}:
             res = archive_thread(svc, tid, dry)  # D. its work is a task on the Desk now
             if "archive" in res and "KEEP" not in res and "already" not in res:
