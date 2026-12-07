@@ -11,11 +11,16 @@ The pane only reads this file. It never calls Gmail or any script; its buttons s
 decisions ("ok 3 [thread]", "send 4 [thread, draft]") into the brief chat, which carries them out as
 if Kriss had typed them.
 
-The file holds email text, so it lives outside every repo (AGENTS.md §2.1):
-  ~/Library/Application Support/kb-kriss/brief/brief.json   overwritten on every write
+The file holds email text, so it lives in the cache outside every repo (AGENTS.md §2.1), is overwritten
+on every write, and is removed with `clear` when the brief finishes:
+  ~/Library/Application Support/kb-kriss/cache/brief/brief.json
+
+`brief_id` is "<date>-<kind>" (kind from the input, default "morning"; "preview" for a preview). It stays
+the same when the chat writes the file again during one brief (after changing a draft), so the choices
+Kriss has made in the pane survive the refresh; `run_id` changes on every write.
 
 Input (written by the brief chat; every field optional unless named):
-  {"status": str, "summary": str, "headline": str, "inbox": int,
+  {"kind": "morning"|"afternoon", "status": str, "summary": str, "headline": str, "inbox": int,
    "closed":     [{"n": int, "thread": id, "text": str}],
    "items":      [{"n": int (required), "block": high|medium|low|payments|waiting|invoices|stale|kb,
                    "thread": Gmail thread id or "tf:<task id>", "who": str, "ask": str, "rec": str,
@@ -43,7 +48,7 @@ from gmail_auth import APP_DIR, gmail_service  # noqa: E402
 from gmail_tool import (attachments, body_text, headers, html_to_text, label_map,  # noqa: E402
                         new_text, with_backoff)
 
-OUT_DIR = os.path.join(APP_DIR, "brief")
+OUT_DIR = os.path.join(APP_DIR, "cache", "brief")
 OUT = os.path.join(OUT_DIR, "brief.json")
 MAX_MSGS = 8          # per numbered item
 MAX_MSGS_LIST = 3     # per FYI / Rest / Still-open thread
@@ -104,6 +109,8 @@ class Fetcher:
         drafts = [m for m in msgs if "DRAFT" in m.get("labelIds", [])]
         if real:
             out["subject"] = headers(real[0]).get("subject", "")
+        if max_msgs <= 0:  # link and subject only (Closed for you)
+            return out
         out["earlier"] = max(0, len(real) - max_msgs)
         out["messages"] = []
         for m in real[-max_msgs:]:
@@ -143,14 +150,17 @@ def enrich(brief: dict) -> dict:
             if tid and not tid.startswith("tf:"):
                 row.update(f.thread(tid, MAX_MSGS_LIST if key != "closed" else 0))
                 if row.get("hr"):
-                    row["who"], row["what"] = "HR matter", ""
+                    row["who"], row["what"], row["text"] = "HR matter", "", ""
     return brief
 
 
 def save(brief: dict, preview: bool = False):
+    today = dt.date.today().isoformat()
+    kind = "preview" if preview else (brief.get("kind") or "morning")
     brief.update({
         "version": 1,
-        "date": dt.date.today().isoformat(),
+        "date": today,
+        "brief_id": f"{today}-{kind}",
         "run_id": dt.datetime.now().strftime("%Y%m%d-%H%M%S"),
         "written_at": now(),
         "preview": preview,
@@ -162,7 +172,7 @@ def save(brief: dict, preview: bool = False):
     os.replace(tmp, OUT)
     n = len(brief.get("items", []))
     size = os.path.getsize(OUT) // 1024
-    print(f"brief pane: {n} items, {size} KB, run {brief['run_id']}{' (preview)' if preview else ''} -> {OUT}")
+    print(f"brief pane: {n} items, {size} KB, brief {brief['brief_id']}, run {brief['run_id']}{' (preview)' if preview else ''} -> {OUT}")
 
 
 def from_ledger() -> dict:

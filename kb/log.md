@@ -2,6 +2,7 @@
 
 ## 2026-12-07
 
+- **Creation** `scripts/email/brief_pane.py` (+ `bp` wrapper): writes the Email brief pane's data file (each brief item's messages, draft and Gmail link; HR threads link only) to `cache/brief/brief.json` outside the repo. The pane itself is a Claude Code mod, on trial in one chat; not yet part of the brief run (run-doc changes proposed, awaiting Kriss). Source: chat 2026-12-07.
 - **Update** Mac agent 09:00: forwarded 1 receipt (Vercel, Livid Jeans AS), 0 to Ole Eivind, filed 1 customs doc (UPS, LJAS); 4 EHF-only copies (Pie Systems ×3, Elis) archived unforwarded. Left for brief: Mizuno reminder, Cofacredit follow-up letter, Nilorn statement, Tibber (private), Lampo proforma, TexCon scan (no text layer, unread).
 - **Update** Person notes Jørgen Rosenlund and Tue Duc Nguyen Kalvatn: restock replies with OCs LO-0114/LO-0115 drafted (Gmail). Source: chat 2026-12-07.
 - **Update** 5 Person notes: moved 6 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
