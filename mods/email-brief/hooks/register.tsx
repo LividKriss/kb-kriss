@@ -405,7 +405,8 @@ export const register: Register = on => {
         await update($, bound, list => (list.includes(id) ? list : [...list, id].slice(-10)))
       }
       await update($, tick, n => n + 1)
-      void $.ui.open({ id: PANE, title: 'Desk' })
+      // The morning brief: open the Desk itself (full window), as /desk does.
+      void $.ui.open({ id: PANE, title: 'Desk', placement: 'full' })
     }
     return ran
   }).catch(($, e, next) => next(e))

@@ -2,6 +2,7 @@
 
 ## 2026-12-07
 
+- **Update** After the second advisor check: `ledger.py task-add` updates the merged task when a thread was merged into it (no duplicate comes back); the Desk opens full-window when the brief writes its file; `docs/brief-run.md` 6b says how the chat handles Desk task choices, `ok` included, with the decision ledger; `desk/tasks.md` example updated (the 11.12 date is an Abel Odor payment); the Abel task note flags that Abel's reminder may mean the rest of 59014.
 - **Approval** Second confirmation by Kriss in chat 2026-12-07: the cloud sort may write task lines (`docs/routine.md` A1 allowed list); `scripts/email/bp write` added to `.claude/settings.json`.
 - **Update** Kriss's answers in chat 2026-12-07: `desk/calendar.md` rules 6–7 (no deadlines in the calendar, no time blocking); `email/task-triggers.md` rule 9 kept under inbox zero; `desk/tasks.md` new rule 10 (one task per obligation, `ledger.py task-merge`, field `also`) and the same in `email/daily-run.md` 3d and `docs/routine.md` 6b; `desk/desk.md` rules 2, 3, 5 (OK on task recommendations, "+n more · show all", invitations count; the not-built TODO removed); `docs/brief-run.md` 6b (`task_recs`, meeting `prep`); decision note updated with the answers.
 - **Update** `data/tasks.jsonl`: duplicates merged (NAVAPI 2→1, Diemme 2→1, Fazile 3→1); two Abel Odor payment-plan tasks added (59014 due 04.12, 60292 due 11.12). Source: Gmail thread "Payment plan for Livid", Abel's calendar invitations.

@@ -242,11 +242,27 @@ def is_open(t: dict) -> bool:
 def cmd_task_add(_args):
     state = tasks()
     out = []
+    covered = open_task_by_thread()  # threads merged into another task (`also`) count as that task's
     for r in stdin_rows("title"):
         r.pop("at", None)
         tid = r.get("id") or task_id(r.get("source", ""))
-        cur = state.get(tid)
+        src = r.get("source") or ""
         stamp = tstamp()
+        owner = covered.get(src[6:]) if src.startswith("email:") else None
+        if not r.get("id") and owner and owner != tid:
+            # The thread belongs to a merged task: keep its title and source; take only what it lacks.
+            cur = state[owner]
+            row = {**cur, "changed": stamp}
+            for k in ("due", "due_kind", "waiting_on"):
+                if r.get(k) and not cur.get(k):
+                    row[k] = r[k]
+            if r.get("note"):
+                row["note"] = r["note"]
+            row.setdefault("by", "agent")
+            state[owner] = row
+            out.append(row)
+            continue
+        cur = state.get(tid)
         if cur and is_open(cur):
             row = {**cur, **{k: v for k, v in r.items() if v is not None}, "id": tid, "changed": stamp}
         else:  # new, or the same source again after the old task was closed: a fresh task

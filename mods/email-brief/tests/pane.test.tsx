@@ -526,3 +526,18 @@ test('invitations are counted and a meeting shows its prep line', async ($, on) 
   expect(await ui.find({ type: 'Text', text: /prep: open task: Pay Cervotessile/ })).toBeDefined()
   await ui.unmount()
 })
+
+test('the brief writing its file opens the Desk', async ($, on) => {
+  const opened: any[] = []
+  on('fs.stat', () => ({ value: { kind: 'file', size: 1, mtimeMs: Math.random(), isLink: false } }))
+  on('fs.read', () => ({ value: JSON.stringify(brief()) }))
+  on('tool.call', () => ({ result: {} }))
+  on('ui.open', (_: any, e: any) => {
+    opened.push(e)
+    return { value: { isPlaced: true } }
+  })
+  await writeHere($)
+  await new Promise(r => setTimeout(r, 0))
+  // The ui.open event carries id and title only; the placement ('full') is the engine's to apply.
+  expect(opened.some(o => o.id === 'email-brief' && o.title === 'Desk')).toBe(true)
+})
