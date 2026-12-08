@@ -32,7 +32,7 @@ Supplier threads are in English (Kriss: "Hello <name>", short, signs "Kristoffer
 - 2026-01-09: FW26 SMS production status (from subject; Kriss replied).
 
 # Open threads
-- None.
+- Priser Bellanza (2026-12-07): Jenny asks Kriss to check the "utpris" (price out) for the styles in the attached "PK2026-Quotation List AW2728.xlsx"; Kriss owes an answer ([thread](https://mail.google.com/mail/u/0/#all/1a2502a14fdd1b99))
 
 # Links
 - Organization: No organization (individual).

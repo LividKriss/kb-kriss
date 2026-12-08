@@ -22,6 +22,7 @@ Kriss's closest management counterpart. Kriss copies him on factory production p
 Norwegian. One-to-one, Kriss is very short and candid, often with no greeting ("Helt ærlig synes jeg …"). Group mails start "Hei dere," and spell out who does what (e.g. "@Ole"). In English supplier and landlord threads, Kriss leads and Jens is in cc.
 
 # History
+- 2026-12-04: Core styles thread: said the definition of core is changing (see [core](kb://livid/glossary/core.md)); dry selvage a potential core candidate ([thread](https://mail.google.com/mail/u/0/#all/1a23c315b78e41ac)). Replied to the week 48 report: men's shirts roughly flat Aug to date, stores should work on shirt visibility, styling and product knowledge ([thread](https://mail.google.com/mail/u/0/#all/1a2315b78f29b009)).
 - 2026-12-04: On Kriss's Lampo zipper question (about EUR 5 extra per zip, NOK 300-400 on the jacket price): Lampo only on the most expensive jackets, alternating with YKK by product, price kept in the calculation, wants to test both ([thread](https://mail.google.com/mail/u/0/#all/1a2400cdb3508629)).
 - 2026-12-04: Suggested producing both Gardener Pant colours and keeping all with Livid except SSENSE's pieces ([thread](https://mail.google.com/mail/u/0/#all/1a23c5100a65d219)).
 - 2026-12-03: Kriss sent him the Siluete price report; he replied (12-04) it seems unproblematic overall ([thread](https://mail.google.com/mail/u/0/#all/1a23c4b6be151a5b)).

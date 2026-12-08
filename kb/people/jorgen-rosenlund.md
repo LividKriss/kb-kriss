@@ -23,6 +23,7 @@ Wholesale customer served through [Morten Solberg Anfinsen](/people/morten-solbe
 Norwegian, "Hei Jørgen,", short and practical, signed "Kristoffer".
 
 # History
+- 2026-12-07: Kriss replied to the 12-04 restock request (cc Morten, Standard Agency): OC LO-0114 attached; not in stock now, new Portugal production in 1–2 weeks: Initial White Oxford M×4, L×4, XL; Fuller Japan Indigo Rinse 30/32×3, 31/34×2, 33/34, 34/34; Barnes Japan Indigo Rinse 32/32×2, 34/32, 31/34×2, 32/34, 34/34×2 ([thread](https://mail.google.com/mail/u/0/#all/1a240163d3058557)).
 - 2026-12-07: Kriss's reply drafted (not yet sent): OC LO-0114, 25 units shipped from the warehouse, 24 backordered for the Portugal restock (1–2 weeks); asked whether Miko Indigo Dusk 38/34 works instead of 38/32 ([thread](https://mail.google.com/mail/u/0/#all/1a240163d3058557)).
 - 2026-12-04: Sent a restock request to Standard Agency (Kriss in copy): shelves need refilling with olabukser; restock form attached ("Livid supplering 4.des 26 Retro OT.xlsx") ([thread](https://mail.google.com/mail/u/0/#all/1a240163d3058557)).
 - 2026-11-12: Asked Kriss to send order confirmations to him directly instead of to Jørgen Sagmo (Retro) ([thread](https://mail.google.com/mail/u/0/#all/1a1bf02869bc8de9))

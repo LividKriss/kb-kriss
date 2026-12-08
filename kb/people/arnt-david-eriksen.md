@@ -22,6 +22,7 @@ Long-standing and very frequent (680 threads in 3 years, Kriss replied in 53, 29
 Norwegian. Short, often one line ("Tar du denne", "Hei Arnt,") or a forward with no text. Delegates with "@Arnt" inside group threads. With English-speaking vendors, Kriss writes in English and copies Arnt.
 
 # History
+- 2026-12-03: Agreed to Kriss's proposal to consolidate styles that cannot fill whole store sections: "Enig her", gather them with the fast sellers ([thread](https://mail.google.com/mail/u/0/#all/1a23c3cf18e4417b)).
 - 2026-11-27: Closed, no mail since 2026-11-13: CamperLab-støvler — refusjon av butikkjøp
 - 2026-11-26: Closed, no mail since 2026-11-12: Fwd: UPS Final Reminder, Shopify order W-30595
 - 2026-11-17: Closed, no mail since 2026-11-03: QR SS27

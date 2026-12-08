@@ -25,6 +25,8 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 - Product and sample questions go to Christopher. Kriss handles payments, POs and portal questions.
 
 # History
+- 2026-12-07: Relayed Springair: Turtle shipping sample to the client 16 Dec, bulk ETD about 23 Dec; asked Christopher how to handle Turtle before Christmas, and asked Kriss for delivery address, booking method and quantities for the South Korea direct shipment ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
+- 2026-12-02: Asked Mona and Gustaf when Livid closes for Christmas (office closing for parcel receipt, days not reachable by email) ([thread](https://mail.google.com/mail/u/0/#all/1a2367015084b364)).
 - 2026-12-04: Relayed Springair's SS27 update: only Turtle waits for the correct YKK zipper (Springair receives them 14 Dec, ETD 20 Dec); other styles finished, bulk can ship next week; asked Kriss for the South Korea delivery address and quantity per style ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
 - 2026-12-03: Kriss asked her for the Springair SS27 shipment-sample ETD and whether Springair can ship part of the order direct to a wholesale customer in South Korea; she will ask Springair and come back ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
 - 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval
@@ -48,6 +50,7 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 
 # Open threads
 - Springair SS27 shipment samples (SR-SS27-110) and direct delivery to South Korea: Kriss owes the Korea delivery address and quantity per style; Christopher asked whether samples of Drift, Ondo, Polo, Talo, Reveal ship now ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
+- Petter Korseth asked 2026-12-02 when Livid closes for Christmas; no reply seen in the thread ([thread](https://mail.google.com/mail/u/0/#all/1a2367015084b364))
 - Mail correspondence style Lora — settlement of the cancelled Lora style (deposit paid) still open; Kriss was added 2026-11-10 to check amounts ([thread](https://mail.google.com/mail/u/0/#all/1a1c54f1d80e6526))
 
 # Links

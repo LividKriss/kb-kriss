@@ -23,6 +23,7 @@ Kriss and Christopher Stangeby work with her on all label and trims orders. Chri
 English. He opens with "Hello Mafalda," and often adds "Hope you are well." He signs "Kristoffer", sometimes "Best / Kristoffer". His messages are short and direct, usually with Christopher in cc and sometimes Paulo Teixeira (Tex-Challenge). On portal issues he is patient and explains things step by step, and he invites feedback on the portal.
 
 # History
+- 2026-12-07: Told Christopher PO-00183 must change reference to S5177 (squares, not circles); Christopher created S5177 and a new order TRO-00021 ([thread](https://mail.google.com/mail/u/0/#all/1a23bc72dadd8e73)).
 - 2026-12-04: Closed, no mail since 2026-11-19: Label order TRO-00007 (Siluete) invoice
 - 2026-11-20: Closed, no mail since 2026-11-06: Label order TRO-00009 confirmed
 - 2026-11-17: Closed, no mail since 2026-10-20: Artworks and reference codes for all Livid labels/items

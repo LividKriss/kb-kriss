@@ -22,6 +22,7 @@ Only shareholder context. First thread in index 2025-11-17 (invitation to the sh
 Norwegian in group emails to shareholders ("Hei alle,"). Jan replies in Nynorsk.
 
 # History
+- 2026-12-07: Confirmed by email that he wants to join the convertible loan with NOK 150 000, as signalled earlier ([thread](https://mail.google.com/mail/u/0/#all/1a24fdf429b743ca)).
 - 2025-12-11: Shareholder gathering scheduled for 2025-12-12 (moved from 2025-12-05 because of a wrong date in the invitation); Jan was not on the follow-up mails.
 - 2025-11-18: Declined the invitation; asked to get information afterwards.
 - 2025-11-17: Kriss invited all shareholders to a pre-Christmas gathering to present the year and plans ahead.

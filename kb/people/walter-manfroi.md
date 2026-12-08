@@ -25,6 +25,7 @@ He is Livid's channel for buying Kuroki denim: KB77BK-LD (black), KA7731, KB77TT
 - He is firm when something doesn't fit, but courteous ("Very sorry, but we need this amended").
 
 # History
+- 2026-12-07: Kriss replied: sorry for the delay, Livid is deciding to take more denim on this shipment; asked whether more KA7731 and KB77BK is in stock and how long the -LD finish takes ([thread](https://mail.google.com/mail/u/0/#all/1a10bd3ee751b272)).
 - 2026-12-04: Asked Kriss for an update on the PO-00140 / KA7731 thread (no reply from Kriss since 2026-10-22). On 10-22 he had said the goods were ready in September, that sea transport takes 14-20 days to arrange before the vessel leaves (LCL waits to fill a container), and that the KA7731 is ready whenever Livid wants it; he did not give the requested CIF price ([thread](https://mail.google.com/mail/u/0/#all/1a10bd3ee751b272)).
 - 2026-11-17: Closed, no mail since 2026-10-22: FW: LIVID JEANS INV. 26-2400 KB77BK-LD : PO-00140
 - 2026-10-22: PO-00140 (KB77BK-LD) shipped by sea. Kriss questioned the delay since the goods were ready in September and asked for a CIF price on KA7731. The 5,000m of KA7731 for PO-00014 is ready, and Kriss plans to take it mid/end November.

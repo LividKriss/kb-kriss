@@ -24,6 +24,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - Christopher chases Kriss on pending supplier payments (short reminders); Kriss replies with the action taken.
 
 # History
+- 2026-12-04 / 12-07: Christopher sent Lampo's FW27 sampling invoices (Q/01741 Dia, Q/01742 Stork, Q/01743 Mill-Tex) and asked Kriss for his view; on 12-07 he sent a revised Dia invoice Q/01751 replacing Q/01741 (Dia had left out a line) ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb)).
 - 2026-12-03: Kriss asked him to forward the Metalbottoni "EXPIRED INVOICE" email and unpaid invoices; told him the Inkmann invoice was paid 27.10 ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f99edee25)).
 - 2026-12-02: Closed, no mail since 2026-11-18: Retur av Tarvas
 - 2026-12-02: Closed, no mail since 2026-11-18: Solace zip fly (Lisama)
@@ -58,6 +59,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - 2025-12-15: Looked for the supplier of the blue jeans repair patches (Oslo Digitaltrykk).
 
 # Open threads
+- Lampo — Invoice Sampling (FW27): Christopher waits for Kriss's view on Q/01742, Q/01743 and the revised Q/01751 ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb))
 - Gorgias "A note to quality control" — how to create customer return labels now; Kriss/Arnt owe the answer (draft to support ready) ([thread](https://mail.google.com/mail/u/0/#all/1a1cf144aa900a5a))
 - Threadflow Fixes — Kriss's 11-18 status sent (see History). Still open: Eplehuset shirt needs SS27 prices; thread and belt loops from Lisama on hold; Inventory on the same shipment as samples waits for a Loom change; Threadflow2 planning session proposed to Kriss ([thread](https://mail.google.com/mail/u/0/#all/1a10bdb9fb8a4dd4))
 

@@ -23,6 +23,7 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-12-07: Asked whether invoice 137 arrived and sent compensation reports for invoices 139 and 148 for signing; Christopher returned them signed and said Kriss follows up on 137 ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6fbfa6f821)).
 - 2026-12-07: Closed, no mail since 2026-11-23: FW26 Production Booking
 - 2026-12-04: Christopher replied: Beige Drill QR labels now ordered from Nilorn (rush being checked); asked her the latest date she needs them, otherwise production continues without ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399)).
 - 2026-12-03: Confirmed receipt of QR labels shipped 26.11 but reported labels for Solace Chino Japan Beige Drill (61 pcs) missing ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399)).
