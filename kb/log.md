@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-09
+
+- **Update** 1 Person notes: moved 1 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
+
 ## 2026-12-08
 
 - **Update** Mac agent 23:48 (2026-12-08): forwarded 1 (Tailscale receipt only, Livid Jeans AS; invoice copy not sent), 0 to Ole Eivind, filed 0. Left for the brief: nothing (two "VS:" mails from a university sender carry only a pptx/images, not vouchers). Gmail per-minute quota hit at start.
