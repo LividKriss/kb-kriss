@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-08
+
+- **Update** Email sort (cloud 2026-12-08 06:47): 1 ✓ SINCE = last sort 07.12 15:47 minus 12 h (`after:2026/12/07`, a superset) · 2 ✓ S1 first page 50 of est. 84 (no page token returned; S3 is the complete unlabelled set), S3 23, S2 16 · 3 ✓ Urgent 1 (Cervotessile lining, Kiki asks Kriss to advise 08.12), Reply 2 (capital-round replies, Mill-Tex MO-SS27-08 prices), Action 1 (Skatteetaten aksjonærregister letter), Payments 1 (Nilorn SREI028796); archived FYI 6, Noise 10 · 4 ✓ no task triggers · 5 ✓ Invoice 2 (Passamar/Lisama document, Upwork receipt), no customs mail new · 6 ✓ thread state 5 lines · 6b ✓ tasks 2 (Nilorn, Skatteetaten), threads archived after task-add · 7 ✓ S2 0 · S3 0 · 8 ✓. Cervotessile and Mill-Tex classified from snippets only. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
+
 ## 2026-12-07
 
 - **Update** Kriss's request in chat 2026-12-07 (Desk and email view): tasks get `details` (`desk/tasks.md` rule 3, `ledger.py`, run docs) and fold open on the Desk; email items in four parts (`email/brief.md`: action, detail, reason, confidence; draft shown and editable), `brief_pane.py` fields `detail` and `reason`, `docs/brief-run.md` 6b (new fields, sending an edited draft, details for Today's tasks); `desk/desk.md` rule 1 (clickable cards, arrow keys, sections, newest message first). Mod: the whole email card opens the email, arrows follow the focus ring (untested on screen), sectioned detail view, editable draft sent with edits, feedback box always open, thread newest first with one box per message, collapsible task details (31 tests).
