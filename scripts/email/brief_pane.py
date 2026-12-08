@@ -15,6 +15,9 @@
     brief_pane.py reply <n|thread> <file>
                                        a Desk session about to send row n's reply: writes its text to <file>
                                        and prints its id, the message it answers and the send-reply options
+    brief_pane.py rewrite <n|thread> <file>
+                                       a Desk session rewrote row n's reply on Kriss's word: the new text goes
+                                       on the Desk with a new id (never a Gmail draft)
 
 The pane only reads this file. It never calls Gmail or any script; its buttons send one message of
 decisions ("ok 3 [thread]", "send email 4 [thread · reply <id>]") into the brief chat, which carries them out as
@@ -46,7 +49,8 @@ Input (written by the brief chat; every field optional unless named):
                    "conf": "H"|"M"|"L", "grounds": str, "why": str (why not High / KB gap),
                    "reply": the reply text (greeting to sign-off, no disclaimer or signature) or
                             {"text": str, "all": bool, "keep": [file names]}: the Desk holds it until Kriss
-                            presses Send; no Gmail draft is made before that (Kriss, 2026-12-08). This
+                            presses Send; no Gmail draft is made before that (Kriss, 2026-12-08). "level": "draft"
+                            when the send policy has Kriss send that class himself (Send then makes his draft). This
                             script adds id, to, cc and the message it answers (reply_to, _who, _at),
                    "act": the action button's words, 1-3 ("Close thread", "Pay Friday"); leave it out when
                           the whole proposal is the reply,
@@ -307,17 +311,28 @@ def desk_reply(given, newest: dict | None, me: str, item: dict) -> dict:
     fmt = lambda pairs: ", ".join(f"{n} <{a}>" if n else a for n, a in pairs)  # noqa: E731
     seen = newest[0]["id"]
     out = {
-        "id": hashlib.sha256(f"{picked['id']}\n{seen}\n{everyone}\n{given.get('keep') or []}\n{text}".encode()).hexdigest()[:10],
+        "id": "",
         "text": text, "to": fmt(to), "reply_to": picked["id"], "seen": seen,
         "reply_to_who": name_of(picked["h"].get("from", "")), "reply_to_at": picked.get("date", ""),
     }
+    out["id"] = reply_id({**out, "all": everyone, "keep": given.get("keep")})
     if cc:
         out["cc"] = fmt(cc)
     if everyone:
         out["all"] = True
     if given.get("keep"):
         out["keep"] = list(given["keep"])
+    if given.get("level") == "draft":
+        out["level"] = "draft"
+        out["id"] = reply_id(out)
     return out
+
+
+def reply_id(r: dict) -> str:
+    """The reply's id: changes with its text, the message it answers, the newest message seen, reply-all,
+    the files kept and whether Kriss sends it himself, so a Send chosen for another version is refused."""
+    lvl = "\ndraft" if r.get("level") == "draft" else ""
+    return hashlib.sha256(f"{r['reply_to']}\n{r['seen']}\n{bool(r.get('all'))}\n{r.get('keep') or []}\n{r['text']}{lvl}".encode()).hexdigest()[:10]
 
 
 def guess_area(item: dict, me: str, people: dict, orgs: dict) -> str:
@@ -709,9 +724,26 @@ def reply_out(ref: str, out_file: str) -> None:
     with open(out_file, "w") as fh:
         fh.write(r["text"].rstrip() + "\n")
     print(json.dumps({"n": it.get("n"), "thread": it.get("thread"), "id": r["id"], "reply_to": r.get("reply_to"),
-                      "seen": r.get("seen"),
+                      "seen": r.get("seen"), "level": r.get("level", "send"),
                       "to": r.get("to"), "cc": r.get("cc", ""), "all": bool(r.get("all")), "keep": r.get("keep") or [],
                       "file": out_file}, ensure_ascii=False))
+
+
+def rewrite(ref: str, text_file: str) -> None:
+    """A Desk session rewrote row <ref>'s reply (Kriss asked for changes): put the new text on the Desk,
+    with a new id, so a Send he chose for the old text is not carried out. Never a Gmail draft."""
+    brief = load_current()
+    it = find_item(brief, ref)
+    r = it.get("reply")
+    if not r or it.get("hr"):
+        sys.exit(f"row {ref} has no Desk reply to rewrite")
+    text = open(text_file).read().strip()
+    if not text:
+        sys.exit("the new text is empty")
+    r["text"] = text
+    r["id"] = reply_id(r)
+    save(brief, refreshed=True)
+    print(json.dumps({"n": it.get("n"), "id": r["id"]}))
 
 
 def mark_changed(ref: str, text: str) -> None:
@@ -761,7 +793,7 @@ def from_ledger() -> dict:
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("write", "preview", "clear", "refresh", "check", "changed", "show", "reply"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("write", "preview", "clear", "refresh", "check", "changed", "show", "reply", "rewrite"):
         sys.exit(__doc__)
     cmd = sys.argv[1]
     if cmd == "refresh":
@@ -772,6 +804,10 @@ def main():
         if len(sys.argv) < 3:
             sys.exit("usage: brief_pane.py check <n|thread>")
         return check(sys.argv[2])
+    if cmd == "rewrite":
+        if len(sys.argv) != 4:
+            sys.exit("usage: brief_pane.py rewrite <n|thread> <text file>")
+        return rewrite(sys.argv[2], sys.argv[3])
     if cmd == "reply":
         if len(sys.argv) < 4:
             sys.exit("usage: brief_pane.py reply <n|thread> <out-file>")

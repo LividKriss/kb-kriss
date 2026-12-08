@@ -25,7 +25,7 @@
                                                   files from the message, --attach adds local files. Not sent.
                                                   Refused when <msg_id> is not the latest message in its
                                                   thread (lists the newer ones; --allow-older overrides).
-    gmail_tool.py send-reply <msg_id> <body-file> [--seen MSG_ID] [--all] [--keep NAME ...] [--attach FILE ...]
+    gmail_tool.py send-reply <msg_id> <body-file> [--seen MSG_ID] [--all] [--keep NAME ...] [--attach FILE ...] [--own-draft]
                          [--lang no|en]
                                                   send a reply Kriss approved on the Desk: his text (greeting to
                                                   sign-off) + the reviewed AI disclaimer if missing, as a reply to
@@ -33,7 +33,9 @@
                                                   --seen (the newest message the Desk showed; default <msg_id>);
                                                   then sent through send-draft and its other checks (stop switch,
                                                   disclaimer, stray images); a refused send deletes the draft it
-                                                  made. No Gmail draft exists before this.
+                                                  made. No Gmail draft exists before this. --own-draft (send
+                                                  policy `draft`: Kriss sends that class himself): no disclaimer,
+                                                  the reply is left as his Gmail draft, nothing is sent.
     gmail_tool.py forward-draft <msg_id> <body-file> --to ADDR ... [--only NAME ...] [--attach FILE ...]
                                                   draft a forward to anyone with all attachments (or only the
                                                   named ones) plus local files. Not sent.
@@ -679,7 +681,7 @@ def cmd_send_reply(svc, args):
     just made is deleted again, so nothing is left behind in Gmail."""
     if os.environ.get("KB_AGENT_UNATTENDED") == "1":
         sys.exit("Refusing: send-reply is never used by an unattended run (kb/email/send-policy.md)")
-    if kill_switch_on(svc):
+    if not args.own_draft and kill_switch_on(svc):
         print(f"STOP: a {KILL_SWITCH} draft exists (kb/email/send-policy.md), nothing sent")
         sys.exit(5)
     text = Path(args.body_file).read_text().rstrip()
@@ -687,7 +689,10 @@ def cmd_send_reply(svc, args):
         sys.exit("Refusing: the reply text is empty")
     if re.search(r"\[KRISS", text, re.I):
         sys.exit("Refusing: the reply still has an open [KRISS: …] point; Kriss fills it in on the Desk first")
-    if not any(k in text for k in DISCLAIMER_KEYS):
+    if args.own_draft:
+        if any(k in text for k in DISCLAIMER_KEYS):
+            sys.exit("Refusing: a draft Kriss sends himself carries no AI disclaimer (kb/email/signature.md)")
+    elif not any(k in text for k in DISCLAIMER_KEYS):
         text += "\n\n" + REVIEWED[args.lang or reply_language(text)]
     body = Path(args.body_file).with_suffix(".send.txt")
     body.write_text(text + "\n")
@@ -707,18 +712,22 @@ def cmd_send_reply(svc, args):
     m, thread_id = build_reply(svc, args.msg_id, str(body), args.all, args.keep, args.attach, True)
     if dry_mode(args):
         files = [p.get_filename() for p in m.iter_attachments()]
-        print(f"DRY would send a reply to {m['To']}" + (f" cc {m['Cc']}" if m["Cc"] else "") +
+        print(f"DRY would {'draft (for Kriss to send)' if args.own_draft else 'send'} a reply to {m['To']}" + (f" cc {m['Cc']}" if m["Cc"] else "") +
               f": {m['Subject']} | attachments: {', '.join(files) or 'none'}\n--- text ---\n{text}")
         return
     raw = base64.urlsafe_b64encode(m.as_bytes()).decode()
     d = svc.users().drafts().create(userId="me", body={"message": {"raw": raw, "threadId": thread_id}}).execute()
+    if args.own_draft:
+        # The send policy has Kriss send this class himself: leave it as his draft, nothing sent.
+        print(f"drafted {d['id']} in Gmail for Kriss to send himself; nothing sent")
+        return
     print(f"drafted {d['id']} (to send now)")
     send_args = argparse.Namespace(draft_id=d["id"], dry=False, keep_open=args.keep_open, ignore_newer=True,
                                    waiting=args.waiting, no_waiting=args.no_waiting)
     try:
         cmd_send_draft(svc, send_args)
-    except SystemExit as stop:
-        if stop.code not in (None, 0):
+    except BaseException as stop:  # a refusal (SystemExit) or an API error: never leave the draft behind
+        if not (isinstance(stop, SystemExit) and stop.code in (None, 0)):
             try:
                 svc.users().drafts().delete(userId="me", id=d["id"]).execute()
                 print(f"not sent; the draft {d['id']} was deleted again, nothing is left in Gmail")
@@ -1244,6 +1253,7 @@ def main():
     p.add_argument("--all", action="store_true"); p.add_argument("--attach", nargs="+", metavar="FILE")
     p.add_argument("--keep", nargs="+", metavar="NAME"); p.add_argument("--lang", choices=("no", "en"))
     p.add_argument("--seen", metavar="MSG_ID")
+    p.add_argument("--own-draft", action="store_true", help="make Kriss's Gmail draft (send policy: draft), never send")
     p.add_argument("--keep-open", action="store_true"); p.add_argument("--dry", action="store_true")
     g = p.add_mutually_exclusive_group()
     g.add_argument("--waiting", action="store_true"); g.add_argument("--no-waiting", action="store_true")

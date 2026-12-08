@@ -927,3 +927,20 @@ test('a reply with an open [KRISS: …] point cannot be sent until it is filled 
   expect(await tray(ui)).toContain('send email 2 with my edits [t-two · reply rp-1]')
   await ui.unmount()
 })
+
+test('a reply Kriss sends himself (send policy draft): the button only puts it in Gmail as his draft', async ($, on) => {
+  const b = withReply()
+  b.items![1] = { ...b.items![1]!, reply: { ...b.items![1]!.reply!, level: 'draft' } }
+  withBrief(on, b)
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  await ui.press({ key: 'focus-i2' })
+  expect(await ui.find({ type: 'Button', key: 'send-i2', label: 'Put in Gmail as my draft' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /You send this kind of email yourself/ })).toBeDefined()
+  await ui.press({ key: 'send-i2' })
+  const t = await tray(ui)
+  expect(t).toContain('put email 2 in Gmail as my draft [t-two · reply rp-1]')
+  expect(t).not.toContain('send email 2')
+  await ui.unmount()
+})

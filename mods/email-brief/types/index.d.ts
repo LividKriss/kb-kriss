@@ -39,6 +39,9 @@ export type Reply = {
   /** Reply to all; attachments of the answered message to keep. */
   all?: boolean
   keep?: string[]
+  /** "draft": the send policy has Kriss send this kind himself, so the Desk's button puts it in Gmail
+   *  as his draft instead of sending it (kb/email/send-policy.md). */
+  level?: 'draft'
 }
 
 /** What brief_pane.py adds to a row with a Gmail thread. */
@@ -283,6 +286,8 @@ export type Decision = {
   draft?: string
   /** The Desk reply's id (Reply.id) a send is for. */
   reply?: string
+  /** The reply is one Kriss sends himself (Reply.level "draft"): it goes to Gmail as his draft, unsent. */
+  own?: boolean
   /** The draft as Kriss edited it in the pane, sent in place of the stored draft. */
   text?: string
 }

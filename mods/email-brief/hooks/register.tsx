@@ -417,6 +417,7 @@ const phrase = (verb: Verb, label: string, d: Decision) => {
     case 'done':
       return `done ${label}`
     case 'send':
+      if (d.own) return d.text ? `put email ${label} in Gmail as my draft, with my edits` : `put email ${label} in Gmail as my draft`
       return d.text ? `send email ${label} with my edits` : `send email ${label}`
     case 'more':
       return `more on ${label}`
@@ -1340,9 +1341,11 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
           : d.verb === 'ok'
             ? 'do the proposed action'
             : d.verb === 'send'
-              ? d.text
-                ? 'send the email, with your edits'
-                : 'send the email'
+              ? d.own
+                ? 'put it in Gmail as your draft'
+                : d.text
+                  ? 'send the email, with your edits'
+                  : 'send the email'
               : d.verb === 'keep'
                 ? 'keep in inbox'
                 : d.verb === 'done'
@@ -2124,7 +2127,8 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
         const chooseSend = (value: string) =>
           /\[KRISS/i.test(value) ? undefined : change(u => {
             const s = { ...u.staged }
-            s[k] = value.trim() === r.text.trim() ? { verb: 'send', reply: r.id } : { verb: 'send', reply: r.id, text: value }
+            const own = r.level === 'draft' ? { own: true } : {}
+            s[k] = value.trim() === r.text.trim() ? { verb: 'send', reply: r.id, ...own } : { verb: 'send', reply: r.id, text: value, ...own }
             return { ...u, staged: s, edits: { ...(u.edits ?? {}), [ek]: value } }
           })
         return (
@@ -2150,7 +2154,7 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
                 label="Edit here if you like (Shift+Enter for a new line)"
                 value={edited ?? r.text}
                 rows={Math.min(14, Math.max(5, r.text.split('\n').length + 1))}
-                submitLabel={`Send email to ${firstName}`}
+                submitLabel={r.level === 'draft' ? 'Put in Gmail as my draft' : `Send email to ${firstName}`}
                 onInput={value => change(u => ({ ...u, edits: { ...(u.edits ?? {}), [ek]: value } }))}
                 onSubmit={value => chooseSend(value)}
               />
@@ -2168,7 +2172,13 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
                 <Button
                   key={`send-${k}`}
                   variant={it.send || (it.need === 'reply' && !it.act) ? 'primary' : undefined}
-                  label={edited !== undefined ? `Send email to ${firstName}, with my edits` : `Send email to ${firstName}`}
+                  label={
+                    r.level === 'draft'
+                      ? 'Put in Gmail as my draft'
+                      : edited !== undefined
+                        ? `Send email to ${firstName}, with my edits`
+                        : `Send email to ${firstName}`
+                  }
                   onPress={() => chooseSend(edited ?? r.text)}
                 />
                 {edited !== undefined ? (
@@ -2181,7 +2191,7 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
                         const edits = { ...(u.edits ?? {}) }
                         delete edits[ek]
                         const s = { ...u.staged }
-                        if (s[k]?.verb === 'send') s[k] = { verb: 'send', reply: r.id }
+                        if (s[k]?.verb === 'send') s[k] = { verb: 'send', reply: r.id, ...(r.level === 'draft' ? { own: true } : {}) }
                         return { ...u, edits, staged: s }
                       })
                     }
@@ -2190,9 +2200,13 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
               </Box>
             ) : null}
             <Text dimColor wrap="wrap">
-              {staged?.verb === 'send' && !stale
-                ? 'Chosen: this email goes when you hand your choices to Claude.'
-                : 'Only this button sends the email. Closing or approving the action never does.'}
+              {r.level === 'draft'
+                ? staged?.verb === 'send' && !stale
+                  ? 'Chosen: it goes to Gmail as your draft when you hand your choices to Claude. You send it from there.'
+                  : 'You send this kind of email yourself: this button only puts it in Gmail as your draft.'
+                : staged?.verb === 'send' && !stale
+                  ? 'Chosen: this email goes when you hand your choices to Claude.'
+                  : 'Only this button sends the email. Closing or approving the action never does.'}
             </Text>
           </Box>
         )
@@ -2308,7 +2322,11 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
               ) : null}
               {canAct && replyish ? (
                 <Text dimColor wrap="wrap">
-                  {replyOnly ? 'Proposed: send the reply below. Read it, then press Send.' : `${actLabel(it)} does not send the reply below.`}
+                  {replyOnly
+                    ? reply?.level === 'draft'
+                      ? 'Proposed: put the reply below in Gmail as your draft. You send it.'
+                      : 'Proposed: send the reply below. Read it, then press Send.'
+                    : `${actLabel(it)} does not send the reply below.`}
                 </Text>
               ) : null}
               {ui.sent[k] ? <Text dimColor wrap="wrap">{`Handed to Claude: ${ui.sent[k]}`}</Text> : null}
