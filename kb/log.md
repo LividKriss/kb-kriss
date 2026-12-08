@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+- **Update** `people/charlie-selvig.md`: Ksenia gift card answered with single-use Sitoo code KSENIA2500, reply drafted. Source: chat 2026-12-08.
 - **Update** Desk: new Bookkeeping tab (mod `email-brief` 0.4.0) showing the bilagsmottak proposals and questions from livid-kb `data/bookkeeping/<entity>/proposals.json` with confidence, lines, grounds and Approve / Feedback / Answer / Later / Approve all High; answers go to the chat as `Desk · bookkeeping answers`. `desk/desk.md` rules 1 and 5, `docs/brief-run.md` 6b (how the chat records and acts on them). Source: Kriss, chat 2026-12-08.
 - **Update** Payments check moves to the PowerOffice MCP (Kriss, chat 2026-12-08): `.claude/agents/payments-checker.md` (MCP read tools only, statuses paid/scheduled/awaiting approval/on hold/rejected by bank/not booked, Chrome as fallback), `docs/brief-run.md` (PowerOffice in the tool search; checker no longer in the background; PowerOffice status per entity), `kb/email/daily-run.md` part B step 2 (payment status before presenting), `kb/email/brief.md` status line (bilagsmottak, payments, bank rec per entity).
 - **Update** 1 Person notes: moved 1 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).

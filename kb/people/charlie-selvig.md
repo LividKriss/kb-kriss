@@ -22,6 +22,7 @@ A daily working colleague. Kriss copies her on all factory production-plan email
 Internal mail is in Norwegian: "Hei Charlie," or "Hei dere,". It is short and practical, signed "Kristoffer", usually with Jens Olav and Christopher in cc, and often Ole Eivind. Supplier threads with her are in English.
 
 # History
+- 2026-12-08: Charlie chased the Ksenia gift card ("mulig å utstede en kode på dette?"). Kriss decided on a single-use Sitoo discount code, KSENIA2500 (2,500 kr off a purchase of at least 2,500 kr, stores only), created in Sitoo the same day ([thread](https://mail.google.com/mail/u/0/#all/1a2410a178c33245)).
 - 2026-12-04: Asked Kriss to issue a gift card of NOK 2,500 to a model ([thread](https://mail.google.com/mail/u/0/#all/1a2410a178c33245)).
 - 2026-11-18 — Aiden claim thread closed: Kriss says the claim on the whole Aiden production has already been made to Stork.
 - 2026-11-17: Kriss agreed to tighten QC but countered Charlie's proposal: no shipment samples where PPS is approved (factory QC report instead); size set as shipment samples where there was no PPS; tolerances in Threadflow measurement charts; bulk ships only after the QC report is approved. Charlie accepted and asked Kriss to implement it with Paulo ([thread](https://mail.google.com/mail/u/0/#all/1a1e4fc6544e6e38))
@@ -48,7 +49,7 @@ Internal mail is in Norwegian: "Hei Charlie," or "Hei dere,". It is short and pr
 - 2026-03-30: Charlie flagged weak women's sales since New Year in the weekly report, which led to a deeper review.
 
 # Open threads
-- Gavekort (NOK 2,500 to a model): asked 2026-12-04, not yet answered ([thread](https://mail.google.com/mail/u/0/#all/1a2410a178c33245))
+- Gavekort (NOK 2,500 to model Ksenia): 2026-12-08 Kriss made a single-use in-store Sitoo code KSENIA2500 instead of a gift card; reply drafted in Gmail (store only, ask if she wants a web code instead), not yet sent ([thread](https://mail.google.com/mail/u/0/#all/1a2410a178c33245))
 - Sample available stock + col card (Chinese supplier, sampling programme): Satin Blazer prices received 2026-11-30; Charlie will return with comments; supplier asked 12-01 for TPs of the other styles ([thread](https://mail.google.com/mail/u/0/#all/1a1a63475f0be13b)). TODO(cfo): supplier name for the wool/satin/velvet sampling programme
 - Mail correspondence style Lora: 2026-11-23 Kriss checked the books (nothing paid or reserved on Lora) and decided to cancel; his reply to Maria was sent 23.11 15:59 (cc Gustaf, Charlie, Christopher). 25.11 Gustaf (Petter Korseth) asked to ship Lora with the other goods on open account; underskirt sample ready this week ([thread](https://mail.google.com/mail/u/0/#all/1a1c54f1d80e6526))
 - Ny prosedyre mot feilproduksjon — agreed 2026-11-17 (QC report where PPS approved, size set where not, tolerances in Threadflow); Kriss to take it up with Paulo and send the supplier mail ([thread](https://mail.google.com/mail/u/0/#all/1a1e4fc6544e6e38))
