@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+- **Update** `people/paulo-teixeira.md`: MO-SS27-08 prices confirmed (all 27 grid lines, Alpha/Atohi at the 10.11 offer), reply with the updated MO drafted. Source: chat 2026-12-08.
 - **Update** Mac agent 11:22: forwarded 0, 0 to Ole Eivind, filed 1 customs doc (UPS, LJAS). Left for the brief: RTM freight waybill (Livid Oslo → Past Løkka, courier booking, not a voucher) and the Abel statement (statement, not forwarded). Gmail per-minute quota delayed the run.
 - **Update** `people/charlie-selvig.md`: Ksenia gift card answered with single-use Sitoo code KSENIA2500, reply drafted. Source: chat 2026-12-08.
 - **Update** Desk: new Bookkeeping tab (mod `email-brief` 0.4.0) showing the bilagsmottak proposals and questions from livid-kb `data/bookkeeping/<entity>/proposals.json` with confidence, lines, grounds and Approve / Feedback / Answer / Later / Approve all High; answers go to the chat as `Desk · bookkeeping answers`. `desk/desk.md` rules 1 and 5, `docs/brief-run.md` 6b (how the chat records and acts on them). Source: Kriss, chat 2026-12-08.
