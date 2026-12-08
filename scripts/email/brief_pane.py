@@ -12,6 +12,9 @@
     brief_pane.py check <n|thread>     before acting on a row: "unchanged" (exit 0) or "changed: …" (exit 2)
     brief_pane.py changed <n> <text>   mark a row as changed since its recommendation (a Desk session found it)
     brief_pane.py show                 the current rows without mail bodies (for an incremental build)
+    brief_pane.py reply <n|thread> <file>
+                                       a Desk session about to send row n's reply: writes its text to <file>
+                                       and prints its id, the message it answers and the send-reply options
 
 The pane only reads this file. It never calls Gmail or any script; its buttons send one message of
 decisions ("ok 3 [thread]", "send 4 [thread, draft]") into the brief chat, which carries them out as
@@ -41,7 +44,14 @@ Input (written by the brief chat; every field optional unless named):
                    "detail": str (what exactly is recommended: steps, amounts, who, dates; 2-6 lines),
                    "reason": str (why it is recommended, 1-3 lines),
                    "conf": "H"|"M"|"L", "grounds": str, "why": str (why not High / KB gap),
-                   "draft": draft id, "send": true when the recommendation is to send that draft,
+                   "reply": the reply text (greeting to sign-off, no disclaimer or signature) or
+                            {"text": str, "all": bool, "keep": [file names]}: the Desk holds it until Kriss
+                            presses Send; no Gmail draft is made before that (Kriss, 2026-12-08). This
+                            script adds id, to, cc and the message it answers (reply_to, _who, _at),
+                   "act": the action button's words, 1-3 ("Close thread", "Pay Friday"); leave it out when
+                          the whole proposal is the reply,
+                   "draft": a Gmail draft id (rows from before 2026-12-08 only),
+                   "send": true when the recommendation is to send the reply,
                    "extra": str (task blocks, price control, as plain text), "hr": true,
                    "area": one of AREAS below (the item's category; the pane groups by it when set),
                    "need": one of NEEDS below (what Kriss has to do; the pane filters on it when set),
@@ -76,6 +86,7 @@ MAX_MSGS messages of a thread and MAX_CHARS characters of each are kept.
 from __future__ import annotations  # venv is Python 3.9
 
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -86,7 +97,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from gmail_auth import APP_DIR, gmail_service  # noqa: E402
 from gmail_tool import (addresses, attachments, body_text, headers, html_to_text,  # noqa: E402
-                        label_map, my_address, new_text, with_backoff)
+                        label_map, my_address, new_text, reply_recipients, with_backoff)
 
 OUT_DIR = os.path.join(APP_DIR, "cache", "brief")
 OUT = os.environ.get("BRIEF_PANE_OUT") or os.path.join(OUT_DIR, "brief.json")  # env: tests only
@@ -206,6 +217,8 @@ class Fetcher:
         if real:
             out["subject"] = headers(real[0]).get("subject", "")
             out["last_ts"] = int(real[-1]["internalDate"])
+            # What a Desk reply answers: the newest real message (removed again before the file is saved).
+            out["_newest"] = [{"id": m["id"], "h": headers(m), "date": when(m)} for m in reversed(real[-12:])]
         if max_msgs <= 0:  # link and subject only (Closed for you)
             return out
         out["earlier"] = max(0, len(real) - max_msgs)
@@ -254,6 +267,57 @@ class Fetcher:
             page = r.get("nextPageToken")
             if not page:
                 return ids
+
+
+AUTOMATED = re.compile(r"no-?reply|do-?not-?reply|notifications?@|notify@|sharing@superhuman|mailer-daemon|postmaster|"
+                       r"calendar-notification|@docs\.google\.com", re.I)
+
+
+def name_of(header: str) -> str:
+    pairs = addresses(header)
+    return (pairs[0][0] or pairs[0][1]) if pairs else header
+
+
+def desk_reply(given, newest: dict | None, me: str, item: dict) -> dict:
+    """The reply the Desk holds for a row (Kriss, 2026-12-08: no Gmail draft before Send).
+
+    `given` is the build's text, or a reply object copied from the current Desk (incremental build,
+    `show`), with optional `all` and `keep`. Who it goes to and which message it answers come from the
+    thread's newest message, worked out as gmail_tool.py send-reply will (reply_recipients). `id` is a
+    hash of the text and that message: it changes when either does, so a Send Kriss chose for an older
+    text is not carried out."""
+    if isinstance(given, str):
+        given = {"text": given}
+    if not isinstance(given, dict):
+        return {}
+    text = (given.get("text") or "").strip()
+    if not text or not newest:
+        return {}
+    # The message answered: the build's `reply_to` when it names one in the thread, else the newest
+    # message from a person (not a no-reply or notification sender such as Superhuman's sharing note).
+    # `seen` is the newest message of all: send-reply refuses if anything arrives after it.
+    picked = next((m for m in newest if m["id"] == given.get("reply_to")), None) \
+        or next((m for m in newest if not AUTOMATED.search(m["h"].get("from", ""))), None)
+    if not picked:
+        return {}
+    everyone = bool(given.get("all"))
+    to, cc = reply_recipients(picked["h"], me, everyone)
+    if not to:
+        return {}
+    fmt = lambda pairs: ", ".join(f"{n} <{a}>" if n else a for n, a in pairs)  # noqa: E731
+    seen = newest[0]["id"]
+    out = {
+        "id": hashlib.sha256(f"{picked['id']}\n{seen}\n{everyone}\n{given.get('keep') or []}\n{text}".encode()).hexdigest()[:10],
+        "text": text, "to": fmt(to), "reply_to": picked["id"], "seen": seen,
+        "reply_to_who": name_of(picked["h"].get("from", "")), "reply_to_at": picked.get("date", ""),
+    }
+    if cc:
+        out["cc"] = fmt(cc)
+    if everyone:
+        out["all"] = True
+    if given.get("keep"):
+        out["keep"] = list(given["keep"])
+    return out
 
 
 def guess_area(item: dict, me: str, people: dict, orgs: dict) -> str:
@@ -320,10 +384,15 @@ def enrich(brief: dict, preview: bool = False) -> dict:
         tid = it.get("thread", "")
         if tid and not tid.startswith("tf:"):
             it.update(f.thread(tid, MAX_MSGS, hr=bool(it.get("hr"))))
+        newest = it.pop("_newest", None)
         if it.get("hr"):
-            for k in ("who", "ask", "subject", "messages", "drafts"):
+            for k in ("who", "ask", "subject", "messages", "drafts", "reply"):
                 it.pop(k, None)
             it["who"] = "HR matter"
+        elif it.get("reply"):
+            it["reply"] = desk_reply(it["reply"], newest, f.me, it)
+            if not it["reply"]:
+                it.pop("reply")
         if it.get("last_ts") and not it.get("rec_msg_at"):
             it["rec_msg_at"] = it["last_ts"]   # the mail the recommendation rests on
         if it.get("messages"):
@@ -351,6 +420,10 @@ def enrich(brief: dict, preview: bool = False) -> dict:
 
 
 def save(brief: dict, preview: bool = False, refreshed: bool = False):
+    for key in ("items", "still_open", "fyi", "rest", "closed"):
+        for row in brief.get(key, []) or []:
+            if isinstance(row, dict):
+                row.pop("_newest", None)  # internal to one write, never in the file
     today = dt.date.today().isoformat()
     kind = "preview" if preview else (brief.get("kind") or "morning")
     stamp = now()
@@ -537,6 +610,7 @@ def refresh() -> None:
             for k in ("messages", "drafts"):
                 it.pop(k, None)
             it.update(f.thread(tid, MAX_MSGS))
+            it.pop("_newest", None)  # the reply keeps the message it was written for; the card warns
             mine = lt.get("mine")
             it["last_by"], it["last_at"] = ("me" if mine else "them"), lt.get("date", "")
             changed.append(it)
@@ -625,6 +699,21 @@ def check(ref: str) -> None:
     print("unchanged")
 
 
+def reply_out(ref: str, out_file: str) -> None:
+    """For a Desk session about to send row <ref>'s reply: write the text to <out_file> and print the
+    reply's id, the message it answers and the send-reply options as one JSON line."""
+    it = find_item(load_current(), ref)
+    r = it.get("reply")
+    if not r or it.get("hr"):
+        sys.exit(f"row {ref} has no Desk reply")
+    with open(out_file, "w") as fh:
+        fh.write(r["text"].rstrip() + "\n")
+    print(json.dumps({"n": it.get("n"), "thread": it.get("thread"), "id": r["id"], "reply_to": r.get("reply_to"),
+                      "seen": r.get("seen"),
+                      "to": r.get("to"), "cc": r.get("cc", ""), "all": bool(r.get("all")), "keep": r.get("keep") or [],
+                      "file": out_file}, ensure_ascii=False))
+
+
 def mark_changed(ref: str, text: str) -> None:
     brief = load_current()
     find_item(brief, ref)["changed"] = text
@@ -672,7 +761,7 @@ def from_ledger() -> dict:
 
 
 def main():
-    if len(sys.argv) < 2 or sys.argv[1] not in ("write", "preview", "clear", "refresh", "check", "changed", "show"):
+    if len(sys.argv) < 2 or sys.argv[1] not in ("write", "preview", "clear", "refresh", "check", "changed", "show", "reply"):
         sys.exit(__doc__)
     cmd = sys.argv[1]
     if cmd == "refresh":
@@ -683,6 +772,10 @@ def main():
         if len(sys.argv) < 3:
             sys.exit("usage: brief_pane.py check <n|thread>")
         return check(sys.argv[2])
+    if cmd == "reply":
+        if len(sys.argv) < 4:
+            sys.exit("usage: brief_pane.py reply <n|thread> <out-file>")
+        return reply_out(sys.argv[2], sys.argv[3])
     if cmd == "changed":
         if len(sys.argv) < 4:
             sys.exit("usage: brief_pane.py changed <n|thread> <what changed>")

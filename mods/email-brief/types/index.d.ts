@@ -32,6 +32,8 @@ export type Reply = {
   cc?: string
   /** The message it answers (the thread's newest when the build wrote it), who wrote it and when. */
   reply_to?: string
+  /** The thread's newest message when the reply was written: send-reply refuses on anything after it. */
+  seen?: string
   reply_to_who?: string
   reply_to_at?: string
   /** Reply to all; attachments of the answered message to keep. */
