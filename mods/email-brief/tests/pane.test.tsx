@@ -1,5 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
+import { actLabel, plain } from '../hooks/register'
 import type { Brief } from '../types'
 
 const pad = (n: number) => String(n).padStart(2, '0')
@@ -125,7 +126,7 @@ test('mixed choices make one message with numbers and thread ids only', async ($
   const text = sent[0] ?? ''
   expect(text).toContain(`${day(0)}-morning`)
   expect(text).toContain('ok 1 [t-one]')
-  expect(text).toContain('send 2 [t-two · draft r-77]')
+  expect(text).toContain('send email 2 [t-two · draft r-77]')
   expect(text).toContain('3 feedback: pay these on Fridays [tf:task-9]')
   expect(text).toContain('ok rest')
   // Email text never travels in the message.
@@ -223,7 +224,7 @@ test('full window: the urgent item shows on the right, another one on a press', 
   expect(await ui.find({ type: 'Text', text: /Body of the first email/ })).toBeUndefined()
   expect(await ui.find({ type: 'Input', key: 'edit-i2-0' })).toBeDefined()
   await ui.press({ key: 'send-i2-0' })
-  expect((await ui.find({ type: 'Text', text: /send 2 \[t-two · draft r-77\]/ }))?.text).toContain('send 2')
+  expect((await ui.find({ type: 'Text', text: /send email 2 \[t-two · draft r-77\]/ }))?.text).toContain('send email 2')
   await ui.unmount()
 })
 
@@ -239,7 +240,7 @@ test('full window: a tab per category, each with its own items', async ($, on) =
   expect(await ui.find({ type: 'Button', key: 'focus-i2' })).toBeDefined()
   expect(await ui.find({ type: 'Input', key: 'edit-i2-0' })).toBeDefined()
   await ui.press({ key: 'tab-all' })
-  await ui.press({ key: 'all-all-high' })
+  await ui.press({ key: 'do-high' })
   expect((await ui.find({ type: 'Text', text: /ok 1 \[t-one\]/ }))?.text).toContain('ok 1')
   await ui.unmount()
 })
@@ -251,7 +252,7 @@ test('full window: a stale brief shows the email but no actions', async ($, on) 
   await ui.press({ key: 'sec-emails' })
   expect(await ui.find({ type: 'Text', text: /Body of the first email/ })).toBeDefined()
   expect(await ui.find({ type: 'Button', key: 'ok-i1' })).toBeUndefined()
-  expect(await ui.find({ type: 'Button', key: 'all-all-high' })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'do-high' })).toBeUndefined()
   await ui.press({ key: 'focus-i2' })
   expect(await ui.find({ type: 'Button', key: 'send-i2-0' })).toBeUndefined()
   await ui.unmount()
@@ -303,7 +304,7 @@ test('a preview opened in any chat shows the practice buttons', async ($, on) =>
   expect(await ui.find({ type: 'Text', text: /View only/ })).toBeUndefined()
   expect(await ui.find({ type: 'Button', key: 'ok-i1' })).toBeDefined()
   expect(await ui.find({ type: 'Input', key: 'fbi-i1' })).toBeDefined()
-  expect(await ui.find({ type: 'Button', key: 'sel-i1' })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'do-high' })).toBeDefined()
   await ui.press({ key: 'ok-i1' })
   expect(await ui.find({ type: 'Button', key: 'send-all' })).toBeUndefined()
   await ui.unmount()
@@ -567,13 +568,16 @@ test('the email shows action, detail, reason and confidence apart; newest messag
   await writeHere($)
   const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
   await ui.press({ key: 'sec-emails' })
-  expect(await ui.find({ type: 'Text', text: /^RECOMMENDED ACTION$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^PROPOSED$/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /^Pay the proforma today$/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /Pay EUR 1,200 on PI 55/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /waits for payment and the rule/ })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /Not High because: first time/ })).toBeDefined()
-  const texts = (await ui.findAll({ type: 'Text' })).map(t => (t as { text?: string }).text ?? '')
-  expect(texts.findIndex(t => /Newer message/.test(t))).toBeLessThan(texts.findIndex(t => /Older message/.test(t)))
+  expect(await ui.find({ type: 'Text', text: /Medium, not High: first time/ })).toBeDefined()
+  // Only the newest message is open; the older one folds out on a press.
+  expect(await ui.find({ type: 'Text', text: /Newer message/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Older message/ })).toBeUndefined()
+  await ui.press({ key: 'thr-i1' })
+  expect(await ui.find({ type: 'Text', text: /Older message/ })).toBeDefined()
   await ui.unmount()
 })
 
@@ -585,7 +589,7 @@ test('an edited draft goes to Claude with the edits', async ($, on) => {
   await ui.press({ key: 'focus-i2' })
   await ui.input({ key: 'edit-i2-0', text: 'Draft text, with my change', kind: 'submit' })
   const tray = (await ui.findAll({ type: 'Text' })).map(t => (t as { text?: string }).text ?? '').join('\n')
-  expect(tray).toContain('send 2 with my edits [t-two · draft r-77]')
+  expect(tray).toContain('send email 2 with my edits [t-two · draft r-77]')
   expect(tray).toContain('Draft text, with my change')
   await ui.unmount()
 })
@@ -614,7 +618,7 @@ test('typing in the draft and pressing Send carries the edits', async ($, on) =>
   expect(await ui.find({ type: 'Button', key: 'unedit-i2-0' })).toBeDefined()
   await ui.press({ key: 'send-i2-0' })
   const tray = (await ui.findAll({ type: 'Text' })).map(t => (t as { text?: string }).text ?? '').join('\n')
-  expect(tray).toContain('send 2 with my edits')
+  expect(tray).toContain('send email 2 with my edits')
   expect(tray).toContain('Typed but not submitted')
   await ui.unmount()
 })
@@ -660,8 +664,11 @@ test('Bookkeeping: proposals with confidence, lines and grounds; answers go to t
   await ui.press({ key: 'sec-bookkeeping' })
   expect(await ui.find({ type: 'Text', text: /^HIGH$/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /6900 .*1 234,50 .*Telefon oktober 2026/ })).toBeDefined()
+  // The grounds are folded under Sources; the card says the reason short.
+  expect(await ui.find({ type: 'Text', text: /Grounds: telia\.md stable/ })).toBeUndefined()
+  await ui.press({ key: 'bsrc-jeans:aaaa1111-0000-0000-0000-000000000001' })
   expect(await ui.find({ type: 'Text', text: /Grounds: telia\.md stable/ })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /Not high: rule is draft: first use/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Medium, not High: rule is draft: first use/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /No rule for this supplier/ })).toBeDefined()
   // A question has no Approve, only Answer and Later.
   expect(await ui.find({ type: 'Button', key: 'bok-jeans:cccc3333-0000-0000-0000-000000000003' })).toBeUndefined()
@@ -749,7 +756,7 @@ test('a row with newer mail is marked changed', async ($, on) => {
   await writeHere($)
   const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
   await ui.press({ key: 'sec-emails' })
-  expect(await ui.find({ type: 'Text', text: /Changed since the recommendation: new mail/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /New since the proposal: new mail/ })).toBeDefined()
   await ui.unmount()
 })
 
@@ -787,4 +794,120 @@ test('a proposal whose lines are one line of text still draws, on Today and unde
   expect(await ui.find({ type: 'Text', text: /D6300\/0 K6100\/ 91541\.08/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /^Landlord$/ })).toBeDefined()
   await ui.unmount()
+})
+
+// ---------- Layout B and Desk-held replies (Kriss, 2026-12-08) ----------
+
+const withReply = (over: Partial<Brief> = {}) => {
+  const b = brief(over)
+  b.items![1] = {
+    ...b.items![1]!,
+    rec: 'Reply with the pay date',
+    send: false,
+    need: 'reply',
+    reason: 'She asked when invoice 026959 is paid; daily-run.md step 2 (draft) | prec 2×',
+    drafts: [
+      { id: 'r-old', to: 'b@y.com', cc: '', subject: 'Re: price', text: 'An old draft to someone else', files: [] },
+    ],
+    reply: {
+      id: 'rp-1', text: 'Hello Kiki,\n\nIt is paid on Friday.\n\nAll the best,\nKristoffer', to: 'Kiki Suzhou <kiki@c.it>',
+      reply_to: 'm-9', reply_to_who: 'Kiki Suzhou', reply_to_at: 'Tue 08.12 02:39',
+    },
+    messages: [
+      { from: 'Angel <a@c.it>', to: 'k@livid.no', cc: '', date: 'Tue 01.12 09:00', text: 'Older message', files: [] },
+      { from: 'Kiki Suzhou <kiki@c.it>', to: 'k@livid.no', cc: '', date: 'Tue 08.12 02:39', text: 'When is it paid?', files: [] },
+    ],
+  }
+  return b
+}
+
+const tray = async (ui: any) => (await ui.findAll({ type: 'Text' })).map((t: any) => t.text ?? '').join('\n')
+
+test('the list column holds only the cards, so the arrows go card to card; the open card takes the ring', async ($, on) => {
+  withBrief(on, withReply())
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  const keys = (await ui.findAll({ type: 'Button' })).map((b: any) => String(b.key ?? b.props?.key ?? ''))
+  const first = keys.findIndex(k => k.startsWith('focus-'))
+  const last = keys.length - 1 - [...keys].reverse().findIndex(k => k.startsWith('focus-'))
+  expect(first).toBeGreaterThan(-1)
+  expect(keys.slice(first, last + 1).every(k => k.startsWith('focus-'))).toBe(true)
+  await ui.unmount()
+})
+
+test('a Desk reply: the action never sends it; Send is its own choice, bound to the reply id', async ($, on) => {
+  withBrief(on, withReply())
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  await ui.press({ key: 'focus-i2' })
+  // A reply-only row: no action button, Send is the decision; a plain reason without file names.
+  expect(await ui.find({ type: 'Button', key: 'ok-i2' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /^Why: She asked when invoice 026959 is paid$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Proposed: send the reply below/ })).toBeDefined()
+  // Replying to the newest message; only it is open; the old Gmail draft is not offered.
+  expect(await ui.find({ type: 'Text', text: /Answers Kiki Suzhou, Tue 08\.12 02:39/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /When is it paid\?/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Older message/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Input', key: 'edit-i2-0' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /1 old Gmail draft in this thread is not used/ })).toBeDefined()
+  // Send is its own choice, carrying the reply's id.
+  await ui.press({ key: 'send-i2' })
+  const t = await tray(ui)
+  expect(t).toContain('send email 2 [t-two · reply rp-1]')
+  expect(t).not.toContain('ok 2')
+  await ui.unmount()
+})
+
+test('a row with a reply and something else to do: the action is named and never sends', async ($, on) => {
+  const b = withReply()
+  b.items![1] = { ...b.items![1]!, rec: 'Pay Friday: EUR 1 200 on PI 55, then tell her', act: 'Pay Friday' }
+  withBrief(on, b)
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  await ui.press({ key: 'focus-i2' })
+  expect(await ui.find({ type: 'Button', key: 'ok-i2', label: 'Pay Friday' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Pay Friday does not send the reply below/ })).toBeDefined()
+  await ui.press({ key: 'ok-i2' })
+  const t = await tray(ui)
+  expect(t).toContain('ok 2 [t-two]')
+  expect(t).not.toContain('send email 2')
+  await ui.unmount()
+})
+
+test('an edited Desk reply goes with the edits; a rewritten reply drops the chosen send', async ($, on) => {
+  let b = withReply()
+  on('fs.stat', () => ({ value: { kind: 'file', size: 1, mtimeMs: Math.random(), isLink: false } }))
+  on('fs.read', (_: any, e: any) => ({ value: String(e.path).endsWith('tasks.jsonl') ? '' : String(e.path).includes('bookkeeping') ? '{}' : JSON.stringify(b) }))
+  on('ui.open', () => ({ value: { isPlaced: true } }))
+  on('tool.call', () => ({ result: {} }))
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  await ui.press({ key: 'focus-i2' })
+  await ui.input({ key: 'reply-i2', text: 'Hello Kiki,\n\nPaid Friday 11.12.\n\nKristoffer', kind: 'change' })
+  await ui.press({ key: 'send-i2' })
+  let t = await tray(ui)
+  expect(t).toContain('send email 2 with my edits [t-two · reply rp-1]')
+  expect(t).toContain('Paid Friday 11.12.')
+  // A build rewrites the reply: the chosen send no longer goes, and the card says why.
+  b = withReply()
+  b.items![1]!.reply = { ...b.items![1]!.reply!, id: 'rp-2', text: 'Hello Kiki, new text' }
+  await writeHere($)
+  t = await tray(ui)
+  expect(t).not.toContain('send email 2')
+  expect(t).toContain('rewritten after you chose Send')
+  await ui.unmount()
+})
+
+test('plain() keeps a reason human: first part, no parentheses or file names', async () => {
+  expect(plain('rule is draft: first use under KB rule (old-skill import, not yet verified by the CFO) | Loom not read')).toBe(
+    'rule is draft: first use under KB rule',
+  )
+  expect(plain('daily-run.md 2c rule 3.')).toBe('2c rule 3.')
+  expect(actLabel({ rec: 'Close: call booked Wed 09.12 11:00 Oslo' })).toBe('Close thread')
+  expect(actLabel({ rec: 'Pay Friday: EUR 1 200 on PI 55' })).toBe('Pay Friday')
+  expect(actLabel({ rec: 'Log both as change requests, close both threads', act: 'Log and close' })).toBe('Log and close')
 })

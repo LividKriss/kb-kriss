@@ -19,6 +19,26 @@ export type Draft = {
   files: string[]
 }
 
+/**
+ * A reply the Desk holds until Kriss presses Send (Kriss, 2026-12-08): never a Gmail draft before
+ * that. brief_pane.py write adds who it goes to and which message it answers; `id` changes whenever
+ * the text or that message changes, so a staged send of an older text is dropped.
+ */
+export type Reply = {
+  id: string
+  /** The body only: greeting to sign-off. The AI disclaimer and the signature are added at send. */
+  text: string
+  to: string
+  cc?: string
+  /** The message it answers (the thread's newest when the build wrote it), who wrote it and when. */
+  reply_to?: string
+  reply_to_who?: string
+  reply_to_at?: string
+  /** Reply to all; attachments of the answered message to keep. */
+  all?: boolean
+  keep?: string[]
+}
+
 /** What brief_pane.py adds to a row with a Gmail thread. */
 export type ThreadContent = {
   thread?: string
@@ -59,6 +79,10 @@ export type Item = ThreadContent & {
   why?: string
   draft?: string
   send?: boolean
+  /** The reply the Desk holds for this row (Reply); replaces Gmail drafts made by the runs. */
+  reply?: Reply
+  /** The action button's words, 1-3 of them ("Close thread", "Log and close"). */
+  act?: string
   extra?: string
   /** The item's category (brief_pane.py AREAS); the full-window pane has a tab per area. */
   area?: string
@@ -243,6 +267,8 @@ export type DeskUi = {
   bilagSent?: Record<string, string>
   /** Vouchers whose feedback or answer box is showing. */
   bilagBox?: string[]
+  /** Vouchers whose Sources (grounds, checker, rule) are unfolded. */
+  bilagSrc?: string[]
   /** The Bookkeeping tab's entity filter: all | jeans | retail. */
   bilagEntity?: string
 }
@@ -253,6 +279,8 @@ export type Decision = {
   verb: Verb
   date?: string
   draft?: string
+  /** The Desk reply's id (Reply.id) a send is for. */
+  reply?: string
   /** The draft as Kriss edited it in the pane, sent in place of the stored draft. */
   text?: string
 }
