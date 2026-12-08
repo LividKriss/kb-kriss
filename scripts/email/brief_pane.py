@@ -76,6 +76,7 @@ MAX_MSGS messages of a thread and MAX_CHARS characters of each are kept.
 from __future__ import annotations  # venv is Python 3.9
 
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -91,6 +92,7 @@ OUT_DIR = os.path.join(APP_DIR, "cache", "brief")
 OUT = os.environ.get("BRIEF_PANE_OUT") or os.path.join(OUT_DIR, "brief.json")  # env: tests only
 MAX_MSGS = 8          # per numbered item
 MAX_MSGS_LIST = 3     # per FYI / Rest / Still-open thread
+NEW_CAP = 15          # refresh: at most this many new rows between builds; the rest go on Rest
 MAX_CHARS = 4000
 BLOCKS = ("high", "medium", "low", "payments", "waiting", "invoices", "stale", "kb", "new")
 LINK = "https://mail.google.com/mail/u/0/#all/{}"
@@ -240,7 +242,7 @@ class Fetcher:
         h = headers(m)
         labels = sorted({lab for x in real for lab in x.get("labelIds", [])})
         return {"ts": int(m["internalDate"]), "who": h.get("from", ""), "date": when(m),
-                "snippet": m.get("snippet", "")[:140], "labels": labels,
+                "snippet": html.unescape(m.get("snippet", ""))[:140], "labels": labels,
                 "subject": headers(real[0]).get("subject", ""),
                 "mine": any(a.lower() == self.me for _, a in addresses(h.get("from", "")))}
 
@@ -359,7 +361,7 @@ def save(brief: dict, preview: bool = False, refreshed: bool = False):
     brief.update({
         "version": 1,
         "run_id": dt.datetime.now().strftime("%Y%m%d-%H%M%S"),
-        "written_at": brief.get("built_at", stamp),
+        "written_at": brief.get("built_at") or brief.get("written_at") or stamp,
         "preview": preview,
     })
     brief["freshness"] = freshness(brief)
@@ -409,7 +411,7 @@ def freshness(brief: dict) -> list:
         out.append({"key": key, "label": label, "at": at, "ok": ok,
                     "late": bool(late_h) and _age_late(at, late_h, office), "note": note})
 
-    add("build", "Desk built", brief.get("built_at", ""), late_h=6)
+    add("build", "Desk built", brief.get("built_at") or brief.get("written_at", ""), late_h=6)
     add("refresh", "refreshed", brief.get("refreshed_at", ""), late_h=1)
     sort = sync = None
     try:
@@ -420,7 +422,7 @@ def freshness(brief: dict) -> list:
                     if m:
                         sort = (f"{m[1]}T{m[2]}", "✗" not in line.split(":", 2)[-1][:400])
                 if sync is None:
-                    m = re.search(r"Email KB sync \(cloud (\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?\)", line)
+                    m = re.search(r"Email KB sync(?: and drafts)? \(cloud (\d{4}-\d{2}-\d{2})(?: (\d{2}:\d{2}))?\)", line)
                     if m:
                         sync = (f"{m[1]}T{m[2] or '07:02'}", "✗" not in line[:600])
                 if sort and sync:
@@ -446,13 +448,13 @@ def freshness(brief: dict) -> list:
                 gen.append(g if "+" in g[10:] else _local(dt.datetime.fromisoformat(g)))
         except (OSError, ValueError):
             pass
-    add("bilag", "bilag night", min(gen) if gen else "", late_h=30, office=False)
+    add("bilag", "bilag proposals", min(gen) if gen else "", late_h=30, office=False)
     try:
         with open(BOOK_LOG, encoding="utf-8") as fh:
             last = [ln for ln in fh if re.match(r"-? ?\d{4}-\d{2}-\d{2} \d{2}:\d{2} ", ln.strip())]
         if last:
             m = re.match(r"-? ?(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}) ([^:]+):\s*(\S+)", last[-1].strip())
-            if m:
+            if m and (dt.date.today() - dt.date.fromisoformat(m[1])).days <= 7:
                 add("books", m[3].strip(), _local(dt.datetime.fromisoformat(f"{m[1]}T{m[2]}")),
                     ok=m[4].lower().startswith(("finished", "done", "ok")), note=m[4])
     except OSError:
@@ -470,11 +472,24 @@ def load_current() -> dict:
         return json.load(fh)
 
 
+def current_run_id():
+    try:
+        with open(OUT) as fh:
+            return json.load(fh).get("run_id")
+    except (OSError, ValueError):
+        return None
+
+
 def open_ledger() -> dict:
     ledger = os.path.join(os.path.dirname(os.path.abspath(__file__)), "ledger.py")
     r = subprocess.run([sys.executable, ledger, "thread-get", "--open"], capture_output=True, text=True, check=True)
     rows = [json.loads(line) for line in r.stdout.splitlines() if line.strip()]
     return {s["thread"]: s for s in rows if s.get("thread")}
+
+
+def short_who(frm: str) -> str:
+    name = re.sub(r"\s*<.*>", "", frm).strip('" ')
+    return name or frm.strip("<> ")
 
 
 def find_item(brief: dict, ref: str) -> dict:
@@ -487,12 +502,17 @@ def find_item(brief: dict, ref: str) -> dict:
 def refresh() -> None:
     """Between builds, no model: drop settled rows, mark rows with newer mail, add new inbox threads."""
     brief = load_current()
+    run_id = brief.get("run_id")
     if brief.get("date") != dt.date.today().isoformat():
         print("the Desk file is from an earlier day: run a Desk build first; only the freshness line is updated")
         save(brief, refreshed=True)
         return
     f = Fetcher()
     state = open_ledger()
+    try:  # rows from a file written before rec_msg_at existed: the build time is the baseline
+        built_ms = int(dt.datetime.fromisoformat(brief.get("built_at") or brief.get("written_at")).timestamp() * 1000)
+    except (TypeError, ValueError):
+        built_ms = 0
     inbox = set(f.inbox())
     gone, changed, added = [], [], []
     keep = []
@@ -511,8 +531,8 @@ def refresh() -> None:
             gone.append(it)
             continue
         lt = f.latest(tid)
-        if lt.get("ts") and lt["ts"] > int(it.get("rec_msg_at") or it.get("last_ts") or 0) and not it.get("hr"):
-            who = re.sub(r"\s*<.*>", "", lt.get("who", "")).strip('" ')
+        if lt.get("ts") and lt["ts"] > int(it.get("rec_msg_at") or built_ms) and not it.get("hr"):
+            who = short_who(lt.get("who", ""))
             it["changed"] = f"new mail {lt['date']} from {'you' if lt.get('mine') else who}: {lt.get('snippet', '')[:90]}"
             for k in ("messages", "drafts"):
                 it.pop(k, None)
@@ -529,20 +549,35 @@ def refresh() -> None:
     on_desk = {x.get("thread") for k in ("items", "still_open", "rest", "fyi") for x in brief.get(k, [])}
     on_desk |= {x.get("thread") for x in keep}
     people, orgs = counterpart_index()
-    n = max([int(x.get("n", 0)) for x in keep] + [0])
+    # New rows: only inbox threads with mail after the build (the build left the others out on purpose:
+    # hidden, later, kept or on Rest). A thread the sort has not classified yet (no state line) shows
+    # sender, subject and link only: its content may be private or HR until the sort labels it.
+    work = ("Urgent", "Reply", "Action", "Task", "Payments", "Invoice")
+    n = max([int(x.get("n", 0)) for x in keep + gone] + [int(brief.get("n_max", 0))])
     for tid in sorted(inbox - on_desk):
-        s = state.get(tid, {})
         lt = f.latest(tid)
-        if "AI/HR" in (s.get("label") or "") or s.get("class") == "HR":
+        if not lt.get("ts") or lt["ts"] <= built_ms:
+            continue
+        s = state.get(tid, {})
+        cls = (s.get("label") or s.get("class") or "").replace("AI/", "")
+        if cls == "HR" or (f.hr_label and f.hr_label in lt.get("labels", [])):
+            continue
+        who = s.get("who") or short_who(lt.get("who", ""))
+        if not s:
+            brief.setdefault("rest", []).append({"thread": tid, "who": who, "what": lt.get("subject", ""),
+                                                 "link": LINK.format(tid), "unsorted": True})
+            continue
+        if cls not in work or len(added) >= NEW_CAP:
+            row = {"thread": tid, "who": who, "what": s.get("ask") or lt.get("subject", "")}
+            row.update(f.thread(tid, MAX_MSGS_LIST))
+            brief.setdefault("rest", []).append(row)
             continue
         n += 1
-        who = s.get("who") or re.sub(r"\s*<.*>", "", lt.get("who", "")).strip('" ')
         it = {"n": n, "block": "new", "thread": tid, "who": who,
               "ask": s.get("ask") or lt.get("subject", ""), "rec": s.get("rec", ""),
               "conf": s.get("conf", "L"), "grounds": s.get("grounds", ""),
               "why": "not prepared yet: the next Desk build checks it", "prepared": False,
-              "kind": s.get("kind", ""), "label": (s.get("label") or "").replace("AI/", ""),
-              "urgent": (s.get("label") or "").endswith("Urgent")}
+              "kind": s.get("kind", ""), "label": cls, "urgent": cls == "Urgent"}
         it.update(f.thread(tid, MAX_MSGS))
         it["rec_msg_at"] = it.get("last_ts", 0)
         if it.get("messages"):
@@ -554,8 +589,12 @@ def refresh() -> None:
         it.pop("kind", None)
         it.pop("label", None)
         added.append(it)
+    brief["n_max"] = n
     brief["items"] = keep + added
     brief["inbox"] = len(inbox)
+    if current_run_id() != run_id:
+        print("refresh: skipped, the Desk was written meanwhile (a build or a Desk session); the next refresh runs on it")
+        return
     save(brief, refreshed=True)
     print(f"refresh: {len(gone)} settled, {len(changed)} changed, {len(added)} new, inbox {len(inbox)}")
     for it in changed:
@@ -574,9 +613,13 @@ def check(ref: str) -> None:
     if lt.get("error"):
         print(f"unknown: could not read the thread ({lt['error']})")
         sys.exit(3)
-    base = int(it.get("rec_msg_at") or it.get("last_ts") or 0)
+    try:
+        built_ms = int(dt.datetime.fromisoformat(brief.get("built_at") or brief.get("written_at")).timestamp() * 1000)
+    except (TypeError, ValueError):
+        built_ms = 0
+    base = int(it.get("rec_msg_at") or built_ms)
     if lt.get("ts", 0) > base:
-        who = "you" if lt.get("mine") else re.sub(r"\s*<.*>", "", lt.get("who", "")).strip('" ')
+        who = "you" if lt.get("mine") else short_who(lt.get("who", ""))
         print(f"changed: {lt['date']} {who}: {lt.get('snippet', '')[:120]}")
         sys.exit(2)
     print("unchanged")

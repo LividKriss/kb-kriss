@@ -12,7 +12,7 @@ applies_to: all
 ---
 
 # Applies to
-The Desk: a Claude Code pane (the mod that is today the *Email brief* pane) filled by the morning brief and refreshed during the day. It reads [tasks](/desk/tasks.md), the [calendar](/desk/calendar.md), the email brief ([brief format](/email/brief.md)) and Threadflow. Kriss mostly works through Claude and the Desk; the Desk is where he looks to know what to focus on.
+The Desk: a Claude Code pane (the mod `email-brief`) written by the Desk builds (weekdays 07:30, 13:30, 16:30; `docs/desk-build-run.md`) and refreshed between them by a script (`scripts/email/brief_pane.py refresh`). Kriss works in the Desk, not in a brief chat (Kriss, 2026-12-08); the chat where he opens `/desk` carries out his choices (`docs/desk-session.md`). It reads [tasks](/desk/tasks.md), the [calendar](/desk/calendar.md), the email brief ([brief format](/email/brief.md)) and Threadflow. Kriss mostly works through Claude and the Desk; the Desk is where he looks to know what to focus on.
 
 # Rules
 1. **Five parts**, each a tab:
@@ -32,7 +32,13 @@ The Desk: a Claude Code pane (the mod that is today the *Email brief* pane) fill
 3. **Every row** has a recommendation, a confidence and its grounds (livid-kb AGENTS.md §7a), the same one-click answers as the email pane (OK to the recommendation, done, later <date>, drop, open the source), and a link to its source (Gmail thread, calendar event, Threadflow task). A task's recommendation is not stored on the task: the morning brief writes it into the Desk file (`task_recs`) for the tasks it shows on Today.
 4. **This week:** one block per day: meetings (time and title), then due tasks and deadlines, `hard` before `soft`; private calendars show only as "busy hh:mm–hh:mm".
 5. **Counts at the top:** overdue n · today n · bilag to approve n · invitations to answer n · this week n · emails to answer n · inbox n. No banners: urgency is a mark on the row (Kriss, 2026-12-07: "a very clean interface with only the filters, emails, bulk actions and stuff to do").
-6. **Nothing is sent from the Desk.** As in the email pane, a choice is put to the brief chat, which acts within each Process's `autonomy` and the [send policy](/email/send-policy.md).
+6. **Nothing is sent from the Desk.** A choice is put to the chat the Desk is open in, which acts within each Process's `autonomy` and the [send policy](/email/send-policy.md).
+7. **Desk-first** (Kriss, 2026-12-08):
+   - **Any chat acts:** the Desk acts in the chat where Kriss typed `/desk` today; in any other chat it is view only. A Desk built on an earlier day acts nowhere until a build has run.
+   - **Freshness line** under the header: when the Desk was built and refreshed, and when the email sort, the KB sync, the Mac agent, the bilagsmottak proposals, the last bookkeeping run and the calendar last ran. A failed run is red with ✗, a late one is marked "(late)". Buttons *Refresh* (the script: settled rows drop off, new mail shows) and *Build now* (a full build in that chat).
+   - **Changed rows:** a row whose thread got mail after its recommendation is marked "⚠ Changed since the recommendation: …". New inbox threads since the build come as *New since the last build: not prepared yet*, with the sort run's first guess.
+   - **Check before acting:** before carrying out any choice, the chat looks again at the thread, the task and the system; if anything changed it does not act, says what changed and gives a new recommendation (`docs/desk-session.md` section 1).
+   - **KB on Today:** what was written to the KBs since the last build, and the gaps that forced a Low.
 
 
 # Exceptions
@@ -41,4 +47,5 @@ The Desk: a Claude Code pane (the mod that is today the *Email brief* pane) fill
 # Examples
 
 # Source / history
+Kriss, chat 2026-12-08: no morning brief chat any more; the scheduled runs keep the Desk current and he works in it from any session with `/desk`, using the chat for whatever he wants to talk through; the learning loop stays as it was. Rule 7 and the Applies-to section are from that chat.
 Kriss, chat 2026-12-07: turn the email brief into a go-to dashboard of what needs doing, with a daily view of the most pressing things and a separate part for going through emails; show what is overdue, due today and due this week. The email pane's category tabs, the Reply / To do / Follow up / Close filter and the removed "Needs you today" banner are from the same chat.

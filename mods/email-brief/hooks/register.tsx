@@ -10,6 +10,7 @@ import type {
   Decision,
   DeskUi,
   Draft,
+  Fresh,
   Item,
   Msg,
   PaneUi,
@@ -69,6 +70,7 @@ const GROUPS: { block: Block; title: string }[] = [
   { block: 'invoices', title: 'Invoices that need you' },
   { block: 'stale', title: 'Drafts going stale' },
   { block: 'kb', title: 'KB — needs your yes' },
+  { block: 'new', title: 'New since the last build — not prepared yet' },
 ]
 
 // The category tabs of the full window (brief_pane.py AREAS). The list is a
@@ -260,7 +262,7 @@ export const composeTaskMessage = (tasks: Task[], staged: Record<string, TaskCho
     return `${verb}${title ? ` · ${title}` : ''}${c.verb === 'ok' && c.rec ? ` → ${c.rec}` : ''}`
   })
   if (lines.length === 0) return ''
-  return ['Desk · task choices (kb-kriss desk/tasks.md; ledger.py task-close / task-later):', ...lines].join('\n')
+  return ['Desk · task choices (Desk session: follow /Users/kristoffer/kb-kriss/docs/desk-session.md; check each row before acting) (kb-kriss desk/tasks.md; ledger.py task-close / task-later):', ...lines].join('\n')
 }
 
 // ---------- Bookkeeping: bilagsmottak proposals (livid-kb data/bookkeeping/<entity>/proposals.json) ----------
@@ -315,7 +317,7 @@ export const composeBilagMessage = (staged: Record<string, BilagChoice>): string
   })
   if (lines.length === 0) return ''
   return [
-    'Desk · bookkeeping answers (livid-kb .claude/skills/bilagsmottak/workflow.md → CFO answers on proposals; record each with python3 /Users/kristoffer/livid-kb/tools/bilag_proposals.py mark and in the decision ledger):',
+    'Desk · bookkeeping answers (Desk session: follow /Users/kristoffer/kb-kriss/docs/desk-session.md; check each row before acting) (livid-kb .claude/skills/bilagsmottak/workflow.md → CFO answers on proposals; record each with python3 /Users/kristoffer/livid-kb/tools/bilag_proposals.py mark and in the decision ledger):',
     ...lines,
   ].join('\n')
 }
@@ -426,9 +428,31 @@ export const composeMessage = (brief: Brief, ui: PaneUi): string => {
   const lines = [...composeLines(brief, ui).values()].filter(Boolean)
   if (lines.length === 0) return ''
   return [
-    `Email brief pane · ${brief.brief_id} (run ${brief.run_id}). My decisions (thread ids in brackets):`,
+    `Email brief pane · ${brief.brief_id} (run ${brief.run_id}) (Desk session: follow /Users/kristoffer/kb-kriss/docs/desk-session.md; check each row before acting). My decisions (thread ids in brackets):`,
     ...lines,
   ].join('\n')
+}
+
+// ---------- Desk: refresh and build from the Desk (docs/desk-session.md) ----------
+
+const REFRESH_TEXT =
+  'Desk · refresh (Desk session: follow /Users/kristoffer/kb-kriss/docs/desk-session.md): run scripts/email/bp refresh in /Users/kristoffer/kb-kriss and tell me in one line what changed.'
+const BUILD_TEXT =
+  'Desk · build now: follow /Users/kristoffer/kb-kriss/docs/desk-build-run.md in this chat (a full Desk build), then tell me in one line that the Desk is ready.'
+
+const askChat = async ($: EngineInterface, text: string, consent: string) => {
+  try {
+    await $.prompt.submit({ text, asUser: true, consent })
+  } catch {
+    await $.prompt.fill({ text, mode: 'replace' })
+  }
+}
+
+/** "2026-12-08T13:15:02+01:00" -> "13:15" today, "07.12 13:15" another day. */
+export const hhmm = (at: string, today: string): string => {
+  if (!at) return '—'
+  const t = at.slice(11, 16)
+  return at.slice(0, 10) === today ? t : `${at.slice(8, 10)}.${at.slice(5, 7)} ${t}`
 }
 
 // ---------- the hooks ----------
@@ -447,6 +471,10 @@ export const register: Register = on => {
     cache = null
     taskCache = null
     bilagCache = {}
+    // The Desk acts in the chat where Kriss opened it (desk.md rule 7; Kriss, 2026-12-08).
+    const { brief } = await load($)
+    const id = brief?.brief_id
+    if (id) await update($, bound, list => (list.includes(id) ? list : [...list, id].slice(-10)))
     await update($, tick, n => n + 1)
     await $.ui.open({ id: PANE, title: 'Desk', placement: 'full' })
     return { text: 'Desk opened in the full window (Escape returns to the chat).' }
@@ -739,6 +767,12 @@ export const register: Register = on => {
             <Button key="today-less" plain label={`show the first ${TODAY_CAP}`} onPress={() => changeDesk(d => ({ ...d, todayAll: false }))} />
           ) : null}
           {todayCount === 0 ? <Text dimColor>Nothing is due today.</Text> : null}
+          {section('t-kb-digest', `KB written since the last build (${(b?.digest ?? []).length})`, (b?.digest ?? []).map((x, i) => (
+            <Text key={`dg-${i}`} dimColor wrap="wrap">· {x}</Text>
+          )))}
+          {section('t-kb-gaps', `Gaps that forced a Low (${(b?.gaps ?? []).length})`, (b?.gaps ?? []).map((x, i) => (
+            <Text key={`gp-${i}`} dimColor wrap="wrap">· {x}</Text>
+          )))}
         </Box>
       )
 
@@ -1063,6 +1097,9 @@ export const register: Register = on => {
           </Box>
         ) : null
 
+      // --- freshness (brief_pane.py freshness; desk.md rule 7) ---
+      const freshList: Fresh[] = b?.freshness ?? []
+
       // --- header and section bar ---
       const invites = events.filter(ev => ev.needs_answer && !ev.busy && (ev.end ?? ev.start).slice(0, 10) >= today).length
       const SECTIONS = [
@@ -1086,8 +1123,8 @@ export const register: Register = on => {
               {invites > 0 ? pill('c-inv', `${invites} invitation${invites === 1 ? '' : 's'} to answer`, 'suggestion') : null}
               <Text dimColor>
                 {dueWeek.length} this week · {toAnswer} to answer
-                {b?.inbox !== undefined ? ` · inbox ${b.inbox}` : ''} ·{' '}
-                {cal ? `calendar as of ${cal.as_of.slice(11, 16) || cal.as_of}` : 'no calendar yet'}
+                {b?.inbox !== undefined ? ` · inbox ${b.inbox}` : ''}
+                {cal ? '' : ' · no calendar yet'}
               </Text>
               <Button
                 key="desk-reload"
@@ -1102,6 +1139,33 @@ export const register: Register = on => {
               />
             </Box>
           </Box>
+          <Box key="fresh" flexDirection="row" gap={1} flexWrap="wrap" alignItems="center">
+            {freshList.length === 0 ? (
+              <Text dimColor>No run times yet: the next Desk build or refresh writes them.</Text>
+            ) : (
+              freshList.map(f => (
+                <Text
+                  key={`fr-${f.key}`}
+                  color={!f.ok ? 'error' : f.late ? 'warning' : undefined}
+                  dimColor={f.ok && !f.late}
+                >
+                  {f.label} {hhmm(f.at, today)}
+                  {!f.ok ? ' ✗' : f.late ? ' (late)' : ''} ·
+                </Text>
+              ))
+            )}
+            <Button key="desk-refresh" plain label="Refresh" onPress={() => askChat($, REFRESH_TEXT, 'Pressed "Refresh" on the Desk')} />
+            <Button key="desk-build" plain label="Build now" onPress={() => askChat($, BUILD_TEXT, 'Pressed "Build now" on the Desk')} />
+          </Box>
+          {!b ? (
+            <Text color="warning" wrap="wrap">
+              No Desk file yet. Press Build now (a full build takes a few minutes).
+            </Text>
+          ) : b.date !== today ? (
+            <Text color="error" wrap="wrap">
+              This Desk was built on {b.date}. Press Build now before acting on it.
+            </Text>
+          ) : null}
           <Box key="sections" flexDirection="row" gap={1} flexWrap="wrap">
             {SECTIONS.map(x =>
               x.id === sec ? (
@@ -1449,6 +1513,16 @@ export const register: Register = on => {
               Urgent: {it.urgent_why}
             </Text>
           ) : null}
+          {it.changed ? (
+            <Text color="warning" wrap="wrap">
+              ⚠ Changed since the recommendation: {it.changed}
+            </Text>
+          ) : null}
+          {it.prepared === false ? (
+            <Text dimColor wrap="wrap">
+              Not prepared yet: the recommendation is the sort run's first guess; the next build checks it.
+            </Text>
+          ) : null}
           {it.ask ? <Text wrap="wrap">{it.ask}</Text> : null}
           {it.rec ? (
             <Text wrap="wrap">
@@ -1651,12 +1725,12 @@ export const register: Register = on => {
       >
         {isStale && (
           <Text color="error" wrap="wrap">
-            This brief is from {brief.date}, not today. Choices can't be sent from an old brief: run today's brief first.
+            This Desk was built on {brief.date}, not today. Choices can't be sent from an old Desk: press Build now first.
           </Text>
         )}
         {!isStale && !isBound && !brief.preview && (
           <Text color="warning" wrap="wrap">
-            View only: choices are sent from the chat that wrote this brief (the brief chat), not from here.
+            View only: type /desk in this chat to act from here (the Desk acts in the chat where it was opened).
           </Text>
         )}
         {brief.preview && (
@@ -1893,6 +1967,11 @@ export const register: Register = on => {
                   {'⚑ '}
                 </Text>
               ) : null}
+              {it.changed ? (
+                <Text color="warning" bold>
+                  {'⚠ '}
+                </Text>
+              ) : null}
               <Text bold={isFocus}>{`#${it.n} ${it.who ?? ''}`}</Text>
               {it.ask ? <Text dimColor>{`\n${it.ask.length > 90 ? `${it.ask.slice(0, 89)}…` : it.ask}`}</Text> : null}
               {sub ? <Text>{`\n${sub}`}</Text> : null}
@@ -1975,6 +2054,16 @@ export const register: Register = on => {
             <Text size="heading" bold wrap="wrap">
               #{it.n} · {it.who ?? ''}
             </Text>
+            {it.changed ? (
+              <Text key={`p-chg-${k}`} color="warning" bold wrap="wrap">
+                ⚠ Changed since the recommendation: {it.changed}. Read the new mail; Claude checks again before acting.
+              </Text>
+            ) : null}
+            {it.prepared === false ? (
+              <Text key={`p-prep-${k}`} dimColor wrap="wrap">
+                Not prepared yet: the recommendation is the sort run's first guess; the next build checks it.
+              </Text>
+            ) : null}
             {it.ask || (it.urgent && it.urgent_why) ? (
               <Box key={`p-ask-${k}`} flexDirection="column" borderStyle="round" borderDimColor paddingX={1}>
                 <Text bold dimColor>

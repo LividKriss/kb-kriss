@@ -5,7 +5,7 @@ A **Desk session** is any Claude Code session where Kriss opened the Desk with `
 The rows were prepared by a Desk build (`docs/desk-build-run.md`), maybe hours ago. **This session acts; it does not prepare the whole Desk again.**
 
 ## 0. Setup (first Desk message of the session)
-- Work in `/Users/kristoffer/kb-kriss` (`cd` there; the allowlist and the Gmail send block are in its `.claude/settings.json`). If the session was started elsewhere, say so in one line and use absolute paths.
+- Work in `/Users/kristoffer/kb-kriss` (`cd` there; the script allowlist is in its `.claude/settings.json`). If the session was started elsewhere, say so in one line and use absolute paths. **Email is sent only with `scripts/email/gt send-draft`, never with the Gmail connector's send, reply or forward**, wherever the session runs: the block on those is in kb-kriss's project settings and does not follow a session started in another folder.
 - Read `AGENTS.md`, `../livid-kb/AGENTS.md` (§5a, §7a, §8), `kb/email/send-policy.md`, `kb/email/signature.md` and `kb/voice/general.md` once. Other docs when a choice needs them (the Process a task names, `kb/email/actions.md`, Person notes).
 - Model: Opus 5.5, medium (`kb/notes/model-routing.md`). Bulk reading still goes to Sonnet subagents.
 - Load tools in one tool search as the choices need them: Gmail connector, Loom, Threadflow, PowerOffice MCP; Chrome only for PowerOffice entry and posting, Webshipper, Shopify, Altinn and Digipost.
@@ -25,6 +25,7 @@ The mechanics are the brief's, unchanged (`docs/brief-run.md` section 2 step 5 a
 - **Tasks** (`Desk · task choices`): `done <id>` → `ledger.py task-close <id>`; `later <id> until <date>` → `task-later`; `drop <id>` → `task-close <id> --dropped`; `ok <id> · … → <rec>` → carry out the recommendation within the Process's `autonomy` and the send policy.
 - **Bookkeeping** (`Desk · bookkeeping answers`): as livid-kb `.claude/skills/bilagsmottak/workflow.md` → *CFO answers on proposals*, then enter and post the approved ones in Chrome (*Enter and post approved proposals*); no Chrome or PowerOffice login → say so in one line and leave them `approved`.
 - **Close as you go:** every settled thread → `gt done <thread>` (`--waiting` if it now waits on someone) and `ledger.py thread-close`; Person note Open threads updated. Approved tasks run here (dry run first).
+- **A row not prepared yet** (`prepared: false`, block *New since the last build*): its recommendation is the sort run's first guess. An ok on it means: investigate it now as a build would (`docs/desk-build-run.md` step 11), show the checked recommendation, and act on Kriss's next word.
 - After acting, confirm in one line per choice (what was done, where), then `scripts/email/bp refresh` so the Desk drops what is settled.
 
 ## 3. Learning: unchanged from the brief (livid-kb AGENTS.md §7a, §8)

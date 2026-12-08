@@ -16,5 +16,5 @@ Email assistant rules and processes — triage, labels, actions, send policy, si
 
 ## Process
 
-- [Daily email run](daily-run.md) *(draft)* — The weekday runs of Kriss's email assistant — label, route invoices, prepare email-triggered tasks, sync the KB, draft replies, follow up, a morning brief and a midday task sweep to approve from.
+- [Daily email run](daily-run.md) *(draft)* — The weekday runs of Kriss's email assistant — label, route invoices, prepare email-triggered tasks, sync the KB, draft replies, follow up, and Desk builds that Kriss works through in the Desk.
 - [KB sync from email](kb-sync.md) *(draft)* — How every new incoming and sent message in Kriss's work Gmail — including replies he writes himself — updates the Person notes, voice samples and (by proposal) livid-kb.

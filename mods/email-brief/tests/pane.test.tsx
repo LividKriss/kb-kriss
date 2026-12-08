@@ -694,3 +694,68 @@ test('Bookkeeping: feedback on a proposal and an answer to a question carry Kris
   expect(sent[0]).toContain('bilag answer jeans cccc3333-0000-0000-0000-000000000003 (L · 50,00 EUR): code to 6800, it is office supplies')
   await ui.unmount()
 })
+
+// ---------- Desk-first (2026-12-08): any chat that opens /desk acts; freshness; changed rows ----------
+
+test('opening /desk in a new chat lets it act on today\'s Desk', async ($, on) => {
+  withBrief(on, brief({ brief_id: `${day(0)}-desk`, kind: 'desk' }))
+  await $.command.run({ command: 'desk' })
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Text', text: /View only/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Button', key: 'ok-i1' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('the Desk shows when each run last ran, late and failed runs marked', async ($, on) => {
+  withBrief(
+    on,
+    brief({
+      freshness: [
+        { key: 'build', label: 'Desk built', at: `${day(0)}T07:31:00+01:00`, ok: true, late: false },
+        { key: 'sort', label: 'sort', at: `${day(0)}T06:47`, ok: true, late: true },
+        { key: 'sync', label: 'KB sync', at: `${day(-1)}T07:02`, ok: false, late: true },
+      ],
+    }),
+  )
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /Desk built 07:31/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /sort 06:47.*\(late\)/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /KB sync .*✗/ })).toBeDefined()
+  expect(await ui.find({ type: 'Button', key: 'desk-refresh' })).toBeDefined()
+  await ui.unmount()
+})
+
+test('Refresh and Build now ask the chat, naming the session doc', async ($, on) => {
+  withBrief(on, brief())
+  const sent: string[] = []
+  on('prompt.submit', (_, e) => {
+    sent.push(e.text)
+    return { text: e.text }
+  })
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'desk-refresh' })
+  await ui.press({ key: 'desk-build' })
+  expect(sent[0]).toContain('Desk · refresh')
+  expect(sent[0]).toContain('desk-session.md')
+  expect(sent[1]).toContain('desk-build-run.md')
+  await ui.unmount()
+})
+
+test('a row with newer mail is marked changed', async ($, on) => {
+  const b = brief()
+  b.items![0] = { ...b.items![0]!, changed: 'new mail Tue 08.12 10:55 from Abel: still not paid' }
+  withBrief(on, b)
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  expect(await ui.find({ type: 'Text', text: /Changed since the recommendation: new mail/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('a Desk from another day asks for a build', async ($, on) => {
+  withBrief(on, brief({ date: day(-1) }))
+  const old = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  expect(await old.find({ type: 'Text', text: /Press Build now before acting/ })).toBeDefined()
+  await old.unmount()
+})

@@ -12,7 +12,7 @@ applies_to: all
 ---
 
 # Applies to
-Part B of the [daily run](/email/daily-run.md), and the afternoon sweep (part D: summary line, then only the sections that have items, then *Rest* and the inbox-zero finish).
+The decision queue each Desk build writes (part B of the [daily run](/email/daily-run.md), `docs/desk-build-run.md`), shown in the [Desk](/desk/desk.md): the Emails tab and the email rows on Today. Since 2026-12-08 there is no brief chat: "the brief" below means that queue, and Kriss's answers come as Desk choices or typed lines in a Desk session (`docs/desk-session.md`).
 
 # Rules
 **What the brief is:** a decision queue, not an inbox digest. Every numbered item arrives **already checked and investigated**, with a recommendation, a confidence (High, Medium or Low) and the grounds, following livid-kb AGENTS.md §7a. Kriss should be able to settle the High block with one word and most of the rest with a number and a word.
@@ -53,7 +53,7 @@ Part B of the [daily run](/email/daily-run.md), and the afternoon sweep (part D:
 - **later**: put off to a date → a task with that date (`ledger.py task-add` with `status: later`, `later_until`), the thread archived and read; the Desk brings the task back on the date. (Threads put off before 2026-12-07 still come back through `bs due`.)
 - **keep**: Kriss wants it in the inbox unprocessed for now → stays, marked read (`bs keep`). Keep is for a handful of items, not a parking place: a thread kept three briefs in a row is asked about as "later or done?".
 
-After Kriss's answers the brief runs `bs inbox`, asks once about anything left with a default ("12 left: 9 → archive, 3 → later Mon; ok?"), and ends on `inbox: 0 left (keep K)`. Approval mode is unchanged: nothing is archived, put off or closed without Kriss's word, except what the sort run already archives (FYI, Noise, Waiting, HR, threads whose last message is Kriss's own).
+When Kriss is done in a Desk session, it runs `bs inbox`, asks once about anything left with a default ("12 left: 9 → archive, 3 → later Mon; ok?"), and ends on `inbox: 0 left (keep K)`. Approval mode is unchanged: nothing is archived, put off or closed without Kriss's word, except what the sort run already archives (FYI, Noise, Waiting, HR, threads whose last message is Kriss's own).
 
 **Answers are recorded:** every numbered item's recommendation and Kriss's answer go into the decision ledger (`scripts/email/ledger.py decision-add`): `agree` when he accepts it as given, `changed` when he decides otherwise or edits it, `rejected`, `later`. Facts and decisions in his answers are written to the KB at once (livid-kb AGENTS.md §8).
 

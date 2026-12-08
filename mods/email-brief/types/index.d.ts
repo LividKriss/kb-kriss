@@ -40,6 +40,8 @@ export type Block =
   | 'invoices'
   | 'stale'
   | 'kb'
+  /** Added by a refresh between builds: a new inbox thread not prepared yet. */
+  | 'new'
 
 export type Item = ThreadContent & {
   n: number
@@ -68,7 +70,16 @@ export type Item = ThreadContent & {
   /** Who wrote the thread's newest message, and when ("Thu 03.12 15:56"). */
   last_by?: 'me' | 'them'
   last_at?: string
+  /** Set by a refresh or a Desk session: what changed since the recommendation (new mail, a task moved). */
+  changed?: string
+  /** false for a row a refresh added: no recommendation checked yet. */
+  prepared?: boolean
+  /** ms of the newest mail the recommendation rests on. */
+  rec_msg_at?: number
 }
+
+/** One source the Desk depends on (brief_pane.py freshness). */
+export type Fresh = { key: string; label: string; at: string; ok: boolean; late: boolean; note?: string }
 
 export type Row = ThreadContent & {
   n?: number
@@ -100,6 +111,15 @@ export type Brief = {
   calendar?: Calendar
   /** Recommendation per task id, written by the morning brief. */
   task_recs?: Record<string, TaskRec>
+  /** A Desk build's time, and the last refresh (brief_pane.py). */
+  built_at?: string
+  refreshed_at?: string
+  freshness?: Fresh[]
+  /** KB written since the last build, and the KB gaps that forced a Low (desk-build-run.md step 13). */
+  digest?: string[]
+  gaps?: string[]
+  /** Rows a refresh dropped because they were settled. */
+  settled?: { thread?: string; who?: string; text?: string; at?: string }[]
 }
 
 /** One calendar event. Private calendars come as busy blocks only, without a title. */
