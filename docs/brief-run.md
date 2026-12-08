@@ -1,6 +1,6 @@
 # Morning brief — instructions for the Claude Code scheduled task (part B)
 
-> **Being replaced (Kriss, 2026-12-08): no brief chat any more.** The Desk build (`docs/desk-build-run.md`) prepares, and Kriss acts in a Desk session (`docs/desk-session.md`). Until the Desk build's scheduled task is switched on, this run still works exactly as written below. Afterwards this file stays as the reference for the mechanics those two cite.
+> **Retired 2026-12-08 (Kriss): no brief chat any more.** The Desk build (`docs/desk-build-run.md`) prepares, and Kriss acts in a Desk session (`docs/desk-session.md`). Switched over the same day: this file stays only as the reference for the mechanics those two cite.
 
 The scheduled task's prompt only says: *"Follow docs/brief-run.md in /Users/kristoffer/kb-kriss."* All instructions live here; the rules live in the KB docs this file points to. Runs weekdays 07:30 on Kriss's MacBook Air (the Mac with the Gmail token and the Mac agent), in a Claude Code chat he works through by voice (Wispr) or typing.
 
