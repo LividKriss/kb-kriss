@@ -911,3 +911,19 @@ test('plain() keeps a reason human: first part, no parentheses or file names', a
   expect(actLabel({ rec: 'Pay Friday: EUR 1 200 on PI 55' })).toBe('Pay Friday')
   expect(actLabel({ rec: 'Log both as change requests, close both threads', act: 'Log and close' })).toBe('Log and close')
 })
+
+test('a reply with an open [KRISS: …] point cannot be sent until it is filled in', async ($, on) => {
+  const b = withReply()
+  b.items![1] = { ...b.items![1]!, reply: { ...b.items![1]!.reply!, text: 'Hello Kiki,\n\nIt is paid [KRISS: which day?].\n\nKristoffer' } }
+  withBrief(on, b)
+  await writeHere($)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-emails' })
+  await ui.press({ key: 'focus-i2' })
+  expect(await ui.find({ type: 'Button', key: 'send-i2' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /Fill in the \[KRISS: …\] point/ })).toBeDefined()
+  await ui.input({ key: 'reply-i2', text: 'Hello Kiki,\n\nIt is paid on Friday.\n\nKristoffer', kind: 'change' })
+  await ui.press({ key: 'send-i2' })
+  expect(await tray(ui)).toContain('send email 2 with my edits [t-two · reply rp-1]')
+  await ui.unmount()
+})

@@ -2120,8 +2120,9 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
         const staged = ui.staged[k]
         const stale = staged?.verb === 'send' && staged.reply !== undefined && staged.reply !== r.id
         const firstName = (r.to.split(/[<,]/)[0] ?? '').replace(/"/g, '').trim().split(' ')[0] || r.to
+        const open = /\[KRISS/i.test(edited ?? r.text)
         const chooseSend = (value: string) =>
-          change(u => {
+          /\[KRISS/i.test(value) ? undefined : change(u => {
             const s = { ...u.staged }
             s[k] = value.trim() === r.text.trim() ? { verb: 'send', reply: r.id } : { verb: 'send', reply: r.id, text: value }
             return { ...u, staged: s, edits: { ...(u.edits ?? {}), [ek]: value } }
@@ -2157,7 +2158,12 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
               <Text wrap="wrap">{r.text}</Text>
             )}
             {(r.keep ?? []).length > 0 ? <Text dimColor wrap="wrap">{`Attached: ${(r.keep ?? []).join(', ')}`}</Text> : null}
-            {canAct ? (
+            {canAct && open ? (
+              <Text color="warning" wrap="wrap">
+                Fill in the [KRISS: …] point above before this can be sent.
+              </Text>
+            ) : null}
+            {canAct && !open ? (
               <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
                 <Button
                   key={`send-${k}`}

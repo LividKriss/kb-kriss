@@ -685,6 +685,8 @@ def cmd_send_reply(svc, args):
     text = Path(args.body_file).read_text().rstrip()
     if not text.strip():
         sys.exit("Refusing: the reply text is empty")
+    if re.search(r"\[KRISS", text, re.I):
+        sys.exit("Refusing: the reply still has an open [KRISS: …] point; Kriss fills it in on the Desk first")
     if not any(k in text for k in DISCLAIMER_KEYS):
         text += "\n\n" + REVIEWED[args.lang or reply_language(text)]
     body = Path(args.body_file).with_suffix(".send.txt")

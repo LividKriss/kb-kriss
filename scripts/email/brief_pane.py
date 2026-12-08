@@ -17,7 +17,7 @@
                                        and prints its id, the message it answers and the send-reply options
 
 The pane only reads this file. It never calls Gmail or any script; its buttons send one message of
-decisions ("ok 3 [thread]", "send 4 [thread, draft]") into the brief chat, which carries them out as
+decisions ("ok 3 [thread]", "send email 4 [thread · reply <id>]") into the brief chat, which carries them out as
 if Kriss had typed them.
 
 The file holds email text, so it lives in the cache outside every repo (AGENTS.md §2.1), is overwritten
