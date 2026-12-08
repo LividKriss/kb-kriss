@@ -197,6 +197,8 @@ export type Bilag = {
   rule_status?: string
   flags?: string
   lines?: BilagLine[]
+  /** lines written as one line of text instead of a list (shown as written) */
+  lines_text?: string
   header_fixes?: string
   accrual?: string
   supplier_card_change?: string

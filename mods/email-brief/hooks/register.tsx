@@ -1,5 +1,5 @@
 import { atom, read, update } from 'claude-code'
-import type { EngineInterface, Register } from 'claude-code'
+import type { EngineInterface, Register, RenderInput } from 'claude-code'
 
 import type {
   Bilag,
@@ -274,6 +274,27 @@ const BILAG_ENTITIES: { id: string; label: string }[] = [
 const proposalsPath = (entity: string) => `/Users/kristoffer/livid-kb/data/bookkeeping/${entity}/proposals.json`
 const bilagKey = (b: Bilag) => `${b.entity}:${b.voucher_id}`
 
+// A proposal is written by a chat or the night run, so its fields are not
+// always the shape the type says: lines may be one line of text
+// ("D6300/0 K6100/ 91541.08 «…»"), an id or amount a number. Make it drawable.
+const isBilag = (x: Bilag | null): x is Bilag => x !== null
+const normBilag = (x: unknown): Bilag | null => {
+  if (!x || typeof x !== 'object') return null
+  const b = { ...(x as Record<string, unknown>) }
+  const text = (v: unknown) => (v === null || v === undefined ? undefined : typeof v === 'string' ? v : JSON.stringify(v))
+  for (const k of ['supplier', 'invoice_no', 'invoice_date', 'currency', 'voucher_type', 'process', 'bucket', 'rule_file', 'rule_status', 'flags', 'header_fixes', 'accrual', 'supplier_card_change', 'question', 'checker', 'grounds', 'why', 'note', 'updated', 'link', 'short', 'entity'])
+    b[k] = text(b[k])
+  b.voucher_id = String(b.voucher_id ?? '')
+  if (!['H', 'M', 'L'].includes(String(b.conf))) b.conf = 'L'
+  const lines = b.lines
+  if (Array.isArray(lines)) b.lines = lines.filter(l => l && typeof l === 'object')
+  else {
+    b.lines = []
+    if (lines !== undefined && lines !== null && String(lines).trim()) b.lines_text = String(lines)
+  }
+  return b as unknown as Bilag
+}
+
 let bilagCache: Record<string, { mtime: number; p: Proposals | null }> = {}
 const loadProposals = async ($: EngineInterface): Promise<Proposals[]> => {
   const out: Proposals[] = []
@@ -284,7 +305,7 @@ const loadProposals = async ($: EngineInterface): Promise<Proposals[]> => {
       if (!hit || hit.mtime !== st.mtimeMs) {
         const raw = JSON.parse(String(await $.fs.read(proposalsPath(id)))) as Partial<Proposals>
         const ok = raw && raw.entity === id && Array.isArray(raw.items)
-        hit = { mtime: st.mtimeMs, p: ok ? (raw as Proposals) : null }
+        hit = { mtime: st.mtimeMs, p: ok ? { ...(raw as Proposals), items: raw.items!.map(normBilag).filter(isBilag) } : null }
         bilagCache[id] = hit
       }
       if (hit.p) out.push(hit.p)
@@ -523,6 +544,27 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
+    try {
+      return await drawPane($, e)
+    } catch (err) {
+      // Never a blank pane: say what broke, so the chat can fix it.
+      const { Box, Text } = $.ui.resolve(e)
+      return (
+        <Box flexDirection="column" paddingX={1}>
+          <Text color="error" wrap="wrap">
+            The Desk could not draw: {err instanceof Error ? err.message : String(err)}
+          </Text>
+          <Text dimColor wrap="wrap">
+            Nothing was sent or changed. Tell Claude in this chat ("the Desk could not draw") and it will fix the file or the Desk.
+          </Text>
+        </Box>
+      )
+    }
+  })
+}
+
+const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
+  {
     const { Box, Text, Button, Link, Input, Select } = $.ui.resolve(e)
     await read($, tick)
     const { brief, problem } = await load($)
@@ -949,6 +991,12 @@ export const register: Register = on => {
                     {lineText(l)}
                   </Text>
                 ))}
+              </Box>
+            ) : x.lines_text ? (
+              <Box key={`blines-${k}`} flexDirection="column" borderStyle="single" borderDimColor paddingX={1}>
+                <Text key={`bline-${k}-t`} mono wrap="wrap">
+                  {x.lines_text}
+                </Text>
               </Box>
             ) : null}
             {isQ && x.question ? (
@@ -2280,5 +2328,5 @@ export const register: Register = on => {
         {footer}
       </Box>
     )
-  })
+  }
 }

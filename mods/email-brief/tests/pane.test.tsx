@@ -759,3 +759,32 @@ test('a Desk from another day asks for a build', async ($, on) => {
   expect(await old.find({ type: 'Text', text: /Press Build now before acting/ })).toBeDefined()
   await old.unmount()
 })
+
+test('a proposal whose lines are one line of text still draws, on Today and under Bookkeeping', async ($, on) => {
+  withBrief(on, brief(), [], {
+    retail: {
+      entity: 'retail',
+      generated: `${day(0)}T03:10:00+01:00`,
+      items: [
+        {
+          entity: 'retail',
+          voucher_id: 'dddd4444-0000-0000-0000-000000000004',
+          status: 'proposed',
+          supplier: 'Landlord',
+          amount: '91541.08',
+          currency: 'NOK',
+          conf: 'M',
+          rule_file: null,
+          rule_status: null,
+          lines: 'D6300/0 K6100/ 91541.08 d1 «Reposting rent April»',
+        },
+      ],
+    },
+  })
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /could not draw/ })).toBeUndefined()
+  await ui.press({ key: 'sec-bookkeeping' })
+  expect(await ui.find({ type: 'Text', text: /D6300\/0 K6100\/ 91541\.08/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^Landlord$/ })).toBeDefined()
+  await ui.unmount()
+})
