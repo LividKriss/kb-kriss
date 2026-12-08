@@ -947,3 +947,5 @@
 {"ask": "MO-SS27-08 price report notice", "at": "2026-12-08T13:45:00+01:00", "by": "desk build 08.12 13:30", "kind": "system-notice", "thread": "1a2555b526f156ab", "who": "Threadflow"}
 {"ask": "voucher candidate for Mac agent", "at": "2026-12-08T13:45:00+01:00", "by": "desk build 08.12 13:30", "kind": "voucher-receipt", "thread": "1a254f11203a603d", "who": "Anthropic (Stripe receipt)"}
 {"ask": "Hume CF 2-way zipper grading (blocker, Paulo owns)", "at": "2026-12-08T13:45:00+01:00", "by": "desk build 08.12 13:30", "conf": "H", "due": "2026-10-30", "grounds": "TF board 08.12", "kind": "tf-board", "rec": "FYI: Paulo's blocker, holds Octa Hume 12 units", "thread": "tf:7b054dc5-263d-4727-ba02-aee54d9a367a", "who": "Paulo Teixeira"}
+{"at": "2026-12-08T15:00:20+01:00", "closed": true, "thread": "1a23b4824a9709cf"}
+{"at": "2026-12-08T15:00:20+01:00", "closed": true, "thread": "1a22bc826be3083b"}
