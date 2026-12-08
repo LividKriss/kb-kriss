@@ -2,6 +2,8 @@ import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
 import type {
+  Bilag,
+  BilagChoice,
   Block,
   Brief,
   CalEvent,
@@ -11,6 +13,7 @@ import type {
   Item,
   Msg,
   PaneUi,
+  Proposals,
   Row,
   Task,
   TaskChoice,
@@ -109,6 +112,8 @@ const CONF = {
   M: { word: 'MEDIUM', color: 'warning' },
   L: { word: 'LOW', color: 'error' },
 } as const
+// The Desk view has its own lower-case CONF; the Bookkeeping tab uses this one.
+const CONF_UP: Record<string, { word: string; color: string }> = CONF
 
 // ---------- dates ----------
 
@@ -258,6 +263,63 @@ export const composeTaskMessage = (tasks: Task[], staged: Record<string, TaskCho
   return ['Desk · task choices (kb-kriss desk/tasks.md; ledger.py task-close / task-later):', ...lines].join('\n')
 }
 
+// ---------- Bookkeeping: bilagsmottak proposals (livid-kb data/bookkeeping/<entity>/proposals.json) ----------
+
+const BILAG_ENTITIES: { id: string; label: string }[] = [
+  { id: 'jeans', label: 'Jeans' },
+  { id: 'retail', label: 'Retail' },
+]
+const proposalsPath = (entity: string) => `/Users/kristoffer/livid-kb/data/bookkeeping/${entity}/proposals.json`
+const bilagKey = (b: Bilag) => `${b.entity}:${b.voucher_id}`
+
+let bilagCache: Record<string, { mtime: number; p: Proposals | null }> = {}
+const loadProposals = async ($: EngineInterface): Promise<Proposals[]> => {
+  const out: Proposals[] = []
+  for (const { id } of BILAG_ENTITIES) {
+    try {
+      const st = await $.fs.stat(proposalsPath(id))
+      let hit = bilagCache[id]
+      if (!hit || hit.mtime !== st.mtimeMs) {
+        const raw = JSON.parse(String(await $.fs.read(proposalsPath(id)))) as Partial<Proposals>
+        const ok = raw && raw.entity === id && Array.isArray(raw.items)
+        hit = { mtime: st.mtimeMs, p: ok ? (raw as Proposals) : null }
+        bilagCache[id] = hit
+      }
+      if (hit.p) out.push(hit.p)
+    } catch {
+      delete bilagCache[id]
+    }
+  }
+  return out
+}
+
+/** 1234.5 -> "1 234,50" (Norwegian style). */
+export const kroner = (x: unknown): string => {
+  const n = typeof x === 'number' ? x : Number(String(x ?? '').replace(/\s/g, '').replace(',', '.'))
+  if (!Number.isFinite(n)) return String(x ?? '')
+  const [int, dec] = Math.abs(n).toFixed(2).split('.')
+  return `${n < 0 ? '−' : ''}${int!.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')},${dec}`
+}
+
+/** The message the Bookkeeping tab sends: fixed verbs, entity, voucher ids, Kriss's own words. */
+export const composeBilagMessage = (staged: Record<string, BilagChoice>): string => {
+  const lines = Object.entries(staged).map(([k, c]) => {
+    const [entity, id] = k.split(':')
+    const tag = c.conf || c.amount ? ` (${[c.conf, c.amount].filter(Boolean).join(' · ')})` : ''
+    const words = (c.text ?? '').replace(/\s+/g, ' ').trim()
+    return c.verb === 'ok'
+      ? `bilag ok ${entity} ${id}${tag}`
+      : c.verb === 'later'
+        ? `bilag later ${entity} ${id}${tag}`
+        : `bilag ${c.verb} ${entity} ${id}${tag}: ${words}`
+  })
+  if (lines.length === 0) return ''
+  return [
+    'Desk · bookkeeping answers (livid-kb .claude/skills/bilagsmottak/workflow.md → CFO answers on proposals; record each with python3 /Users/kristoffer/livid-kb/tools/bilag_proposals.py mark and in the decision ledger):',
+    ...lines,
+  ].join('\n')
+}
+
 /** Today shows at most this many rows (kb-kriss desk/desk.md rule 2). */
 const TODAY_CAP = 10
 
@@ -384,6 +446,7 @@ export const register: Register = on => {
   on('command.run', { command: 'desk' }, async $ => {
     cache = null
     taskCache = null
+    bilagCache = {}
     await update($, tick, n => n + 1)
     await $.ui.open({ id: PANE, title: 'Desk', placement: 'full' })
     return { text: 'Desk opened in the full window (Escape returns to the chat).' }
@@ -775,6 +838,231 @@ export const register: Register = on => {
           </Box>
         ) : null
 
+      // --- Bookkeeping: bilagsmottak proposals to approve (livid-kb bilagsmottak workflow) ---
+      const books = await loadProposals($)
+      const bilagStaged = desk.bilag ?? {}
+      const bilagSent = desk.bilagSent ?? {}
+      const allBilag = books.flatMap(p => p.items)
+      const bilagOpen = allBilag.filter(x => !bilagSent[bilagKey(x)])
+      const toApprove = bilagOpen.filter(x => x.status !== 'question').length
+      const bilagQuestions = bilagOpen.filter(x => x.status === 'question').length
+      const stageBilag = (k: string, c: BilagChoice | undefined) =>
+        changeDesk(d => {
+          const staged = { ...(d.bilag ?? {}) }
+          if (c === undefined) delete staged[k]
+          else staged[k] = c
+          return { ...d, bilag: staged, bilagBox: (d.bilagBox ?? []).filter(x => x !== k) }
+        })
+      const toggleBox = (k: string) =>
+        changeDesk(d => {
+          const l = d.bilagBox ?? []
+          return { ...d, bilagBox: l.includes(k) ? l.filter(x => x !== k) : [...l, k] }
+        })
+      const tagOf = (x: Bilag) => ({ conf: x.conf, amount: `${kroner(x.amount)} ${x.currency ?? ''}`.trim() })
+      const lineText = (l: NonNullable<Bilag['lines']>[number]) =>
+        [
+          (l.account ?? '').padEnd(5),
+          `mva ${l.vat ?? '–'}`.padEnd(7),
+          l.department ? `avd ${l.department}` : '',
+          l.project ? `prosj ${l.project}` : '',
+          kroner(l.amount).padStart(12),
+          l.description ?? '',
+        ]
+          .filter(Boolean)
+          .join('  ')
+      const bilagCard = (x: Bilag) => {
+        const k = bilagKey(x)
+        const c = bilagStaged[k]
+        const sentWords = bilagSent[k]
+        const boxOpen = (desk.bilagBox ?? []).includes(k)
+        const isQ = x.status === 'question'
+        const conf = CONF_UP[x.conf] ?? CONF_UP.L
+        const draftRule = /draft/i.test(x.rule_status ?? '')
+        const extras: [string, string | undefined][] = [
+          ['Header fixes', x.header_fixes],
+          ['Accrual', x.accrual && x.accrual !== 'none' ? x.accrual : ''],
+          ['Supplier card', x.supplier_card_change],
+          ['Flags', x.flags],
+          ['Checker', x.checker],
+          ['Earlier note', x.note && !isQ ? x.note : ''],
+        ]
+        return (
+          <Box key={`bilag-${k}`} flexDirection="column" borderStyle="round" borderColor={c ? 'success' : conf.color} borderDimColor={!c} paddingX={1}>
+            <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+              {pill(`bc-${k}`, isQ ? 'QUESTION' : conf.word, isQ ? 'error' : conf.color)}
+              {x.status === 'coded' ? <Text key={`bent-${k}`} color="suggestion">entered in PowerOffice, waiting for you</Text> : null}
+              <Text bold>{x.supplier || '(no supplier)'}</Text>
+              <Text>
+                {kroner(x.amount)} {x.currency ?? ''}
+              </Text>
+              <Text dimColor wrap="wrap">
+                {x.invoice_no ? `inv ${x.invoice_no}` : ''}
+                {x.invoice_date ? ` · ${x.invoice_date}` : ''}
+                {x.voucher_type ? ` · ${x.voucher_type}` : ''}
+                {` · ${x.entity === 'jeans' ? 'Jeans' : 'Retail'} · ${x.short ?? x.voucher_id.slice(0, 8)}`}
+              </Text>
+              {x.link ? <Link key={`bl-${k}`} href={x.link} label="PowerOffice ↗" /> : null}
+            </Box>
+            <Text dimColor wrap="wrap">
+              {x.bucket ? `bucket ${x.bucket}` : ''}
+              {x.rule_file ? ` · rule ${x.rule_file.replace(/^.*\/rules\//, '')}` : ' · no rule'}
+              {draftRule ? ' (draft)' : x.rule_status ? ` (${x.rule_status})` : ''}
+            </Text>
+            {(x.lines ?? []).length > 0 ? (
+              <Box key={`blines-${k}`} flexDirection="column" borderStyle="single" borderDimColor paddingX={1}>
+                {(x.lines ?? []).map((l, i) => (
+                  <Text key={`bline-${k}-${i}`} mono wrap="wrap">
+                    {lineText(l)}
+                  </Text>
+                ))}
+              </Box>
+            ) : null}
+            {isQ && x.question ? (
+              <Text color="warning" wrap="wrap">
+                ? {x.question}
+              </Text>
+            ) : null}
+            {x.why ? (
+              <Text color={conf.color} wrap="wrap">
+                {isQ ? '' : 'Not high: '}
+                {x.why}
+              </Text>
+            ) : null}
+            {x.grounds ? (
+              <Text dimColor wrap="wrap">
+                Grounds: {x.grounds}
+              </Text>
+            ) : null}
+            {extras
+              .filter(([, v]) => v)
+              .map(([label, v]) => (
+                <Text key={`bx-${k}-${label}`} dimColor wrap="wrap">
+                  {label}: {v}
+                </Text>
+              ))}
+            <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+              {c ? (
+                <>
+                  <Text color="success" bold wrap="wrap">
+                    ✓ {c.verb === 'ok' ? 'approve' : c.verb}
+                    {c.text ? `: ${c.text}` : ''}
+                  </Text>
+                  <Button key={`bu-${k}`} plain label="undo" onPress={() => stageBilag(k, undefined)} />
+                </>
+              ) : sentWords ? (
+                <Text dimColor>sent: {sentWords}</Text>
+              ) : (
+                <>
+                  {isQ ? null : (
+                    <Button key={`bok-${k}`} variant={x.conf === 'H' ? 'primary' : undefined} label="Approve" onPress={() => stageBilag(k, { verb: 'ok', ...tagOf(x) })} />
+                  )}
+                  <Button key={`bfb-${k}`} variant={isQ ? 'primary' : undefined} label={isQ ? 'Answer' : 'Feedback'} onPress={() => toggleBox(k)} />
+                  <Button key={`blt-${k}`} plain label="Later" onPress={() => stageBilag(k, { verb: 'later', ...tagOf(x) })} />
+                </>
+              )}
+            </Box>
+            {boxOpen && !c ? (
+              <Input
+                key={`bin-${k}`}
+                label={isQ ? 'Your answer (Claude records it and the next run codes the voucher with it)' : 'What should change? (the voucher goes back to be coded again with your words)'}
+                placeholder={isQ ? 'e.g. this is freight on PO-00165, code it like UPS' : 'e.g. department 2 Grünerløkka, not 1'}
+                value=""
+                rows={2}
+                submitLabel={isQ ? 'Add answer' : 'Add feedback'}
+                onSubmit={value =>
+                  value.trim() ? stageBilag(k, { verb: isQ ? 'answer' : 'feedback', text: value.trim(), ...tagOf(x) }) : toggleBox(k)
+                }
+              />
+            ) : null}
+          </Box>
+        )
+      }
+      const bilagEntity = BILAG_ENTITIES.some(x => x.id === desk.bilagEntity) ? desk.bilagEntity! : 'all'
+      const shownBooks = books.filter(p => bilagEntity === 'all' || p.entity === bilagEntity)
+      const shownBilag = shownBooks.flatMap(p => p.items)
+      const highs = shownBilag.filter(x => x.status !== 'question' && x.conf === 'H' && !bilagStaged[bilagKey(x)] && !bilagSent[bilagKey(x)])
+      const bilagGroups: { key: string; title: string; list: Bilag[] }[] = [
+        { key: 'H', title: 'High — a stable rule names this and the checks agree', list: shownBilag.filter(x => x.status !== 'question' && x.conf === 'H') },
+        { key: 'M', title: 'Medium — follows a rule, one test fails (see why)', list: shownBilag.filter(x => x.status !== 'question' && x.conf === 'M') },
+        { key: 'L', title: 'Low — judgement call', list: shownBilag.filter(x => x.status !== 'question' && x.conf === 'L') },
+        { key: 'Q', title: 'Questions — needs your answer before it can be coded', list: shownBilag.filter(x => x.status === 'question') },
+      ]
+      const booksView = (
+        <Box key="books" flexDirection="column" gap={1}>
+          <Box flexDirection="row" gap={1} flexWrap="wrap">
+            {[{ id: 'all', label: 'Both' }, ...BILAG_ENTITIES].map(x => {
+              const n = books.filter(p => x.id === 'all' || p.entity === x.id).reduce((s, p) => s + p.items.length, 0)
+              return x.id === bilagEntity ? (
+                <Button key={`be-${x.id}`} variant="primary" label={`${x.label} ${n}`} onPress={() => undefined} />
+              ) : (
+                <Button key={`be-${x.id}`} plain label={`${x.label} ${n}`} onPress={() => changeDesk(d => ({ ...d, bilagEntity: x.id }))} />
+              )
+            })}
+          </Box>
+          {shownBooks.map(p => (
+            <Text key={`bs-${p.entity}`} dimColor wrap="wrap">
+              {p.name ?? p.entity}: {p.counts?.proposed ?? 0} proposed · {p.counts?.question ?? 0} questions
+              {p.counts?.approved_waiting_entry ? ` · ${p.counts.approved_waiting_entry} approved, waiting to be entered and posted` : ''}
+              {p.generated ? ` · as of ${p.generated.replace('T', ' ')}` : ''}
+            </Text>
+          ))}
+          {highs.length > 1 ? (
+            <Button
+              key="bilag-all-high"
+              label={`Approve all High (${highs.length})`}
+              onPress={() =>
+                changeDesk(d => {
+                  const staged = { ...(d.bilag ?? {}) }
+                  for (const x of highs) staged[bilagKey(x)] = { verb: 'ok', ...tagOf(x) }
+                  return { ...d, bilag: staged }
+                })
+              }
+            />
+          ) : null}
+          {bilagGroups.map(g => section(`bg-${g.key}`, `${g.title} (${g.list.length})`, g.list.map(bilagCard)))}
+          {books.length === 0 ? (
+            <Text dimColor>No proposals yet. The bilagsmottak night run writes them (livid-kb data/bookkeeping/&lt;entity&gt;/proposals.json).</Text>
+          ) : shownBilag.length === 0 ? (
+            <Text dimColor>Nothing waits for you here.</Text>
+          ) : null}
+          <Text dimColor wrap="wrap">
+            Approve = Claude enters exactly these lines in PowerOffice, checks the saved voucher equals them, then posts. Any difference stops it and comes back to you.
+          </Text>
+        </Box>
+      )
+      const bilagText = composeBilagMessage(bilagStaged)
+      const bilagCount = Object.keys(bilagStaged).length
+      const sendBilag = async () => {
+        if (!bilagText) return
+        const before = desk
+        await changeDesk(d => {
+          const sent = { ...(d.bilagSent ?? {}) }
+          for (const [k, c] of Object.entries(d.bilag ?? {})) sent[k] = c.verb === 'ok' ? 'approve' : c.verb
+          return { ...d, bilag: {}, bilagSent: sent }
+        })
+        try {
+          await $.prompt.submit({ text: bilagText, asUser: true, consent: 'Pressed "Send bookkeeping answers" on the Desk' })
+        } catch {
+          await changeDesk(() => before)
+        }
+      }
+      const bilagTray =
+        bilagCount > 0 ? (
+          <Box key="bilag-tray" flexDirection="column" borderStyle="round" borderColor="suggestion" paddingX={1}>
+            <Text bold>
+              {bilagCount} bookkeeping answer{bilagCount === 1 ? '' : 's'} ready
+            </Text>
+            <Text dimColor mono wrap="wrap">
+              {bilagText}
+            </Text>
+            <Box flexDirection="row" gap={1} flexWrap="wrap">
+              <Button key="bilag-send" variant="primary" label={`Send to Claude (${bilagCount})`} onPress={sendBilag} />
+              <Button key="bilag-fill" label="Put in message box" onPress={async () => { await $.prompt.fill({ text: bilagText, mode: 'replace' }) }} />
+              <Button key="bilag-clear" plain label="Clear" onPress={() => changeDesk(d => ({ ...d, bilag: {} }))} />
+            </Box>
+          </Box>
+        ) : null
+
       // --- header and section bar ---
       const invites = events.filter(ev => ev.needs_answer && !ev.busy && (ev.end ?? ev.start).slice(0, 10) >= today).length
       const SECTIONS = [
@@ -782,6 +1070,7 @@ export const register: Register = on => {
         { id: 'week', label: 'This week' },
         { id: 'emails', label: `Emails ${items.length}` },
         { id: 'tasks', label: `Tasks ${open.length}` },
+        { id: 'bookkeeping', label: `Bookkeeping ${toApprove + bilagQuestions}` },
       ]
       const sec = SECTIONS.some(x => x.id === desk.section) ? desk.section : 'today'
       return (
@@ -793,6 +1082,7 @@ export const register: Register = on => {
             <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
               {overdue.length > 0 ? pill('c-over', `${overdue.length} overdue`, 'error') : null}
               {dueToday.length > 0 ? pill('c-today', `${dueToday.length} due today`, 'warning') : null}
+              {toApprove + bilagQuestions > 0 ? pill('c-bilag', `${toApprove} bilag to approve${bilagQuestions ? ` · ${bilagQuestions} questions` : ''}`, 'suggestion') : null}
               {invites > 0 ? pill('c-inv', `${invites} invitation${invites === 1 ? '' : 's'} to answer`, 'suggestion') : null}
               <Text dimColor>
                 {dueWeek.length} this week · {toAnswer} to answer
@@ -806,6 +1096,7 @@ export const register: Register = on => {
                 onPress={async () => {
                   cache = null
                   taskCache = null
+                  bilagCache = {}
                   await update($, tick, n => n + 1)
                 }}
               />
@@ -821,7 +1112,8 @@ export const register: Register = on => {
             )}
           </Box>
           {sec !== 'emails' ? taskTray : null}
-          {sec === 'today' ? todayView : sec === 'week' ? weekView : sec === 'tasks' ? tasksView : (emailView as any)}
+          {sec !== 'emails' ? bilagTray : null}
+          {sec === 'today' ? todayView : sec === 'week' ? weekView : sec === 'tasks' ? tasksView : sec === 'bookkeeping' ? booksView : (emailView as any)}
         </Box>
       )
     }

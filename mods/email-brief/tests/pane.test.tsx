@@ -70,11 +70,19 @@ const PANE = {
   },
 } as const
 
-const withBrief = (on: any, b: Brief, tasks: object[] = []) => {
+const withBrief = (on: any, b: Brief, tasks: object[] = [], books: Record<string, object> = {}) => {
   on('fs.stat', () => ({ value: { kind: 'file', size: 1, mtimeMs: Math.random(), isLink: false } }))
-  on('fs.read', (_: any, e: any) => ({
-    value: String(e.path).endsWith('tasks.jsonl') ? tasks.map(t => JSON.stringify(t)).join('\n') : JSON.stringify(b),
-  }))
+  on('fs.read', (_: any, e: any) => {
+    const path = String(e.path)
+    const book = /data\/bookkeeping\/(\w+)\/proposals\.json$/.exec(path)
+    return {
+      value: book
+        ? JSON.stringify(books[book[1]!] ?? {})
+        : path.endsWith('tasks.jsonl')
+          ? tasks.map(t => JSON.stringify(t)).join('\n')
+          : JSON.stringify(b),
+    }
+  })
   on('ui.open', () => ({ value: { isPlaced: true } }))
   on('tool.call', () => ({ result: {} }))
 }
@@ -608,5 +616,81 @@ test('typing in the draft and pressing Send carries the edits', async ($, on) =>
   const tray = (await ui.findAll({ type: 'Text' })).map(t => (t as { text?: string }).text ?? '').join('\n')
   expect(tray).toContain('send 2 with my edits')
   expect(tray).toContain('Typed but not submitted')
+  await ui.unmount()
+})
+
+// ---------- Bookkeeping ----------
+
+const BOOKS = {
+  jeans: {
+    entity: 'jeans',
+    name: 'Livid Jeans AS',
+    generated: '2026-12-09T02:41',
+    counts: { proposed: 2, question: 1, approved_waiting_entry: 0 },
+    items: [
+      {
+        entity: 'jeans', voucher_id: 'aaaa1111-0000-0000-0000-000000000001', short: 'aaaa1111', status: 'proposed',
+        supplier: 'Telia', invoice_no: '123', amount: 1234.5, currency: 'NOK', bucket: 'telia', rule_file: 'finance/bookkeeping/rules/suppliers/telia.md',
+        rule_status: 'stable', conf: 'H', grounds: 'telia.md stable; PDF read, total and VAT match', why: '',
+        lines: [{ account: '6900', vat: '1', amount: 1234.5, description: 'Telefon oktober 2026' }],
+        link: 'https://go.poweroffice.net/x',
+      },
+      {
+        entity: 'jeans', voucher_id: 'bbbb2222-0000-0000-0000-000000000002', short: 'bbbb2222', status: 'proposed',
+        supplier: 'UPS', amount: 800, currency: 'NOK', rule_status: 'draft', conf: 'M', why: 'rule is draft: first use',
+        lines: [{ account: '4300', vat: '1', amount: 800, description: 'Frakt' }],
+      },
+      {
+        entity: 'jeans', voucher_id: 'cccc3333-0000-0000-0000-000000000003', short: 'cccc3333', status: 'question',
+        supplier: 'Unknown AS', amount: 50, currency: 'EUR', conf: 'L', question: 'No rule for this supplier; lean: 6800',
+      },
+    ],
+  },
+}
+
+test('Bookkeeping: proposals with confidence, lines and grounds; answers go to the chat', async ($, on) => {
+  withBrief(on, brief({ preview: true }), [], BOOKS)
+  const sent: string[] = []
+  on('prompt.submit', (_: any, e: any) => {
+    sent.push(e.text)
+    return { text: e.text }
+  })
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  expect(await ui.find({ type: 'Text', text: /2 bilag to approve · 1 questions/ })).toBeDefined()
+  await ui.press({ key: 'sec-bookkeeping' })
+  expect(await ui.find({ type: 'Text', text: /^HIGH$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /6900 .*1 234,50 .*Telefon oktober 2026/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Grounds: telia\.md stable/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Not high: rule is draft: first use/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /No rule for this supplier/ })).toBeDefined()
+  // A question has no Approve, only Answer and Later.
+  expect(await ui.find({ type: 'Button', key: 'bok-jeans:cccc3333-0000-0000-0000-000000000003' })).toBeUndefined()
+  await ui.press({ key: 'bok-jeans:aaaa1111-0000-0000-0000-000000000001' })
+  await ui.press({ key: 'blt-jeans:bbbb2222-0000-0000-0000-000000000002' })
+  await ui.press({ key: 'bilag-send' })
+  expect(sent.length).toBe(1)
+  expect(sent[0]).toContain('bilag ok jeans aaaa1111-0000-0000-0000-000000000001 (H · 1 234,50 NOK)')
+  expect(sent[0]).toContain('bilag later jeans bbbb2222-0000-0000-0000-000000000002')
+  expect(sent[0]).not.toContain('Telia')
+  expect(await ui.find({ type: 'Button', key: 'bilag-send' })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('Bookkeeping: feedback on a proposal and an answer to a question carry Kriss\'s words; Approve all High', async ($, on) => {
+  withBrief(on, brief({ preview: true }), [], BOOKS)
+  const sent: string[] = []
+  on('prompt.submit', (_: any, e: any) => {
+    sent.push(e.text)
+    return { text: e.text }
+  })
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-bookkeeping' })
+  await ui.press({ key: 'bfb-jeans:bbbb2222-0000-0000-0000-000000000002' })
+  await ui.input({ key: 'bin-jeans:bbbb2222-0000-0000-0000-000000000002', text: 'use 4310 not 4300', kind: 'submit' })
+  await ui.press({ key: 'bfb-jeans:cccc3333-0000-0000-0000-000000000003' })
+  await ui.input({ key: 'bin-jeans:cccc3333-0000-0000-0000-000000000003', text: 'code to 6800, it is office supplies', kind: 'submit' })
+  await ui.press({ key: 'bilag-send' })
+  expect(sent[0]).toContain('bilag feedback jeans bbbb2222-0000-0000-0000-000000000002 (M · 800,00 NOK): use 4310 not 4300')
+  expect(sent[0]).toContain('bilag answer jeans cccc3333-0000-0000-0000-000000000003 (L · 50,00 EUR): code to 6800, it is office supplies')
   await ui.unmount()
 })

@@ -147,8 +147,61 @@ export type Task = {
 
 export type TaskChoice = { verb: 'done' | 'later' | 'drop' | 'ok'; date?: string; rec?: string }
 
+/** One proposed line of a bilagsmottak voucher (livid-kb tools/bilag_proposals.py). */
+export type BilagLine = {
+  account?: string
+  vat?: string
+  amount?: number | string
+  department?: string
+  project?: string
+  description?: string
+}
+
+/** A voucher proposal or question in livid-kb data/bookkeeping/<entity>/proposals.json. */
+export type Bilag = {
+  entity: string
+  voucher_id: string
+  short?: string
+  link?: string
+  /** proposed (night run, nothing entered) · coded (entered by a Mac session) · question */
+  status: 'proposed' | 'coded' | 'question'
+  supplier?: string
+  invoice_no?: string
+  invoice_date?: string
+  amount?: number | string
+  currency?: string
+  voucher_type?: string
+  process?: string
+  bucket?: string
+  rule_file?: string
+  rule_status?: string
+  flags?: string
+  lines?: BilagLine[]
+  header_fixes?: string
+  accrual?: string
+  supplier_card_change?: string
+  question?: string
+  checker?: string
+  conf: 'H' | 'M' | 'L'
+  grounds?: string
+  why?: string
+  note?: string
+  updated?: string
+}
+
+export type Proposals = {
+  entity: string
+  name?: string
+  generated?: string
+  counts?: { proposed?: number; question?: number; approved_waiting_entry?: number }
+  items: Bilag[]
+}
+
+/** Kriss's answer on a voucher: approve, feedback on a proposal, answer to a question, or later. */
+export type BilagChoice = { verb: 'ok' | 'feedback' | 'answer' | 'later'; text?: string; conf?: string; amount?: string }
+
 export type DeskUi = {
-  /** today | week | emails | tasks */
+  /** today | week | emails | tasks | bookkeeping */
   section: string
   /** The Tasks tab's filter: overdue | today | week | later | nodate | all */
   taskFilter: string
@@ -162,6 +215,14 @@ export type DeskUi = {
   taskArea?: string
   /** Task cards unfolded to show their details. */
   openTasks?: string[]
+  /** Bookkeeping answers not yet sent, by "<entity>:<voucher id>". */
+  bilag?: Record<string, BilagChoice>
+  /** Bookkeeping answers sent, as the words that went. */
+  bilagSent?: Record<string, string>
+  /** Vouchers whose feedback or answer box is showing. */
+  bilagBox?: string[]
+  /** The Bookkeeping tab's entity filter: all | jeans | retail. */
+  bilagEntity?: string
 }
 
 export type Verb = 'ok' | 'later' | 'keep' | 'done' | 'send' | 'more' | 'reopen'
