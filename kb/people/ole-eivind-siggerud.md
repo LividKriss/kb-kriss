@@ -19,6 +19,7 @@ Daily working contact: about 2,100 threads in 3 years, 117 with Kriss replying i
 # How Kriss communicates with them
 Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), often with no greeting. Longer mails start "Hei ole," or "Hei dere,". When Kriss writes in English to the wholesale customers and vintage suppliers Ole manages, he copies Ole.
 # History
+- 2026-12-08: Closed, no mail since 2026-11-17: Fwd: Betalingspåminnelse fra Telemark Ullfilt AS, faktura 1877
 - 2026-12-07: Closed, no mail since 2026-11-23: Fwd: Förfallen Faktura Welcome
 - 2026-12-07: Closed, no mail since 2026-11-23: Nye fraktrutiner
 - 2026-12-04: Replied on Kriss's Gardener Pant SS27 margin review (Jens Olav suggested producing it and keeping all but the SSENSE pieces): with a fit photo he can take up the dialogue with Bube und Koenig, Lost in Pablos and Bogart; if the retail price (utpris) is raised, the wholesale price (innpris) can be adjusted to about cost price; SSENSE must keep its wholesale price, and he can tell them the retail price rises ([thread](https://mail.google.com/mail/u/0/#all/1a23c5100a65d219)). Same day he sent Kriss purchase planner feedback: creating a line per size one by one is slow (wants to pick a size system and add more), and the planner has no discount field, so he entered Mizuno at net price ([thread](https://mail.google.com/mail/u/0/#all/1a240d1f95e23318)).
@@ -63,7 +64,6 @@ Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), oft
 # Open threads
 - Fwd: DIEMME outstanding payment Livid Retail: forwarded 2026-12-01; see Diemme History ([thread](https://mail.google.com/mail/u/0/#all/1a230c8c6bb07632))
 - SKU-endring APT Black Stripe på SS27-ordre: waiting for Ole's view on sending SSENSE an updated order confirmation (sent 2026-11-30)
-- Fwd: Betalingspåminnelse fra Telemark Ullfilt AS, faktura 1877 — reminder forwarded 2026-11-17 to Kriss and the invoice mailbox; Kriss to check and pay ([thread](https://mail.google.com/mail/u/0/#all/1a1e9720a23232b3))
 - Livid x Park Mall SS27 — customer takes replacement hoodies and cancels the Deka knits (11-19); Kriss may need to cancel/adjust the Deka order and the open second-shipment proforma ([thread](https://mail.google.com/mail/u/0/#all/19ff53ca42975db8))
 
 # Links
