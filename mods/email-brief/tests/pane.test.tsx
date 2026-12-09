@@ -702,6 +702,32 @@ test('Bookkeeping: feedback on a proposal and an answer to a question carry Kris
   await ui.unmount()
 })
 
+test('Bookkeeping: a plain reason shows first; a question with a reason folds its full text under Sources', async ($, on) => {
+  const items = BOOKS.jeans.items
+  const books = {
+    jeans: {
+      ...BOOKS.jeans,
+      items: [
+        { ...items[1], reason: 'Freight on a supplier delivery, coded to freight like the last UPS invoices.', why: 'rule not yet verified' },
+        { ...items[2], reason: 'Office paper from a new supplier: office supplies? I lean yes.', question: 'No rule for this supplier; lean: 6800 (long detail)' },
+        { ...items[0], entity: 'jeans', voucher_id: 'dddd4444-0000-0000-0000-000000000004', short: 'dddd4444', status: 'question', reason: '', question: 'Old question without a reason' },
+      ],
+    },
+  }
+  withBrief(on, brief({ preview: true }), [], books)
+  const ui = await $.ui.mount({ ...FULL, surface: 'desktop' })
+  await ui.press({ key: 'sec-bookkeeping' })
+  expect(await ui.find({ type: 'Text', text: /^Freight on a supplier delivery, coded to freight/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Medium, not High: rule not yet verified/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^\? Office paper from a new supplier/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /No rule for this supplier/ })).toBeUndefined()
+  // Without a reason the question stays in full, as before.
+  expect(await ui.find({ type: 'Text', text: /Old question without a reason/ })).toBeDefined()
+  await ui.press({ key: 'bsrc-jeans:cccc3333-0000-0000-0000-000000000003' })
+  expect(await ui.find({ type: 'Text', text: /Question: No rule for this supplier/ })).toBeDefined()
+  await ui.unmount()
+})
+
 // ---------- Desk-first (2026-12-08): any chat that opens /desk acts; freshness; changed rows ----------
 
 test('opening /desk in a new chat lets it act on today\'s Desk', async ($, on) => {

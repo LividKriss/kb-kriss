@@ -234,6 +234,8 @@ export type Bilag = {
   question?: string
   checker?: string
   conf: 'H' | 'M' | 'L'
+  /** one plain sentence: what the voucher is and where it goes, or every ask and the lean; shown first (CFO 2026-12-09) */
+  reason?: string
   grounds?: string
   why?: string
   note?: string

@@ -282,7 +282,7 @@ const normBilag = (x: unknown): Bilag | null => {
   if (!x || typeof x !== 'object') return null
   const b = { ...(x as Record<string, unknown>) }
   const text = (v: unknown) => (v === null || v === undefined ? undefined : typeof v === 'string' ? v : JSON.stringify(v))
-  for (const k of ['supplier', 'invoice_no', 'invoice_date', 'currency', 'voucher_type', 'process', 'bucket', 'rule_file', 'rule_status', 'flags', 'header_fixes', 'accrual', 'supplier_card_change', 'question', 'checker', 'grounds', 'why', 'note', 'updated', 'link', 'short', 'entity'])
+  for (const k of ['supplier', 'invoice_no', 'invoice_date', 'currency', 'voucher_type', 'process', 'bucket', 'rule_file', 'rule_status', 'flags', 'header_fixes', 'accrual', 'supplier_card_change', 'question', 'checker', 'reason', 'grounds', 'why', 'note', 'updated', 'link', 'short', 'entity'])
     b[k] = text(b[k])
   b.voucher_id = String(b.voucher_id ?? '')
   if (!['H', 'M', 'L'].includes(String(b.conf))) b.conf = 'L'
@@ -996,7 +996,9 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
         const srcOpen = (desk.bilagSrc ?? []).includes(k)
         // The checker's note only when it found something to do, said short; the full note is under Sources.
         const checkNote = x.checker && !/no findings|coding correct\.?$/i.test(x.checker) ? plain(x.checker.replace(/^Checker [\d.]+:\s*/, '').replace(/^coding correct;\s*/i, ''), 100) : ''
+        // A question with a plain reason shows the reason; the full question folds under Sources.
         const extras: [string, string | undefined][] = [
+          ['Question', isQ && x.reason ? x.question : ''],
           ['Header fixes', x.header_fixes],
           ['Accrual', x.accrual && x.accrual !== 'none' ? x.accrual : ''],
           ['Supplier card', x.supplier_card_change],
@@ -1021,6 +1023,11 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
               </Text>
               {x.link ? <Link key={`bl-${k}`} href={x.link} label="PowerOffice ↗" /> : null}
             </Box>
+            {x.reason ? (
+              <Text key={`breason-${k}`} color={isQ ? 'warning' : undefined} wrap="wrap">
+                {isQ ? `? ${x.reason}` : x.reason}
+              </Text>
+            ) : null}
             {(x.lines ?? []).length > 0 ? (
               <Box key={`blines-${k}`} flexDirection="column" borderStyle="single" borderDimColor paddingX={1}>
                 {(x.lines ?? []).map((l, i) => (
@@ -1036,7 +1043,7 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
                 </Text>
               </Box>
             ) : null}
-            {isQ && x.question ? (
+            {isQ && x.question && !x.reason ? (
               <Text color="warning" wrap="wrap">
                 ? {x.question}
               </Text>
