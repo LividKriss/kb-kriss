@@ -2,6 +2,7 @@
 
 ## 2026-12-09
 
+- **Update** Email sort (cloud 2026-12-09 06:47): 1 ✓ SINCE = last sort 08.12 15:47 minus 3 h (`after:2026/12/08`, a superset) · 2 ✓ S1/S3 17 unlabelled threads, S2 12 · 3 ✓ Urgent 1 (Prinsens Gate AS collection warning 10099 to Livid Retail, PDF not read), Action 1 (Skatteetaten MVA letter reminder, Livid Retail), Payments 1 (Soundtrack 1110421721, NOK 462.30); archived FYI 9 (Banyan declines capital round, EGM replies, 7 private university mails), HR 1, Noise 4 · 4 ✓ no task triggers · 5 ✓ Invoice 2 (Prinsens Gate collection notice, Soundtrack), no customs mail · 6 ✓ thread state 1 line · 6b ✓ tasks 2 added (Skatteetaten, Soundtrack), threads archived after task-add · 7 ✓ S2 0 · S3 0 · 8 ✓. Classified from snippets only: private university mail, Soundtrack/Prinsens PDFs not read. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 - **Update** 1 Person notes: moved 1 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 
 ## 2026-12-08
