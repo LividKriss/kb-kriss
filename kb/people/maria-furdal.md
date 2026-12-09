@@ -25,6 +25,7 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 - Product and sample questions go to Christopher. Kriss handles payments, POs and portal questions.
 
 # History
+- 2026-12-09: Asked again (to Christopher, cc Kriss) for the Korea quantities and shipping details, and for Livid's decision on the delayed Turtle; sent tracking and the list of Springair shipment samples (Lora sample with new lining included). Kriss's reply drafted: correction, the Korea direct shipment is Bellanza to Nawa (38 pcs) with the Hanam-si address; Springair's 34 pcs for an important customer go to Norway by air, the rest by sea ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
 - 2026-12-07: Relayed Springair: Turtle shipping sample to the client 16 Dec, bulk ETD about 23 Dec; asked Christopher how to handle Turtle before Christmas, and asked Kriss for delivery address, booking method and quantities for the South Korea direct shipment ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
 - 2026-12-02: Asked Mona and Gustaf when Livid closes for Christmas (office closing for parcel receipt, days not reachable by email) ([thread](https://mail.google.com/mail/u/0/#all/1a2367015084b364)).
 - 2026-12-04: Relayed Springair's SS27 update: only Turtle waits for the correct YKK zipper (Springair receives them 14 Dec, ETD 20 Dec); other styles finished, bulk can ship next week; asked Kriss for the South Korea delivery address and quantity per style ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
@@ -49,7 +50,7 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 - 2024-07–08: SS25 pricing and specs (Sweeny/Stack/Carmy) and Petter Korseth AS invoices (from subjects).
 
 # Open threads
-- Springair SS27 shipment samples (SR-SS27-110) and direct delivery to South Korea: Kriss owes the Korea delivery address and quantity per style; Christopher asked whether samples of Drift, Ondo, Polo, Talo, Reveal ship now ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
+- Springair SS27 and the Korea direct shipment: reply drafted 2026-12-09 (Bellanza to Nawa, 38 pcs; Springair 34 pcs by air, rest by sea), not yet sent; Bellanza's answer pending. Turtle delivery question to Christopher open ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
 - Petter Korseth asked 2026-12-02 when Livid closes for Christmas; no reply seen in the thread ([thread](https://mail.google.com/mail/u/0/#all/1a2367015084b364))
 - Mail correspondence style Lora — settlement of the cancelled Lora style (deposit paid) still open; Kriss was added 2026-11-10 to check amounts ([thread](https://mail.google.com/mail/u/0/#all/1a1c54f1d80e6526))
 
