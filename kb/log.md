@@ -1,6 +1,7 @@
 # Change log
 
 ## 2026-12-09
+- **Update** Mac agent 20:14: 0 forwarded, 0 to Ole Eivind, 1 customs document filed (UPS import, Livid Jeans AS folder). Left for the brief: none (Dia label order and care-label reply seen, not vouchers). Gmail quota hit twice; retried.
 - **Update** Brief 2026-12-09 follow-up: Google Cloud Essential Contacts set (org livid.no, All); Texcon signed, reply drafted for CFO to send; Lowell 43348786 found separate from 43357356, forward to bilagsmottak drafted (send blocked by permission), task t-20261209-b7ec; miljøgebyr confirmed paid; Arbeidstilsynet and SSB tasks due 11.12; Cervotessile Suzhou card filled in Chrome for CFO review. 5 decisions logged.
 - **Update** Mac agent 17:10: forwarded 2 to Livid Jeans AS's PowerOffice address (Afonso FT 2/7513–7518, 6 invoices in one mail; Railway receipt only), 0 to Ole Eivind, filed 0. Afonso thread labelled `AI/Task` (T4) with a `[Doc]` draft; no task line added (ledger not available to the agent), so the brief should create the T4 task. Left for the brief: Texcon eSigned agreement (own e-signature, no voucher).
 - **Update** Mac agent 16:01: 1 voucher forwarded to Livid Retail AS's PowerOffice address (Nokas deposit receipt, Livid Oslo), labelled `AI/PO-forwarded`; no customs filed. Gorgias invoice left for the brief (addressed to a person, receipt email has no PDF).
