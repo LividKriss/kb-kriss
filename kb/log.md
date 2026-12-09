@@ -1,6 +1,7 @@
 # Change log
 
 ## 2026-12-09
+- **Update** data: task t-20261209-b7ec done (Lowell 43348786 posted 15956, matched 14341); Lowell threads 1a259cd523744f63 and 1a25a3175ef587d9 closed; 2 decisions (Lowell and Cervotessile posting). Source: CFO chat 2026-12-09.
 - **Update** Mac agent 20:14: 0 forwarded, 0 to Ole Eivind, 1 customs document filed (UPS import, Livid Jeans AS folder). Left for the brief: none (Dia label order and care-label reply seen, not vouchers). Gmail quota hit twice; retried.
 - **Update** Brief 2026-12-09 follow-up: Google Cloud Essential Contacts set (org livid.no, All); Texcon signed, reply drafted for CFO to send; Lowell 43348786 found separate from 43357356, forward to bilagsmottak drafted (send blocked by permission), task t-20261209-b7ec; miljøgebyr confirmed paid; Arbeidstilsynet and SSB tasks due 11.12; Cervotessile Suzhou card filled in Chrome for CFO review. 5 decisions logged.
 - **Update** Mac agent 17:10: forwarded 2 to Livid Jeans AS's PowerOffice address (Afonso FT 2/7513–7518, 6 invoices in one mail; Railway receipt only), 0 to Ole Eivind, filed 0. Afonso thread labelled `AI/Task` (T4) with a `[Doc]` draft; no task line added (ledger not available to the agent), so the brief should create the T4 task. Left for the brief: Texcon eSigned agreement (own e-signature, no voucher).
