@@ -50,6 +50,7 @@ English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always co
 - 2025-09/10: SS26 production booking and PO (inferred from the subjects).
 
 # Open threads
+- 2026-12-09: Luís asked Christopher urgently to update the care labels for Kelvin, Field Coat and Field Jacket (Kriss in cc); no answer visible ([thread](https://mail.google.com/mail/u/0/#all/1a25a7093fcd4701))
 - Nox CF zipper shortage on S and M: Luís to check and come back; Livid asked Dia to cover replacement and freight, not yet confirmed ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5))
 - Styles cancelled · MO-0011 — Luís asked 2026-11-18 to confirm that all 310 trousers can be made together; production about to start; Livid owes an answer ([thread](https://mail.google.com/mail/u/0/#all/1a1ef19933ceccfd))
 

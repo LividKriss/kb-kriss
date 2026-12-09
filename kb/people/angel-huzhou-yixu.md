@@ -44,6 +44,7 @@ Supplier relationship through the agent Petter Korseth AS (on cc). Day to day Ch
 - 2026-01-04: FW26 samples sent by DHL (inferred from subject).
 
 # Open threads
+- 2026-12-09: Angel asked for a reply on the bulk lining payment before the Christmas holiday, else bulk production is delayed; no Livid answer in the thread ([thread](https://mail.google.com/mail/u/0/#all/1a22f364aa7a729c))
 - 2026-11-16: Angel asked whether Livid makes and sends the woven care label, hangtag, logo label and size label; no answer visible ([thread](https://mail.google.com/mail/u/0/#all/1a1e3724e8480362))
 - Tompkins bulk lining: who orders the lining from Cervotessile is unresolved; Angel awaits Kriss's confirmation (2026-12-01), the 2nd PP waits for it ([thread](https://mail.google.com/mail/u/0/#all/1a22f364aa7a729c))
 - Tompkins - production — Bulk PI 226HZYX2035A issued; Kriss owes the 30% deposit and signed PI (Angel starts custom leather, bulk takes 25+ days after deposit); Charlie to pick the horn button; Livid ships labels this week or next ([thread](https://mail.google.com/mail/u/0/#all/1a1e3724e8480362))
