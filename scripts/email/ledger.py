@@ -123,6 +123,17 @@ def cmd_thread_set(_args):
     print(f"{len(rows)} thread lines written")
 
 
+def with_link(row: dict) -> dict:
+    """Add the Gmail thread link (computed, never stored) so every list shown to Kriss can carry it."""
+    tid = row.get("thread") or ""
+    src = row.get("source") or ""
+    if not tid and src.split(":", 1)[0] in ("gmail", "email"):
+        tid = src.split(":", 1)[1]
+    if tid:
+        row = {**row, "link": f"https://mail.google.com/mail/u/0/#all/{tid}"}
+    return row
+
+
 def cmd_thread_get(args):
     state = merged_threads()
     if args == ["--open"]:
@@ -133,7 +144,7 @@ def cmd_thread_get(args):
             if t not in state:
                 print(json.dumps({"thread": t, "unknown": True}))
     for s in sel:
-        print(json.dumps(s, ensure_ascii=False, sort_keys=True))
+        print(json.dumps(with_link(s), ensure_ascii=False, sort_keys=True))
 
 
 def cmd_thread_close(args):
@@ -302,7 +313,7 @@ def cmd_task_get(args):
             if i not in state:
                 print(json.dumps({"id": i, "unknown": True}))
     for t in sorted(sel, key=lambda t: (t.get("due") or "9999", t.get("created", ""))):
-        print(json.dumps(t, ensure_ascii=False, sort_keys=True))
+        print(json.dumps(with_link(t), ensure_ascii=False, sort_keys=True))
 
 
 def change_tasks(ids: list[str], **fields) -> None:
