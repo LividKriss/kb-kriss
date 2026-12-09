@@ -1,6 +1,6 @@
 {
   "name": "email-brief",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Kriss's Desk: today, this week, emails, tasks and bookkeeping approvals, with when each run last ran. Open it with /desk in any chat; that chat then carries out the choices (docs/desk-session.md).",
   "types": "./types/index.d.ts"
 }

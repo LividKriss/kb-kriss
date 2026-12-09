@@ -359,9 +359,45 @@ const eventTime = (ev: CalEvent) =>
 // ---------- keys and the message ----------
 
 const itemKey = (n: number) => `i${n}`
+const CONF_NAME: Record<string, string> = { H: 'High', M: 'Medium', L: 'Low' }
+
+/** Cut text to about `max` characters at a word, with an ellipsis. */
+export const clip = (text: string, max: number) => {
+  const t = text.replace(/\s+/g, ' ').trim()
+  if (t.length <= max) return t
+  const cut = t.slice(0, max - 1)
+  const at = cut.lastIndexOf(' ')
+  return `${(at > max * 0.6 ? cut.slice(0, at) : cut).replace(/[,;:.\s]+$/, '')}…`
+}
+
+/**
+ * A reason as a person would say it in chat: the first part only (before " | " or "; "),
+ * without parentheses and file names, at most `max` characters. The full text stays under Sources.
+ */
+export const plain = (text: string | undefined, max = 110) => {
+  if (!text) return ''
+  const first = text.split(/\s\|\s|;\s/)[0] ?? text
+  const t = first
+    .replace(/\([^)]*\)/g, '')
+    .replace(/\b[\w./-]+\.md\b/g, '')
+    .replace(/\s+([,.:])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim()
+  return clip(t || first, max)
+}
+
+/** The action button's words: the build's `act`, else the part of `rec` before ":" when short, else by need. */
+export const actLabel = (it: Pick<Item, 'act' | 'rec' | 'need'>) => {
+  if (it.act?.trim()) return clip(it.act.trim(), 28)
+  const head = (it.rec ?? '').split(':')[0]?.trim() ?? ''
+  if (/^close$/i.test(head)) return 'Close thread'
+  if (head && head.length <= 22 && head !== it.rec?.trim()) return head[0]!.toUpperCase() + head.slice(1)
+  if (it.need === 'close') return 'Close thread'
+  return 'Do this'
+}
 const rowKey = (kind: string, row: Row) => `${kind}:${row.thread ?? row.n ?? ''}`
-const ref = (t?: string, draft?: string) =>
-  t ? ` [${t}${draft ? ` · draft ${draft}` : ''}]` : ''
+const ref = (t?: string, draft?: string, reply?: string) =>
+  t ? ` [${t}${draft ? ` · draft ${draft}` : ''}${reply ? ` · reply ${reply}` : ''}]` : ''
 
 const ROW_NAME: Record<string, string> = {
   s: 'still open',
@@ -381,7 +417,8 @@ const phrase = (verb: Verb, label: string, d: Decision) => {
     case 'done':
       return `done ${label}`
     case 'send':
-      return d.text ? `send ${label} with my edits` : `send ${label}`
+      if (d.own) return d.text ? `put email ${label} in Gmail as my draft, with my edits` : `put email ${label} in Gmail as my draft`
+      return d.text ? `send email ${label} with my edits` : `send email ${label}`
     case 'more':
       return `more on ${label}`
     case 'reopen':
@@ -389,12 +426,12 @@ const phrase = (verb: Verb, label: string, d: Decision) => {
   }
 }
 
-type Target = { label: string; thread?: string; order: number }
+type Target = { label: string; thread?: string; order: number; reply?: string }
 
 const targets = (brief: Brief): Map<string, Target> => {
   const map = new Map<string, Target>()
   for (const it of brief.items ?? []) {
-    map.set(itemKey(it.n), { label: String(it.n), thread: it.thread, order: it.n })
+    map.set(itemKey(it.n), { label: String(it.n), thread: it.thread, order: it.n, reply: it.reply?.id })
   }
   const add = (kind: string, rows: Row[] | undefined, base: number) =>
     (rows ?? []).forEach((row, i) =>
@@ -422,9 +459,11 @@ export const composeLines = (brief: Brief, ui: PaneUi): Map<string, string> => {
   for (const k of ordered) {
     const t = map.get(k)!
     const parts: string[] = []
-    const d = ui.staged[k]
+    const staged = ui.staged[k]
+    // A send chosen for a reply the Desk has since rewritten is not sent: the card says so.
+    const d = staged?.verb === 'send' && staged.reply !== undefined && staged.reply !== t.reply ? undefined : staged
     if (d !== undefined) {
-      parts.push(phrase(d.verb, t.label, d) + ref(t.thread, d.draft))
+      parts.push(phrase(d.verb, t.label, d) + ref(t.thread, d.draft, d.reply))
       if (d.verb === 'send' && d.text) {
         parts.push(`--- ${t.label}: my edited draft, send exactly this ---\n${d.text.trim()}\n--- end of ${t.label} ---`)
       }
@@ -433,7 +472,7 @@ export const composeLines = (brief: Brief, ui: PaneUi): Map<string, string> => {
     if (note) {
       parts.push(`${t.label} feedback: ${note.replace(/\s+/g, ' ')}${d ? '' : ref(t.thread)}`)
     }
-    lines.set(k, parts.join('\n'))
+    if (parts.length > 0) lines.set(k, parts.join('\n'))
   }
   if (ui.restAll) {
     const kept = ui.restKeep.map(k => map.get(k)?.thread).filter(Boolean)
@@ -497,14 +536,14 @@ export const register: Register = on => {
     const id = brief?.brief_id
     if (id) await update($, bound, list => (list.includes(id) ? list : [...list, id].slice(-10)))
     await update($, tick, n => n + 1)
-    await $.ui.open({ id: PANE, title: 'Desk', placement: 'full' })
+    await $.ui.open({ id: PANE, title: 'Desk', placement: 'full', focus: true })
     return { text: 'Desk opened in the full window (Escape returns to the chat).' }
   })
 
   on('command.run', { command: 'email-brief' }, async $ => {
     cache = null
     await update($, tick, n => n + 1)
-    await $.ui.open({ id: PANE, title: TITLE, placement: 'full' })
+    await $.ui.open({ id: PANE, title: TITLE, placement: 'full', focus: true })
     return { text: 'Email brief opened in the full window (Escape returns to the chat).' }
   })
 
@@ -907,7 +946,7 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
               {taskText}
             </Text>
             <Box flexDirection="row" gap={1} flexWrap="wrap">
-              <Button key="task-send" variant="primary" label={`Send to Claude (${taskCount})`} onPress={sendTasks} />
+              <Button key="task-send" variant="primary" label={`Hand ${taskCount} to Claude`} onPress={sendTasks} />
               <Button key="task-fill" label="Put in message box" onPress={async () => { await $.prompt.fill({ text: taskText, mode: 'replace' }) }} />
               <Button key="task-clear" plain label="Clear" onPress={() => changeDesk(d => ({ ...d, staged: {} }))} />
             </Box>
@@ -952,8 +991,11 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
         const sentWords = bilagSent[k]
         const boxOpen = (desk.bilagBox ?? []).includes(k)
         const isQ = x.status === 'question'
-        const conf = CONF_UP[x.conf] ?? CONF_UP.L
+        const conf: { word: string; color: string } = CONF_UP[x.conf] ?? { word: 'LOW', color: 'error' }
         const draftRule = /draft/i.test(x.rule_status ?? '')
+        const srcOpen = (desk.bilagSrc ?? []).includes(k)
+        // The checker's note only when it found something to do, said short; the full note is under Sources.
+        const checkNote = x.checker && !/no findings|coding correct\.?$/i.test(x.checker) ? plain(x.checker.replace(/^Checker [\d.]+:\s*/, '').replace(/^coding correct;\s*/i, ''), 100) : ''
         const extras: [string, string | undefined][] = [
           ['Header fixes', x.header_fixes],
           ['Accrual', x.accrual && x.accrual !== 'none' ? x.accrual : ''],
@@ -979,11 +1021,6 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
               </Text>
               {x.link ? <Link key={`bl-${k}`} href={x.link} label="PowerOffice ↗" /> : null}
             </Box>
-            <Text dimColor wrap="wrap">
-              {x.bucket ? `bucket ${x.bucket}` : ''}
-              {x.rule_file ? ` · rule ${x.rule_file.replace(/^.*\/rules\//, '')}` : ' · no rule'}
-              {draftRule ? ' (draft)' : x.rule_status ? ` (${x.rule_status})` : ''}
-            </Text>
             {(x.lines ?? []).length > 0 ? (
               <Box key={`blines-${k}`} flexDirection="column" borderStyle="single" borderDimColor paddingX={1}>
                 {(x.lines ?? []).map((l, i) => (
@@ -1004,24 +1041,47 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
                 ? {x.question}
               </Text>
             ) : null}
-            {x.why ? (
+            {x.why && !isQ ? (
               <Text color={conf.color} wrap="wrap">
-                {isQ ? '' : 'Not high: '}
-                {x.why}
+                {`${CONF_NAME[x.conf] ?? 'Low'}, not High: ${plain(x.why, 100)}`}
               </Text>
             ) : null}
-            {x.grounds ? (
-              <Text dimColor wrap="wrap">
-                Grounds: {x.grounds}
+            {checkNote ? (
+              <Text color="warning" wrap="wrap">
+                {`Check: ${checkNote}`}
               </Text>
             ) : null}
-            {extras
-              .filter(([, v]) => v)
-              .map(([label, v]) => (
-                <Text key={`bx-${k}-${label}`} dimColor wrap="wrap">
-                  {label}: {v}
+            {x.grounds || extras.some(([, v]) => v) ? (
+              <Button
+                key={`bsrc-${k}`}
+                plain
+                label={srcOpen ? '▾ Sources' : '▸ Sources'}
+                onPress={() =>
+                  changeDesk(d => {
+                    const l = d.bilagSrc ?? []
+                    return { ...d, bilagSrc: l.includes(k) ? l.filter(y => y !== k) : [...l, k] }
+                  })
+                }
+              />
+            ) : null}
+            {srcOpen ? (
+              <Box key={`bsrcs-${k}`} flexDirection="column">
+                <Text dimColor wrap="wrap">
+                  {x.bucket ? `bucket ${x.bucket}` : ''}
+                  {x.rule_file ? ` · rule ${x.rule_file.replace(/^.*\/rules\//, '')}` : ' · no rule'}
+                  {draftRule ? ' (draft)' : x.rule_status ? ` (${x.rule_status})` : ''}
                 </Text>
-              ))}
+                {x.why ? <Text dimColor wrap="wrap">{`Why not High: ${x.why}`}</Text> : null}
+                {x.grounds ? <Text dimColor wrap="wrap">{`Grounds: ${x.grounds}`}</Text> : null}
+                {extras
+                  .filter(([, v]) => v)
+                  .map(([label, v]) => (
+                    <Text key={`bx-${k}-${label}`} dimColor wrap="wrap">
+                      {label}: {v}
+                    </Text>
+                  ))}
+              </Box>
+            ) : null}
             <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
               {c ? (
                 <>
@@ -1036,7 +1096,7 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
               ) : (
                 <>
                   {isQ ? null : (
-                    <Button key={`bok-${k}`} variant={x.conf === 'H' ? 'primary' : undefined} label="Approve" onPress={() => stageBilag(k, { verb: 'ok', ...tagOf(x) })} />
+                    <Button key={`bok-${k}`} variant={x.conf === 'H' ? 'primary' : undefined} label="Approve and post" onPress={() => stageBilag(k, { verb: 'ok', ...tagOf(x) })} />
                   )}
                   <Button key={`bfb-${k}`} variant={isQ ? 'primary' : undefined} label={isQ ? 'Answer' : 'Feedback'} onPress={() => toggleBox(k)} />
                   <Button key={`blt-${k}`} plain label="Later" onPress={() => stageBilag(k, { verb: 'later', ...tagOf(x) })} />
@@ -1108,7 +1168,7 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
             <Text dimColor>Nothing waits for you here.</Text>
           ) : null}
           <Text dimColor wrap="wrap">
-            Approve = Claude enters exactly these lines in PowerOffice, checks the saved voucher equals them, then posts. Any difference stops it and comes back to you.
+            Approve and post: Claude enters these lines, checks the saved voucher and posts it. Any difference comes back to you.
           </Text>
         </Box>
       )
@@ -1138,7 +1198,7 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
               {bilagText}
             </Text>
             <Box flexDirection="row" gap={1} flexWrap="wrap">
-              <Button key="bilag-send" variant="primary" label={`Send to Claude (${bilagCount})`} onPress={sendBilag} />
+              <Button key="bilag-send" variant="primary" label={`Hand ${bilagCount} to Claude`} onPress={sendBilag} />
               <Button key="bilag-fill" label="Put in message box" onPress={async () => { await $.prompt.fill({ text: bilagText, mode: 'replace' }) }} />
               <Button key="bilag-clear" plain label="Clear" onPress={() => changeDesk(d => ({ ...d, bilag: {} }))} />
             </Box>
@@ -1279,8 +1339,18 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
         : d.verb === 'more'
           ? 'more info'
           : d.verb === 'ok'
-            ? 'approve'
-            : d.verb
+            ? 'do the proposed action'
+            : d.verb === 'send'
+              ? d.own
+                ? 'put it in Gmail as your draft'
+                : d.text
+                  ? 'send the email, with your edits'
+                  : 'send the email'
+              : d.verb === 'keep'
+                ? 'keep in inbox'
+                : d.verb === 'done'
+                  ? 'done, no action'
+                  : d.verb
 
     // --- email content ---
 
@@ -1387,7 +1457,7 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
               />
             ) : null}
             {ui.staged[k]?.verb === 'send' && ui.staged[k]?.text ? <Text color="success">✓ your edits will be sent</Text> : null}
-            <Text dimColor>Added to your choices; nothing goes until you press Send to Claude.</Text>
+            <Text dimColor>Chosen emails go only when you hand your choices to Claude.</Text>
           </Box>
         )}
       </Box>
@@ -1808,7 +1878,7 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
         {canAct && text !== '' && (
           <Box flexDirection="row" gap={1} marginTop={1} flexWrap="wrap">
             {canSend && (
-              <Button key="send-all" variant="primary" label={`Send to Claude (${choiceCount})`} onPress={send} />
+              <Button key="send-all" variant="primary" label={`Hand ${choiceCount} choice${choiceCount === 1 ? '' : 's'} to Claude`} onPress={send} />
             )}
             {canSend && (
               <Button
@@ -1935,9 +2005,10 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
 
       const isOpen = (it: Item) => !ui.staged[itemKey(it.n)] && !ui.sent[itemKey(it.n)]
       const closable = shown.filter(it => it.need === 'close' && !it.send && isOpen(it))
-      const needBar = hasNeeds ? (
+      const highOpen = shown.filter(it => it.block === 'high' && !it.send && isOpen(it))
+      const needBar = hasNeeds || (canAct && highOpen.length > 0) ? (
         <Box key="needs" flexDirection="row" gap={1} flexWrap="wrap" alignItems="center">
-          {[{ id: 'all', label: 'Everything' }, ...NEEDS].map(x => {
+          {(hasNeeds ? [{ id: 'all', label: 'Everything' }, ...NEEDS] : []).map(x => {
             const list = x.id === 'all' ? tab.list : tab.list.filter(it => it.need === x.id)
             const open = list.filter(isOpen).length
             const label = `${x.label} ${open}`
@@ -1965,10 +2036,26 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
               }
             />
           )}
+          {canAct && highOpen.length > 0 && (
+            <Button
+              key="do-high"
+              label={`Do all High (${highOpen.length}) · sends nothing`}
+              onPress={() =>
+                change(u => {
+                  const staged = { ...u.staged }
+                  for (const it of highOpen) staged[itemKey(it.n)] = { verb: 'ok' }
+                  return { ...u, staged }
+                })
+              }
+            />
+          )}
         </Box>
       ) : null
 
       // --- the list on the left ---
+      // Each card is ONE stop of the pane's focus ring and the list column holds nothing else, so the
+      // arrow keys go card to card (Kriss, 2026-12-08); the ring landing on a card opens it on the
+      // right (ui.focus hook). Bulk actions sit above the list, not between the cards.
 
       const rowCard = (it: Item) => {
         const k = itemKey(it.n)
@@ -1976,39 +2063,26 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
         const isFocus = focused?.n === it.n
         const d = ui.staged[k]
         const sentWords = ui.sent[k]
-        const tag = need === 'all' ? needLabel(it) : undefined
-        const sub = [tag, lastLine(it)].filter(Boolean).join(' · ')
         const state = d
-          ? `✓ ${describe(d)}${ui.notes[k] ? ' · feedback' : ''}`
+          ? `✓ ${describe(d)}${ui.notes[k] ? ' · note' : ''}`
           : sentWords
-            ? `sent: ${sentWords}`
+            ? 'handed to Claude'
             : ui.notes[k]
-              ? '✎ feedback'
+              ? '✎ note'
               : ''
-        // The whole card is one button: a click anywhere on it opens the email,
-        // and the arrow keys move the focus ring from card to card (ui.focus hook).
         return (
           <Box
             key={`row-${k}`}
             flexDirection="row"
-            gap={1}
             borderStyle="round"
             borderColor={isFocus ? 'suggestion' : it.urgent ? 'error' : d ? 'success' : undefined}
             borderDimColor={!isFocus && !it.urgent && !d}
             paddingX={1}
             hover={{ borderColor: 'suggestion' }}
           >
-            {canAct && !it.send && (
-              <Button
-                key={`sel-${k}`}
-                plain
-                label={ui.selected.includes(k) ? '☑' : '☐'}
-                onPress={() => change(u => ({ ...u, selected: toggle(u.selected, k) }))}
-              />
-            )}
-            <Button key={`focus-${k}`} plain onPress={() => focus(it)}>
+            <Button key={`focus-${k}`} plain autoFocus={isFocus ? true : undefined} onPress={() => focus(it)}>
               <Text color={conf.color} bold>
-                {`[${it.conf ?? 'L'}] `}
+                {'● '}
               </Text>
               {it.urgent ? (
                 <Text color="error" bold>
@@ -2020,10 +2094,9 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
                   {'⚠ '}
                 </Text>
               ) : null}
-              <Text bold={isFocus}>{`#${it.n} ${it.who ?? ''}`}</Text>
-              {it.ask ? <Text dimColor>{`\n${it.ask.length > 90 ? `${it.ask.slice(0, 89)}…` : it.ask}`}</Text> : null}
-              {sub ? <Text>{`\n${sub}`}</Text> : null}
-              {state ? <Text color={d ? 'success' : sentWords ? undefined : 'suggestion'} dimColor={!!sentWords}>{`\n${state}`}</Text> : null}
+              <Text bold={isFocus}>{it.who ?? `#${it.n}`}</Text>
+              {it.rec ? <Text dimColor={!isFocus}>{`\n→ ${clip(it.rec, 60)}`}</Text> : null}
+              {state ? <Text color={d ? 'success' : undefined} dimColor={!!sentWords}>{`\n${state}`}</Text> : null}
             </Button>
           </Box>
         )
@@ -2032,37 +2105,112 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
       const subgroup = (block: Block, title: string) => {
         const list = byUrgency(shown.filter(it => it.block === block))
         if (list.length === 0) return null
-        const isFolded = ui.folded.includes(block)
-        const open = list.filter(it => !it.send && !ui.staged[itemKey(it.n)] && !ui.sent[itemKey(it.n)])
         return (
           <Box key={`sg-${block}`} flexDirection="column" gap={0}>
-            <Box flexDirection="row" gap={1} alignItems="center">
-              <Button
-                key={`fold-${block}`}
-                plain
-                label={`${isFolded ? '▸' : '▾'} ${title} (${list.length})`}
-                onPress={() => change(u => ({ ...u, folded: toggle(u.folded, block) }))}
-              />
-              {canAct && block === 'high' && open.length > 0 && (
-                <Button
-                  key={`all-${tab.id}-high`}
-                  label={`Approve all ${open.length}`}
-                  onPress={() =>
-                    change(u => {
-                      const staged = { ...u.staged }
-                      for (const it of open) staged[itemKey(it.n)] = { verb: 'ok' }
-                      return { ...u, staged }
-                    })
-                  }
-                />
-              )}
-            </Box>
-            {!isFolded && list.map(rowCard)}
+            <Text dimColor>{`${title.split(' — ')[0]} (${list.length})`}</Text>
+            {list.map(rowCard)}
           </Box>
         )
       }
 
       // --- the email on the right ---
+
+      const replyBox = (it: Item, r: NonNullable<Item['reply']>) => {
+        const k = itemKey(it.n)
+        const ek = `${k}:reply`
+        const typed = ui.edits?.[ek]
+        const edited = typed !== undefined && typed.trim() !== r.text.trim() ? typed : undefined
+        const staged = ui.staged[k]
+        const stale = staged?.verb === 'send' && staged.reply !== undefined && staged.reply !== r.id
+        const firstName = (r.to.split(/[<,]/)[0] ?? '').replace(/"/g, '').trim().split(' ')[0] || r.to
+        const open = /\[KRISS/i.test(edited ?? r.text)
+        const chooseSend = (value: string) =>
+          /\[KRISS/i.test(value) ? undefined : change(u => {
+            const s = { ...u.staged }
+            const own = r.level === 'draft' ? { own: true } : {}
+            s[k] = value.trim() === r.text.trim() ? { verb: 'send', reply: r.id, ...own } : { verb: 'send', reply: r.id, text: value, ...own }
+            return { ...u, staged: s, edits: { ...(u.edits ?? {}), [ek]: value } }
+          })
+        return (
+          <Box key={`p-reply-${k}`} flexDirection="column" borderStyle="round" borderColor="suggestion" paddingX={1}>
+            <Text bold>{`Reply to ${firstName}`}</Text>
+            <Text dimColor wrap="wrap">
+              {`To ${r.to}${r.cc ? ` · cc ${r.cc}` : ''}`}
+              {r.reply_to_who ? `\nAnswers ${r.reply_to_who}${r.reply_to_at ? `, ${r.reply_to_at}` : ''}` : ''}
+            </Text>
+            {it.changed ? (
+              <Text color="warning" wrap="wrap">
+                New mail came after this reply was written: read it first.
+              </Text>
+            ) : null}
+            {stale ? (
+              <Text color="warning" wrap="wrap">
+                This reply was rewritten after you chose Send. Read it again; it is not sent until you choose Send again.
+              </Text>
+            ) : null}
+            {canAct ? (
+              <Input
+                key={`reply-${k}`}
+                label="Edit here if you like (Shift+Enter for a new line)"
+                value={edited ?? r.text}
+                rows={Math.min(14, Math.max(5, r.text.split('\n').length + 1))}
+                submitLabel={r.level === 'draft' ? 'Put in Gmail as my draft' : `Send email to ${firstName}`}
+                onInput={value => change(u => ({ ...u, edits: { ...(u.edits ?? {}), [ek]: value } }))}
+                onSubmit={value => chooseSend(value)}
+              />
+            ) : (
+              <Text wrap="wrap">{r.text}</Text>
+            )}
+            {(r.keep ?? []).length > 0 ? <Text dimColor wrap="wrap">{`Attached: ${(r.keep ?? []).join(', ')}`}</Text> : null}
+            {canAct && open ? (
+              <Text color="warning" wrap="wrap">
+                Fill in the [KRISS: …] point above before this can be sent.
+              </Text>
+            ) : null}
+            {canAct && !open ? (
+              <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+                <Button
+                  key={`send-${k}`}
+                  variant={it.send || (it.need === 'reply' && !it.act) ? 'primary' : undefined}
+                  label={
+                    r.level === 'draft'
+                      ? 'Put in Gmail as my draft'
+                      : edited !== undefined
+                        ? `Send email to ${firstName}, with my edits`
+                        : `Send email to ${firstName}`
+                  }
+                  onPress={() => chooseSend(edited ?? r.text)}
+                />
+                {edited !== undefined ? (
+                  <Button
+                    key={`unedit-${k}`}
+                    plain
+                    label="undo my edits"
+                    onPress={() =>
+                      change(u => {
+                        const edits = { ...(u.edits ?? {}) }
+                        delete edits[ek]
+                        const s = { ...u.staged }
+                        if (s[k]?.verb === 'send') s[k] = { verb: 'send', reply: r.id, ...(r.level === 'draft' ? { own: true } : {}) }
+                        return { ...u, edits, staged: s }
+                      })
+                    }
+                  />
+                ) : null}
+              </Box>
+            ) : null}
+            <Text dimColor wrap="wrap">
+              {r.level === 'draft'
+                ? staged?.verb === 'send' && !stale
+                  ? 'Chosen: it goes to Gmail as your draft when you hand your choices to Claude. You send it from there.'
+                  : 'You send this kind of email yourself: this button only puts it in Gmail as your draft.'
+                : staged?.verb === 'send' && !stale
+                  ? 'Chosen: this email goes when you hand your choices to Claude.'
+                  : 'Only this button sends the email. Closing or approving the action never does.'}
+            </Text>
+          </Box>
+        )
+      }
 
       const detail = (it: Item | undefined) => {
         if (!it) {
@@ -2077,138 +2225,184 @@ const drawPane = async ($: EngineInterface, e: RenderInput<'Pane'>) => {
         const at = ordered.indexOf(it)
         const prev = ordered[at - 1]
         const next = ordered[at + 1]
-        const area = AREAS.find(a => a.id === areaOf(it))
-        const group = GROUPS.find(g => g.block === it.block)
+        const d = ui.staged[k]
+        const reply = it.hr ? undefined : it.reply
+        // Gmail drafts: before 2026-12-08 the runs left them in Gmail. A row with a Desk reply shows
+        // only that; an older row shows its newest Gmail draft and says how many more there are.
+        const gmailDrafts = it.hr ? [] : (it.drafts ?? [])
+        const legacy = !reply && gmailDrafts.length > 0 ? gmailDrafts[gmailDrafts.length - 1] : undefined
+        const replyish = !!reply || !!legacy
+        // A row whose whole proposal is the reply (Reply, nothing else to do) has no action button:
+        // Send is the decision. A build that wants something done besides the reply names it in `act`.
+        const replyOnly = it.send === true || (replyish && it.need === 'reply' && !it.act)
+        const why = plain(it.reason, 140)
+        const confWhy = it.conf === 'H' ? '' : plain(it.why, 90)
+        const srcOpen = ui.open.includes(`src-${k}`)
+        const msgs = it.messages ?? []
+        const newest = msgs[msgs.length - 1]
+        const older = msgs.slice(0, -1).reverse()
+        const olderOpen = ui.open.includes(`thr-${k}`)
+        const earlierCount = older.length + (it.earlier ?? 0)
         return (
           <Box flexDirection="column" gap={1}>
             <Box flexDirection="row" justifyContent="space-between" alignItems="center" flexWrap="wrap">
               <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
                 {badge(`d-conf-${k}`, conf.word, conf.color)}
-                {it.urgent ? badge(`d-urg-${k}`, '⚑ URGENT', 'error') : null}
-                {needLabel(it) ? badge(`d-need-${k}`, needLabel(it)!.toUpperCase(), 'suggestion') : null}
-                <Text dimColor>
-                  {hasAreas && area ? `${area.title} · ` : ''}
-                  {group?.title ?? ''}
-                </Text>
+                {it.urgent ? badge(`d-urg-${k}`, '⚑ urgent', 'error') : null}
+                {needLabel(it) ? <Text dimColor>{needLabel(it)}</Text> : null}
               </Box>
               <Box flexDirection="row" gap={1} alignItems="center">
-                {prev ? <Button key="prev" plain label="◂ prev" onPress={() => focus(prev)} /> : null}
+                {prev ? <Button key="prev" plain label="◂" onPress={() => focus(prev)} /> : null}
                 <Text dimColor>
                   {at + 1} of {ordered.length}
                 </Text>
-                {next ? <Button key="next" plain label="next ▸" onPress={() => focus(next)} /> : null}
+                {next ? <Button key="next" plain label="▸" onPress={() => focus(next)} /> : null}
               </Box>
             </Box>
-            <Text size="heading" bold wrap="wrap">
-              #{it.n} · {it.who ?? ''}
-            </Text>
+            <Box flexDirection="column">
+              <Text size="heading" bold wrap="wrap">
+                {it.who ?? `#${it.n}`}
+              </Text>
+              {it.ask ? <Text wrap="wrap">{it.ask}</Text> : null}
+              {it.urgent && it.urgent_why ? <Text color="error" wrap="wrap">{`Urgent: ${it.urgent_why}`}</Text> : null}
+            </Box>
             {it.changed ? (
               <Text key={`p-chg-${k}`} color="warning" bold wrap="wrap">
-                ⚠ Changed since the recommendation: {it.changed}. Read the new mail; Claude checks again before acting.
+                ⚠ New since the proposal: {it.changed}. Claude checks again before acting.
               </Text>
             ) : null}
             {it.prepared === false ? (
               <Text key={`p-prep-${k}`} dimColor wrap="wrap">
-                Not prepared yet: the recommendation is the sort run's first guess; the next build checks it.
+                Not checked yet: this is a first guess; the next build checks it.
               </Text>
             ) : null}
-            {it.ask || (it.urgent && it.urgent_why) ? (
-              <Box key={`p-ask-${k}`} flexDirection="column" borderStyle="round" borderDimColor paddingX={1}>
-                <Text bold dimColor>
-                  THEIR ASK
+            <Box key={`p-dec-${k}`} flexDirection="column" borderStyle="round" borderColor={conf.color} paddingX={1}>
+              <Text bold color={conf.color}>
+                PROPOSED
+              </Text>
+              <Text bold wrap="wrap">
+                {it.rec || '(no proposal)'}
+              </Text>
+              {it.detail ? <Text wrap="wrap">{it.detail}</Text> : null}
+              {it.extra ? <Text wrap="wrap">{it.extra}</Text> : null}
+              {why ? <Text wrap="wrap">{`Why: ${why}`}</Text> : null}
+              {confWhy ? <Text color={conf.color} wrap="wrap">{`${CONF_NAME[it.conf ?? 'L']}, not High: ${confWhy}`}</Text> : null}
+              {canAct ? (
+                <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap" marginTop={1}>
+                  {d && d.verb !== 'send' ? (
+                    <>
+                      <Text color="success" bold>{`✓ ${describe(d)}`}</Text>
+                      <Button key={`undo-${k}`} plain label="undo" onPress={() => stage(k, undefined)} />
+                    </>
+                  ) : (
+                    <>
+                      {!replyOnly ? (
+                        <Button key={`ok-${k}`} variant="primary" label={actLabel(it)} onPress={() => stage(k, { verb: 'ok' })} />
+                      ) : null}
+                      <Select
+                        key={`later-${k}`}
+                        label="Later"
+                        options={later}
+                        value={d?.verb === 'later' ? d.date : undefined}
+                        onSelect={value => stage(k, { verb: 'later', date: value })}
+                      />
+                      <Select
+                        key={`other-${k}`}
+                        label="Other"
+                        options={[
+                          { value: 'done', label: 'Done, no action' },
+                          { value: 'keep', label: 'Keep in inbox' },
+                          { value: 'more', label: 'Ask Claude for more' },
+                        ]}
+                        onSelect={value => stage(k, { verb: value as Verb })}
+                      />
+                    </>
+                  )}
+                </Box>
+              ) : null}
+              {canAct && replyish ? (
+                <Text dimColor wrap="wrap">
+                  {replyOnly
+                    ? reply?.level === 'draft'
+                      ? 'Proposed: put the reply below in Gmail as your draft. You send it.'
+                      : 'Proposed: send the reply below. Read it, then press Send.'
+                    : `${actLabel(it)} does not send the reply below.`}
                 </Text>
-                {it.ask ? <Text wrap="wrap">{it.ask}</Text> : null}
-                {it.urgent && it.urgent_why ? (
-                  <Text color="error" wrap="wrap">
-                    Urgent: {it.urgent_why}
-                  </Text>
+              ) : null}
+              {ui.sent[k] ? <Text dimColor wrap="wrap">{`Handed to Claude: ${ui.sent[k]}`}</Text> : null}
+              <Box flexDirection="row" gap={1} alignItems="center" flexWrap="wrap">
+                {it.grounds || it.why || it.reason ? (
+                  <Button
+                    key={`src-${k}`}
+                    plain
+                    label={srcOpen ? '▾ Sources' : '▸ Sources'}
+                    onPress={() => change(u => ({ ...u, open: toggle(u.open, `src-${k}`) }))}
+                  />
                 ) : null}
+                {gmail(it, k)}
               </Box>
-            ) : null}
-            <Box key={`p-dec-${k}`} flexDirection="row" gap={1} alignItems="stretch" flexWrap="wrap">
-              <Box flexDirection="column" flexGrow={1} flexShrink={1} borderStyle="round" borderColor={conf.color} paddingX={1}>
-                <Text bold color={conf.color}>
-                  RECOMMENDED ACTION
-                </Text>
-                <Text bold wrap="wrap">
-                  {it.rec || '(none given)'}
-                </Text>
-                {status(k)}
-              </Box>
-              <Box flexDirection="column" width={30} flexShrink={0} borderStyle="round" borderColor={conf.color} paddingX={1}>
-                <Text bold color={conf.color}>
-                  CONFIDENCE
-                </Text>
-                {badge(`d-conf2-${k}`, conf.word.toUpperCase(), conf.color)}
-                {it.why && it.conf !== 'H' ? (
-                  <Text dimColor wrap="wrap">
-                    {it.conf === 'L' ? 'KB gap' : 'Not High because'}: {it.why}
-                  </Text>
-                ) : it.conf === 'H' ? (
-                  <Text dimColor wrap="wrap">
-                    A stable rule names this, and the checks agree.
-                  </Text>
-                ) : null}
-              </Box>
+              {srcOpen ? (
+                <Box flexDirection="column">
+                  {it.reason ? <Text dimColor wrap="wrap">{`Reason: ${it.reason}`}</Text> : null}
+                  {it.why ? <Text dimColor wrap="wrap">{`${it.conf === 'L' ? 'KB gap' : 'Not High'}: ${it.why}`}</Text> : null}
+                  {it.grounds ? <Text dimColor wrap="wrap">{`Grounds: ${it.grounds}`}</Text> : null}
+                </Box>
+              ) : null}
             </Box>
-            {it.detail || it.extra ? (
-              <Box key={`p-what-${k}`} flexDirection="column" borderStyle="round" borderDimColor paddingX={1}>
-                <Text bold>WHAT WE RECOMMEND, IN DETAIL</Text>
-                {it.detail ? <Text wrap="wrap">{it.detail}</Text> : null}
-                {it.extra ? <Text wrap="wrap">{it.extra}</Text> : null}
-              </Box>
-            ) : null}
-            {it.reason || it.grounds ? (
-              <Box key={`p-why-${k}`} flexDirection="column" borderStyle="round" borderDimColor paddingX={1}>
-                <Text bold>WHY</Text>
-                {it.reason ? <Text wrap="wrap">{it.reason}</Text> : null}
-                {it.grounds ? (
-                  <Text dimColor wrap="wrap">
-                    Grounds: {it.grounds}
+            {reply ? replyBox(it, reply) : null}
+            {legacy ? (
+              <Box key={`p-draft-${k}`} flexDirection="column">
+                {draft(k, String(it.n), legacy, 0)}
+                {gmailDrafts.length > 1 ? (
+                  <Text color="warning" wrap="wrap">
+                    {`${gmailDrafts.length - 1} older draft${gmailDrafts.length > 2 ? 's' : ''} in this thread in Gmail, not shown. Only the one above can be sent from here.`}
                   </Text>
                 ) : null}
               </Box>
-            ) : null}
-            {it.send && canAct ? (
-              <Text color="suggestion" wrap="wrap">
-                Recommended: send the draft below. Edit it there if you like, then send it.
+            ) : reply && gmailDrafts.length > 0 ? (
+              <Text dimColor wrap="wrap">
+                {`${gmailDrafts.length} old Gmail draft${gmailDrafts.length > 1 ? 's' : ''} in this thread ${gmailDrafts.length > 1 ? 'are' : 'is'} not used.`}
               </Text>
             ) : null}
-            {actions(k, it, { approve: true, sendDraft: it.send === true, inline: true })}
             {canAct ? (
               <Input
                 key={`fbi-${k}`}
-                label="Feedback or instructions for this email (goes to Claude with your decisions)"
-                placeholder="e.g. ask for a date instead; or: this supplier always gets a nudge after 2 days"
+                label="Note to Claude"
+                placeholder="e.g. ask for a date instead"
                 value={ui.notes[k] ?? ''}
-                rows={2}
-                submitLabel="Save feedback"
+                rows={1}
+                submitLabel="Save note"
                 onInput={value => change(u => ({ ...u, notes: { ...u.notes, [k]: value } }))}
                 onSubmit={value => change(u => ({ ...u, notes: { ...u.notes, [k]: value } }))}
               />
             ) : null}
-            {!it.hr && (it.drafts ?? []).length > 0 ? (
-              <Box key={`p-draft-${k}`} flexDirection="column">
-                <Text bold>DRAFT REPLY</Text>
-                {(it.drafts ?? []).map((d, i) => draft(k, String(it.n), d, i))}
-              </Box>
-            ) : null}
-            <Box flexDirection="column" borderStyle="single" borderDimColor paddingX={1}>
-              <Text bold>
-                THREAD
-                {it.messages?.length ? ` · ${it.messages.length} message${it.messages.length === 1 ? '' : 's'}` : ''}
+            {it.last_by ? (
+              <Text key={`last-${k}`} dimColor wrap="wrap">
+            {it.last_by === 'me'
+              ? `You wrote last${it.last_at ? ` (${it.last_at})` : ''}: nothing new from them since.`
+              : `They wrote last${it.last_at ? ` (${it.last_at})` : ''}.`}
               </Text>
-              {it.last_by === 'me' ? (
-                <Text key={`last-${k}`} color="warning" wrap="wrap">
-                  You wrote last{it.last_at ? ` (${it.last_at})` : ''}: nothing new from them since.
-                </Text>
-              ) : it.last_by === 'them' ? (
-                <Text key={`last-${k}`} dimColor wrap="wrap">
-                  They wrote last{it.last_at ? ` (${it.last_at})` : ''}.
-                </Text>
-              ) : null}
-              {content(k, String(it.n), it, false)}
-            </Box>
+            ) : null}
+            {it.hr ? (
+              <Text dimColor>HR matter: the content is not shown here. Open it in Gmail.</Text>
+            ) : newest ? (
+              <Box flexDirection="column">
+                <Text bold>{it.subject ? `Thread · ${it.subject}` : 'Thread'}</Text>
+                {message(newest, 0, true)}
+                {earlierCount > 0 ? (
+                  <Button
+                    key={`thr-${k}`}
+                    plain
+                    label={olderOpen ? `▾ Hide ${earlierCount} earlier` : `▸ ${earlierCount} earlier message${earlierCount === 1 ? '' : 's'}`}
+                    onPress={() => change(u => ({ ...u, open: toggle(u.open, `thr-${k}`) }))}
+                  />
+                ) : null}
+                {olderOpen ? older.map((m, i) => message(m, i + 1)) : null}
+                {olderOpen && (it.earlier ?? 0) > 0 ? <Text dimColor>{`${it.earlier} more are in Gmail.`}</Text> : null}
+              </Box>
+            ) : !it.thread?.startsWith('tf:') ? (
+              <Text dimColor>No messages read for this row.</Text>
+            ) : null}
           </Box>
         )
       }

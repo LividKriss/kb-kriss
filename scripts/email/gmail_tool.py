@@ -25,6 +25,17 @@
                                                   files from the message, --attach adds local files. Not sent.
                                                   Refused when <msg_id> is not the latest message in its
                                                   thread (lists the newer ones; --allow-older overrides).
+    gmail_tool.py send-reply <msg_id> <body-file> [--seen MSG_ID] [--all] [--keep NAME ...] [--attach FILE ...] [--own-draft]
+                         [--lang no|en]
+                                                  send a reply Kriss approved on the Desk: his text (greeting to
+                                                  sign-off) + the reviewed AI disclaimer if missing, as a reply to
+                                                  <msg_id>; refused (exit 6) when the thread has mail newer than
+                                                  --seen (the newest message the Desk showed; default <msg_id>);
+                                                  then sent through send-draft and its other checks (stop switch,
+                                                  disclaimer, stray images); a refused send deletes the draft it
+                                                  made. No Gmail draft exists before this. --own-draft (send
+                                                  policy `draft`: Kriss sends that class himself): no disclaimer,
+                                                  the reply is left as his Gmail draft, nothing is sent.
     gmail_tool.py forward-draft <msg_id> <body-file> --to ADDR ... [--only NAME ...] [--attach FILE ...]
                                                   draft a forward to anyone with all attachments (or only the
                                                   named ones) plus local files. Not sent.
@@ -593,22 +604,30 @@ def newer_in_thread(svc, thread_id: str, since_ms: int, skip_ids=()) -> list:
     return out
 
 
-def cmd_reply_draft(svc, args):
-    """Draft a reply in the thread (never sent here): note + signature above the quoted message."""
-    msg = svc.users().messages().get(userId="me", id=args.msg_id).execute()
-    newer = newer_in_thread(svc, msg["threadId"], int(msg["internalDate"]), skip_ids={msg["id"]})
-    if newer and not args.allow_older:
-        sys.exit(f"Refusing: {args.msg_id} is not the latest message in its thread; read these first "
-                 f"(reply to the latest, or pass --allow-older):\n  " + "\n  ".join(newer))
-    h = headers(msg)
-    me = my_address(svc)
+def reply_recipients(h: dict, me: str, everyone: bool):
+    """Who a reply to a message with headers `h` goes to: (to, cc) as (name, address) lists.
+    Kriss's own message → its To; anyone else's → Reply-To, else From. With `everyone`, the rest of To
+    and Cc go on cc. Shared by reply-draft, send-reply and the Desk file (brief_pane.py)."""
     sent_by_me = me in {a.lower() for _, a in getaddresses([h.get("from", "")])}
     primary = h.get("to", "") if sent_by_me else (h.get("reply-to") or h.get("from", ""))
     to = [(n, a) for n, a in getaddresses([primary]) if a and a.lower() != me]
     cc = [(n, a) for n, a in addresses(h.get("to", ""), h.get("cc", ""))
-          if a.lower() != me and a.lower() not in {x.lower() for _, x in to}] if args.all else []
+          if a.lower() != me and a.lower() not in {x.lower() for _, x in to}] if everyone else []
+    return to, cc
+
+
+def build_reply(svc, msg_id: str, body_file: str, everyone: bool, keep, attach, allow_older: bool):
+    """The reply message to `msg_id` (not saved): note + signature above the quoted message."""
+    msg = svc.users().messages().get(userId="me", id=msg_id).execute()
+    newer = newer_in_thread(svc, msg["threadId"], int(msg["internalDate"]), skip_ids={msg["id"]})
+    if newer and not allow_older:
+        sys.exit(f"Refusing: {msg_id} is not the latest message in its thread; read these first "
+                 f"(reply to the latest, or pass --allow-older):\n  " + "\n  ".join(newer))
+    h = headers(msg)
+    me = my_address(svc)
+    to, cc = reply_recipients(h, me, everyone)
     if not to:
-        sys.exit(f"No recipient found on {args.msg_id}")
+        sys.exit(f"No recipient found on {msg_id}")
     subject = h.get("subject", "")
     m = EmailMessage()
     m["To"] = ", ".join(f"{n} <{a}>" if n else a for n, a in to)
@@ -619,19 +638,102 @@ def cmd_reply_draft(svc, args):
         m["In-Reply-To"] = h["message-id"]
         m["References"] = (h.get("references", "") + " " + h["message-id"]).strip()
     when, who = h.get("date", ""), h.get("from", "")
-    orig_text = body_text(svc, args.msg_id, msg, "text/plain")
-    orig_html = body_text(svc, args.msg_id, msg, "text/html") or f"<pre>{html.escape(orig_text)}</pre>"
-    top_text = "" if args.body_file.lower().endswith(".html") else Path(args.body_file).read_text().rstrip()
+    orig_text = body_text(svc, msg_id, msg, "text/plain")
+    orig_html = body_text(svc, msg_id, msg, "text/html") or f"<pre>{html.escape(orig_text)}</pre>"
+    top_text = "" if body_file.lower().endswith(".html") else Path(body_file).read_text().rstrip()
     m.set_content((top_text + "\n\n" if top_text else "") + f"On {when}, {who} wrote:\n" +
                   "".join("> " + line + "\n" for line in orig_text.splitlines()))
     orig_html = strip_cid_images(orig_html)
-    m.add_alternative(note_html(args.body_file) + signature(svc) +
+    m.add_alternative(note_html(body_file) + signature(svc) +
                       f'<br><div>On {html.escape(when)}, {html.escape(who)} wrote:<br></div>'
                       f'<blockquote style="margin:0 0 0 .8ex;border-left:1px solid #ccc;padding-left:1ex">'
                       f"{orig_html}</blockquote>", subtype="html")
-    add_original_files(svc, m, msg, args.keep, default_all=False)
-    add_local_files(m, args.attach)
-    save_draft(svc, m, msg["threadId"], dry_mode(args), "reply")
+    add_original_files(svc, m, msg, keep, default_all=False)
+    add_local_files(m, attach)
+    return m, msg["threadId"]
+
+
+def cmd_reply_draft(svc, args):
+    """Draft a reply in the thread (never sent here): note + signature above the quoted message."""
+    m, thread_id = build_reply(svc, args.msg_id, args.body_file, args.all, args.keep, args.attach, args.allow_older)
+    save_draft(svc, m, thread_id, dry_mode(args), "reply")
+
+
+# kb/email/signature.md rule 2, the reviewed wording: Kriss approved this email before it went out.
+REVIEWED = {
+    "no": "Denne e-posten ble skrevet og sendt av Kristoffer sin AI-assistent etter hans gjennomgang.",
+    "en": "This message was prepared and sent by Kristoffer's AI assistant after his review.",
+}
+NORWEGIAN = re.compile(r"\b(hei|takk|vennlig hilsen|mvh|og|ikke|vi|jeg|dere|med|for|på|er)\b", re.I)
+
+
+def reply_language(text: str) -> str:
+    """'no' when the text reads Norwegian (a few common words, or æ/ø/å), else 'en'."""
+    hits = len(NORWEGIAN.findall(text)) + 2 * len(re.findall(r"[æøåÆØÅ]", text))
+    return "no" if hits >= 3 else "en"
+
+
+def cmd_send_reply(svc, args):
+    """Send a reply Kriss approved on the Desk (Kriss, 2026-12-08: drafts stay in the Desk until Send).
+    The body file holds his approved text (greeting to sign-off). Adds the reviewed AI disclaimer when
+    the text has none, makes the Gmail draft as a reply to <msg_id> (refused unless it is the thread's
+    newest message), then sends it through send-draft and all its checks. If a check refuses, the draft
+    just made is deleted again, so nothing is left behind in Gmail."""
+    if os.environ.get("KB_AGENT_UNATTENDED") == "1":
+        sys.exit("Refusing: send-reply is never used by an unattended run (kb/email/send-policy.md)")
+    if not args.own_draft and kill_switch_on(svc):
+        print(f"STOP: a {KILL_SWITCH} draft exists (kb/email/send-policy.md), nothing sent")
+        sys.exit(5)
+    text = Path(args.body_file).read_text().rstrip()
+    if not text.strip():
+        sys.exit("Refusing: the reply text is empty")
+    if re.search(r"\[KRISS", text, re.I):
+        sys.exit("Refusing: the reply still has an open [KRISS: …] point; Kriss fills it in on the Desk first")
+    if args.own_draft:
+        if any(k in text for k in DISCLAIMER_KEYS):
+            sys.exit("Refusing: a draft Kriss sends himself carries no AI disclaimer (kb/email/signature.md)")
+    elif not any(k in text for k in DISCLAIMER_KEYS):
+        text += "\n\n" + REVIEWED[args.lang or reply_language(text)]
+    body = Path(args.body_file).with_suffix(".send.txt")
+    body.write_text(text + "\n")
+    # Newer-mail guard: nothing may have arrived after the newest message Kriss saw on the Desk (--seen,
+    # default <msg_id>). Messages between <msg_id> and --seen (a notification after the mail answered)
+    # were on the Desk when he approved, so they do not stop the send.
+    msg = svc.users().messages().get(userId="me", id=args.msg_id, format="minimal").execute()
+    seen_id = args.seen or args.msg_id
+    seen = msg if seen_id == args.msg_id else svc.users().messages().get(userId="me", id=seen_id, format="minimal").execute()
+    if seen["threadId"] != msg["threadId"]:
+        sys.exit(f"Refusing: {seen_id} is not in the thread of {args.msg_id}")
+    newer = newer_in_thread(svc, msg["threadId"], int(seen["internalDate"]), skip_ids={seen["id"]})
+    if newer:
+        print("Refusing: the thread has mail newer than what the Desk showed; read it and check the reply "
+              "still fits:\n  " + "\n  ".join(newer))
+        sys.exit(6)
+    m, thread_id = build_reply(svc, args.msg_id, str(body), args.all, args.keep, args.attach, True)
+    if dry_mode(args):
+        files = [p.get_filename() for p in m.iter_attachments()]
+        print(f"DRY would {'draft (for Kriss to send)' if args.own_draft else 'send'} a reply to {m['To']}" + (f" cc {m['Cc']}" if m["Cc"] else "") +
+              f": {m['Subject']} | attachments: {', '.join(files) or 'none'}\n--- text ---\n{text}")
+        return
+    raw = base64.urlsafe_b64encode(m.as_bytes()).decode()
+    d = svc.users().drafts().create(userId="me", body={"message": {"raw": raw, "threadId": thread_id}}).execute()
+    if args.own_draft:
+        # The send policy has Kriss send this class himself: leave it as his draft, nothing sent.
+        print(f"drafted {d['id']} in Gmail for Kriss to send himself; nothing sent")
+        return
+    print(f"drafted {d['id']} (to send now)")
+    send_args = argparse.Namespace(draft_id=d["id"], dry=False, keep_open=args.keep_open, ignore_newer=True,
+                                   waiting=args.waiting, no_waiting=args.no_waiting)
+    try:
+        cmd_send_draft(svc, send_args)
+    except BaseException as stop:  # a refusal (SystemExit) or an API error: never leave the draft behind
+        if not (isinstance(stop, SystemExit) and stop.code in (None, 0)):
+            try:
+                svc.users().drafts().delete(userId="me", id=d["id"]).execute()
+                print(f"not sent; the draft {d['id']} was deleted again, nothing is left in Gmail")
+            except Exception as e:  # noqa: BLE001
+                print(f"not sent; WARNING: could not delete the draft {d['id']} ({e}): delete it by hand")
+        raise
 
 
 def cmd_forward_draft(svc, args):
@@ -1147,6 +1249,14 @@ def main():
     p.add_argument("--all", action="store_true"); p.add_argument("--attach", nargs="+", metavar="FILE")
     p.add_argument("--keep", nargs="+", metavar="NAME"); p.add_argument("--dry", action="store_true")
     p.add_argument("--allow-older", action="store_true")
+    p = sub.add_parser("send-reply"); p.add_argument("msg_id"); p.add_argument("body_file")
+    p.add_argument("--all", action="store_true"); p.add_argument("--attach", nargs="+", metavar="FILE")
+    p.add_argument("--keep", nargs="+", metavar="NAME"); p.add_argument("--lang", choices=("no", "en"))
+    p.add_argument("--seen", metavar="MSG_ID")
+    p.add_argument("--own-draft", action="store_true", help="make Kriss's Gmail draft (send policy: draft), never send")
+    p.add_argument("--keep-open", action="store_true"); p.add_argument("--dry", action="store_true")
+    g = p.add_mutually_exclusive_group()
+    g.add_argument("--waiting", action="store_true"); g.add_argument("--no-waiting", action="store_true")
     p = sub.add_parser("forward-draft"); p.add_argument("msg_id"); p.add_argument("body_file")
     p.add_argument("--to", nargs="+", required=True); p.add_argument("--only", nargs="+", metavar="NAME")
     p.add_argument("--attach", nargs="+", metavar="FILE"); p.add_argument("--dry", action="store_true")
@@ -1174,7 +1284,7 @@ def main():
     {"list": cmd_list, "attachments": cmd_attachments, "pdfs": cmd_attachments, "text": cmd_text,
      "fetch": cmd_fetch, "forward": cmd_forward, "label": cmd_label, "archive": cmd_archive, "draft": cmd_draft,
      "drafts": cmd_drafts, "delete-draft": cmd_delete_draft, "housekeep": cmd_housekeep,
-     "reply-draft": cmd_reply_draft, "forward-draft": cmd_forward_draft, "send-draft": cmd_send_draft,
+     "reply-draft": cmd_reply_draft, "send-reply": cmd_send_reply, "forward-draft": cmd_forward_draft, "send-draft": cmd_send_draft,
      "clean-draft": cmd_clean_draft, "done": cmd_done, "inbox-cleanup": cmd_inbox_cleanup}[args.cmd](svc, args)
 
 

@@ -27,7 +27,7 @@ Every email the assistant writes for Kriss: emails it sends, replies to or forwa
    **Never as normal text** (Kriss, 2026-11-12): the disclaimer is always the small grey HTML paragraph, never part of the normal body formatting. A draft the assistant will send must have an HTML body with that styled paragraph, not a plain-text-only body. `gmail_tool.py` styles a disclaimer paragraph in a plain-text note automatically (reply-draft, forward-draft, forward). Before sending, check that the disclaimer renders small and grey.
    **Drafts:** a Gmail draft that Kriss will send himself (`draft` level) carries no disclaimer. A draft the assistant will send after his approval gets the reviewed disclaimer before it is sent.
    Exception: voucher forwards to PowerOffice system addresses (`@faktura.poweroffice.net`) need none.
-   Enforced in Claude Code by `scripts/email/gmail_tool.py send-draft`, which refuses a draft without one of these texts; the Gmail connector's send, reply and forward are blocked in kb-kriss (`.claude/settings.json`). In Cowork, by the `email-disclaimer-guard` plugin.
+   Enforced in Claude Code by `scripts/email/gmail_tool.py send-draft`, which refuses a draft without one of these texts, and `send-reply` (Desk replies), which adds the reviewed text when it is missing; the Gmail connector's send, reply and forward are blocked in kb-kriss (`.claude/settings.json`). In Cowork, by the `email-disclaimer-guard` plugin.
 3. Then Kriss's existing Gmail signature, unchanged.
 4. Replies keep the thread's quoted history.
 5. When sending through the Gmail integration, set `includeSignature: true` so the Gmail signature is appended (after the disclaimer, where there is one).
