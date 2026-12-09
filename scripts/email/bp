@@ -1,3 +1,0 @@
-#!/bin/sh
-# Short form of brief_pane.py with the venv python (the Email brief pane's data file).
-exec "$HOME/Library/Application Support/kb-kriss/venv/bin/python" "$(dirname "$0")/brief_pane.py" "$@"

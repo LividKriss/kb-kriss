@@ -1,6 +1,6 @@
 # Afternoon sweep — instructions for the Claude Code scheduled task (part D)
 
-> **Retired 2026-12-08 (Kriss): no brief chat any more.** The Desk build (`docs/desk-build-run.md`) prepares, and Kriss acts in a Desk session (`docs/desk-session.md`). Switched over the same day: this file stays only as the reference for the mechanics those two cite.
+> **Retired 2026-12-08 (Kriss).** The morning brief (`docs/brief-run.md`, weekdays 07:30) is the daily chat (back from 2026-12-09, after one day of the Desk). This file stays only for reference.
 
 The scheduled task's prompt only says: *"Follow docs/afternoon-run.md in /Users/kristoffer/kb-kriss."* Runs weekdays 16:00 on Kriss's MacBook Air, after the 15:47 cloud sort run (`docs/routine.md` A1). The rules are in `kb/email/daily-run.md` (part D) and the docs it links. Setup, tools and sending mechanics are the same as in `docs/brief-run.md`, sections 0 and 2 step 5. Replaced the 12:00 midday sweep on 2026-11-26 (Kriss: every day should end at inbox zero).
 

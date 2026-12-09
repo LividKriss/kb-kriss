@@ -27,10 +27,10 @@
                                                   thread (lists the newer ones; --allow-older overrides).
     gmail_tool.py send-reply <msg_id> <body-file> [--seen MSG_ID] [--all] [--keep NAME ...] [--attach FILE ...] [--own-draft]
                          [--lang no|en]
-                                                  send a reply Kriss approved on the Desk: his text (greeting to
+                                                  send a reply Kriss approved in the chat: his text (greeting to
                                                   sign-off) + the reviewed AI disclaimer if missing, as a reply to
                                                   <msg_id>; refused (exit 6) when the thread has mail newer than
-                                                  --seen (the newest message the Desk showed; default <msg_id>);
+                                                  --seen (the newest message the brief showed; default <msg_id>);
                                                   then sent through send-draft and its other checks (stop switch,
                                                   disclaimer, stray images); a refused send deletes the draft it
                                                   made. No Gmail draft exists before this. --own-draft (send
@@ -138,7 +138,7 @@ OPEN_LABELS = {"AI/Urgent", "AI/Reply", "AI/Action", "AI/Payments", "AI/HR", "AI
 WORK_LABELS = {"AI/Task", "AI/Invoice", "AI/Docs"}
 WAITING = "AI/Waiting"
 # Inbox zero with tasks kept apart (kb/desk/tasks.md; Kriss, 2026-12-07): work under these labels may leave
-# the inbox once the thread has an open task in data/tasks.jsonl, because the Desk then shows it. Without
+# the inbox once the thread has an open task in data/tasks.jsonl, because the task list then holds it. Without
 # one it stays, as before, so a task that failed to be written never loses the thread. The label stays on
 # the archived thread as a marker; Urgent and Reply always stay in the inbox.
 TASKABLE = {"AI/Action", "AI/Invoice", "AI/Payments", "AI/Task", "AI/Docs", "AI/Docs-read"}
@@ -607,7 +607,7 @@ def newer_in_thread(svc, thread_id: str, since_ms: int, skip_ids=()) -> list:
 def reply_recipients(h: dict, me: str, everyone: bool):
     """Who a reply to a message with headers `h` goes to: (to, cc) as (name, address) lists.
     Kriss's own message → its To; anyone else's → Reply-To, else From. With `everyone`, the rest of To
-    and Cc go on cc. Shared by reply-draft, send-reply and the Desk file (brief_pane.py)."""
+    and Cc go on cc. Shared by reply-draft and send-reply."""
     sent_by_me = me in {a.lower() for _, a in getaddresses([h.get("from", "")])}
     primary = h.get("to", "") if sent_by_me else (h.get("reply-to") or h.get("from", ""))
     to = [(n, a) for n, a in getaddresses([primary]) if a and a.lower() != me]
@@ -674,7 +674,7 @@ def reply_language(text: str) -> str:
 
 
 def cmd_send_reply(svc, args):
-    """Send a reply Kriss approved on the Desk (Kriss, 2026-12-08: drafts stay in the Desk until Send).
+    """Send a reply Kriss approved in the chat (Kriss, 2026-12-08/09: no Gmail draft until he says send).
     The body file holds his approved text (greeting to sign-off). Adds the reviewed AI disclaimer when
     the text has none, makes the Gmail draft as a reply to <msg_id> (refused unless it is the thread's
     newest message), then sends it through send-draft and all its checks. If a check refuses, the draft
@@ -688,7 +688,7 @@ def cmd_send_reply(svc, args):
     if not text.strip():
         sys.exit("Refusing: the reply text is empty")
     if re.search(r"\[KRISS", text, re.I):
-        sys.exit("Refusing: the reply still has an open [KRISS: …] point; Kriss fills it in on the Desk first")
+        sys.exit("Refusing: the reply still has an open [KRISS: …] point; Kriss fills it in first")
     if args.own_draft:
         if any(k in text for k in DISCLAIMER_KEYS):
             sys.exit("Refusing: a draft Kriss sends himself carries no AI disclaimer (kb/email/signature.md)")
@@ -696,9 +696,9 @@ def cmd_send_reply(svc, args):
         text += "\n\n" + REVIEWED[args.lang or reply_language(text)]
     body = Path(args.body_file).with_suffix(".send.txt")
     body.write_text(text + "\n")
-    # Newer-mail guard: nothing may have arrived after the newest message Kriss saw on the Desk (--seen,
+    # Newer-mail guard: nothing may have arrived after the newest message Kriss saw in the brief (--seen,
     # default <msg_id>). Messages between <msg_id> and --seen (a notification after the mail answered)
-    # were on the Desk when he approved, so they do not stop the send.
+    # were in the brief when he approved, so they do not stop the send.
     msg = svc.users().messages().get(userId="me", id=args.msg_id, format="minimal").execute()
     seen_id = args.seen or args.msg_id
     seen = msg if seen_id == args.msg_id else svc.users().messages().get(userId="me", id=seen_id, format="minimal").execute()
@@ -706,7 +706,7 @@ def cmd_send_reply(svc, args):
         sys.exit(f"Refusing: {seen_id} is not in the thread of {args.msg_id}")
     newer = newer_in_thread(svc, msg["threadId"], int(seen["internalDate"]), skip_ids={seen["id"]})
     if newer:
-        print("Refusing: the thread has mail newer than what the Desk showed; read it and check the reply "
+        print("Refusing: the thread has mail newer than what the brief showed; read it and check the reply "
               "still fits:\n  " + "\n  ".join(newer))
         sys.exit(6)
     m, thread_id = build_reply(svc, args.msg_id, str(body), args.all, args.keep, args.attach, True)
@@ -1110,7 +1110,7 @@ def cmd_inbox_cleanup(svc, args):
         elif tid in tasked and int(last["internalDate"]) > tasked[tid]:
             print(f"KEEP {tid}: new mail since its task (the sort updates the task first)")
         elif tid in tasked and cls and cls <= TASKABLE | {"AI/FYI", "AI/Noise", WAITING, "AI/HR"}:
-            res = archive_thread(svc, tid, dry)  # D. its work is a task on the Desk now
+            res = archive_thread(svc, tid, dry)  # D. its work is a task in the task list now
             if "archive" in res and "KEEP" not in res and "already" not in res:
                 counts["D"] += 1; print(res + " (open task)")
     print(f"inbox-cleanup: {len(tids)} inbox threads; closed after Kriss's reply {counts['A']}, "
