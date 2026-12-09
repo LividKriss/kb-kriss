@@ -12,7 +12,7 @@ Change history: [log.md](log.md).
 ## Sections
 
 - [areas](areas/) — Kriss's ongoing responsibilities and projects.
-- [desk](desk/) — Kriss's Desk — his tasks and deadlines, how the calendar is used, and the dashboard that shows what to do today and this week (added with Kriss's approval, 2026-12-07).
+- [desk](desk/) — Kriss's task list — his tasks and deadlines — and how the calendar is used (added with Kriss's approval, 2026-12-07; the Desk dashboard retired 2026-12-09).
 - [email](email/) — Email assistant rules and processes — triage, labels, actions, send policy, signature, daily run.
 - [notes](notes/) — Things to remember (Note) and decisions with their reasoning (Decision).
 - [people](people/) — One note per contact — who they are, relationship, how Kriss communicates with them, history, open threads.

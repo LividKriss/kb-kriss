@@ -11,15 +11,10 @@
       "Bash(scripts/email/gt pdfs:*)",
       "Bash(scripts/email/gt text:*)",
       "Bash(scripts/email/bs:*)",
-      "Bash(scripts/email/bp write:*)",
       "Bash(python3 scripts/email/ledger.py:*)",
       "Bash(python3 ../livid-kb/tools/kb_find.py:*)",
       "Bash(python3 tools/build_index.py)",
-      "Bash(python3 tools/validate.py)",
-      "Bash(scripts/email/bp refresh)",
-      "Bash(scripts/email/bp show)",
-      "Bash(scripts/email/bp check:*)",
-      "Bash(scripts/email/bp changed:*)"
+      "Bash(python3 tools/validate.py)"
     ],
     "deny": [
       "mcp__5113e553-a591-4d57-b711-536cec56db5e__send_message",
