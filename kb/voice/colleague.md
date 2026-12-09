@@ -18,10 +18,12 @@ Based on 40 internal messages, 2025-10 to 2026-10. The source file had 55 usable
 # Language
 - Norwegian in 39 of 40 internal messages. English only to a colleague who doesn't speak Norwegian (1 message, opening "Hey,").
 - He leaves English business and system terms in Norwegian sentences: "draft", "active", "stock / samples", "rejecte", "as is", "feedback", "pending".
+- Production terms stay in English too: "styles" (not "stiler"), PPS, batch, bulk, SMS. A style already named is "denne" or "den", not "stilen" (Kriss, 2026-12-09).
 - He uses everyday abbreviations: "evt", "mtp", "ifbm", "pga", "ca.".
 
 # Formality and length
 - Median about 23 words. 21 of 40 are under 25 words. One-liners are normal: "Fikser", "Tror dette er fikset nå", "Sendte til deg nå", "vedlagt", "Her er bestselgerlistene".
+- No restating: once a point is clear, end the sentence there rather than adding a clause that repeats it (Kriss, 2026-12-09).
 - He writes more only for:
   - the weekly report ("Kort oppsummert:", then `*` bullets with figures, then a short paragraph on what to watch);
   - process changes for the stores (bullets);
@@ -105,3 +107,11 @@ Asking the team for input on a supplier claim, Norwegian:
 
 Quick one-line reply, Norwegian:
 > Er de draft i <Company>? Stock syncer ikke før de er active
+
+Draft vs sent, status reply to a designer, Norwegian (Kriss edited the assistant's draft, 2026-12-09, thread 1a25b34cd46b2320). He cut the clause that repeated the point ("…, og ingenting er levert ennå"), wrote "Denne" instead of "Stilen", and kept the English trade term ("styles" for "stiler"):
+> Asta Japan Black Dusk er FW26, ikke SS27. Den står på MO-0013 med 130 stk
+>
+> Denne gikk gjennom tre runder PPS før den ble godkjent for produksjon 19.10. […]
+>
+> Lisama har tidligere levert styles veldig sent når de ikke har fått en offisiell kansellering, så vi regner med at den fortsatt er på vei.
+

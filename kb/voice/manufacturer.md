@@ -30,6 +30,7 @@ Based on 60 messages, 2025-11 to 2026-10. Most go to garment factories in Portug
   - pricing or capacity negotiation;
   - escalations about delays.
   These use `*` bullets for steps or features and short paragraphs otherwise.
+- The ask stands on its own: no extra supporting facts he did not ask for (e.g. "our records show the fabric is in-house"). Applies to factory mail; internal mail may carry a useful aside (Kriss, 2026-12-09).
 - Asks are explicit and usually end in a request to confirm:
   - "Please confirm, and we will prepare …"
   - "Could you please confirm your estimated …"
@@ -115,3 +116,13 @@ Escalating a late delivery, English:
 > We can go back and forth with looking at what happened, at this stage I don't think this is important. At this point I am asking you for the sake of our long business relationship to study in whatever way you can how we can get this delivery improved, and what is possible.
 >
 > I am looking forward to your response
+
+Draft vs sent, asking for a style's place in the plan, English (Kriss edited the assistant's draft, 2026-12-09, thread 1a25b44cdb0fd23d). He removed the extra supporting line the assistant had added ("According to our records the fabric and trims are in-house at Lisama.") and kept the ask on its own:
+> We are unsure what the situation is with <Style> from our FW26 order (<MO>, <qty> pcs, fabric <item>).
+>
+> The style went through three rounds of PPS and was approved for production on <date> (<SR ref>, comments in <CB ref>). Since then we have not seen it in any of your plans, neither the FW26 remainder plan nor the December and January lists, so it seems to have been caught between seasons.
+>
+> Could you please confirm where this style is in your planning now, and when we can expect it to be cut and delivered?
+>
+> Looking forward to hearing back.
+
