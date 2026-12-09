@@ -23,7 +23,7 @@ Kriss and Paulo work on season production (SS27 now, FW26 deliveries, FW27 sampl
 English. "Hello Paulo," / "Hope you are well.", signed "Best / Kristoffer" or with the signature block only. Direct and short. He chases with one-liners ("Did you see the above…"). He copies Christopher Stangeby, and usually Charlie Selvig and Jens Olav Dankertsen, on production matters.
 
 # History
-- 2026-12-08: Kriss confirmed all 27 corrected MO-SS27-08 prices from Paulo's grid (accepted in Threadflow, order now EUR 61,731), keeping Alpha 45.70 and Atohi 51.80 from the 10.11 offer. Reply with the re-priced MO PDF drafted in the thread for Kriss to send ([thread](https://mail.google.com/mail/u/0/#all/1a2510ae58837b92)).
+- 2026-12-08: Kriss confirmed all 27 corrected MO-SS27-08 prices from Paulo's grid (accepted in Threadflow, order now EUR 61,731), keeping Alpha 45.70 and Atohi 51.80 from the 10.11 offer. Reply with the re-priced MO PDF sent 2026-12-08 ([thread](https://mail.google.com/mail/u/0/#all/1a2510ae58837b92)).
 - 2026-12-07: Paulo wrote that MO-SS27-08 on the platform still shows incorrect prices, repeated his price grid and asked Kriss to issue a new order with the correct prices; Sandra Pontes, Américo Rocha (Mill-Tex) and Christopher in copy ([thread](https://mail.google.com/mail/u/0/#all/1a2510ae58837b92)).
 - 2026-11-23: Relayed Mill-Tex's report that the Richmond QR labels were short; Livid reordered at Nilörn, shipped 2026-12-03 ([thread](https://mail.google.com/mail/u/0/#all/1a209405576eb196)).
 - 2026-12-03: Kriss chased Mill-Tex (Sandra and Paulo) again for PPS ETDs and production dates; no answer yet ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49)).
@@ -58,7 +58,7 @@ English. "Hello Paulo," / "Hope you are well.", signed "Best / Kristoffer" or wi
 - 2026-02-25: Development of a new 220 g jersey started (from subject, 25 messages).
 
 # Open threads
-- MILL-TEX: order MO-SS27-08 with the correct prices — prices confirmed in Threadflow 2026-12-08; reply with the updated MO is a Gmail draft for Kriss to send ([thread](https://mail.google.com/mail/u/0/#all/1a2510ae58837b92))
+- MILL-TEX: order MO-SS27-08 with the correct prices — Kriss sent the reply with the updated MO-SS27-08 PDF 2026-12-08 11:27; Mill-Tex still owes the Batch 1 delivery date and ETDs for the open 1st PPS ([thread](https://mail.google.com/mail/u/0/#all/1a2510ae58837b92))
 - Miko quality claims, batches 00725 and 00778 — Lisama proposed wash changes; Livid owes a response ([thread](https://mail.google.com/mail/u/0/#all/1a17739e265580de))
 - SS27 pending matters Mill-Tex: price question closed (Kriss accepted the revised Atohi/Alpha prices 2026-11-18). Mill-Tex owes confirmation of batch 1 (35 colourways, 2,870 pcs, 11 Dec), a delivery date for the velour styles, and PPS ETDs ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49))
 

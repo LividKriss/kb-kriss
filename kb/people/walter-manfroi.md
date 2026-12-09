@@ -41,7 +41,7 @@ He is Livid's channel for buying Kuroki denim: KB77BK-LD (black), KA7731, KB77TT
 - 2026-03-12: PO-00013/PO-00014 reworked once 5,000m of KA7731 turned out to be available for the summer.
 
 # Open threads
-- PO-00140 / KA7731: Walter chased 2026-12-04 for an update; Kriss's questions of 10-22 (CIF price for KA7731, timeline of the shipment delay) and the take-over date for KA7731 are still open ([thread](https://mail.google.com/mail/u/0/#all/1a10bd3ee751b272))
+- PO-00140 / KA7731: Walter asked 2026-12-08 whether to book material (KB77BK 5,500 m regular/not coated; KA7731 another 5,000 m); waiting for Kriss's decision. Still open from 2026-10-22: KA7731 CIF price and the shipment delay timeline ([thread](https://mail.google.com/mail/u/0/#all/1a10bd3ee751b272))
 
 # Links
 - Organization: [Kuroki Co Ltd](kb://livid/organizations/suppliers/kuroki.md)
