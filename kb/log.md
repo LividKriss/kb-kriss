@@ -1,6 +1,7 @@
 # Change log
 
 ## 2026-12-09
+- **Update** `email/actions.md` (rule), `email/daily-run.md`, `email/brief.md`, `docs/brief-run.md`, `docs/routine.md`: replies Kriss asks for and High-confidence replies go into Gmail as one draft per thread so he can edit them there; placeholder, unsure or undecided drafts stay in the chat until settled; sending re-reads the Gmail draft. Replaces the 12-08 chat-only rule; the cloud run still makes no drafts. Source: Kriss standing instruction, chat 2026-12-09 evening.
 - **Creation** `email/email-links.md` (Rule, draft): every email, thread or email-sourced task shown to Kriss links to its Gmail thread, in any chat or run; `email/brief.md` now points to it for every part of the brief. Why: the 09.12 brief and open-items list carried no links. `scripts/email/ledger.py` thread-get/task-get now print a computed `link`. Source: Kriss, chat 2026-12-09 (standing instruction).
 - **Update** data: Texcon thread 1a25ab49c39ec5bb and task t-20261209-6cbf closed (agreement sent 09.12); decision Cervotessile paid-reply drafted. Source: CFO chat 2026-12-09.
 - **Update** data: task t-20261209-b7ec done (Lowell 43348786 posted 15956, matched 14341); Lowell threads 1a259cd523744f63 and 1a25a3175ef587d9 closed; 2 decisions (Lowell and Cervotessile posting). Source: CFO chat 2026-12-09.
