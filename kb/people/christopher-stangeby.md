@@ -59,6 +59,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - 2025-12-15: Looked for the supplier of the blue jeans repair patches (Oslo Digitaltrykk).
 
 # Open threads
+- Miko claims (KA7731): 2026-12-09 Kriss asked him to find unsold Miko from the batch with most claims (PO-00778 or PO-00725) and to count the claim garments in the office; some may be sent to Kuroki ([thread](https://mail.google.com/mail/u/0/#all/1a25ca2c1ca8e60b))
 - Lampo — Invoice Sampling (FW27): Christopher waits for Kriss's view on Q/01742, Q/01743 and the revised Q/01751 ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb))
 - Gorgias "A note to quality control" — how to create customer return labels now; Kriss/Arnt owe the answer (draft to support ready) ([thread](https://mail.google.com/mail/u/0/#all/1a1cf144aa900a5a))
 - Threadflow Fixes — Kriss's 11-18 status sent (see History). Still open: Eplehuset shirt needs SS27 prices; thread and belt loops from Lisama on hold; Inventory on the same shipment as samples waits for a Loom change; Threadflow2 planning session proposed to Kriss ([thread](https://mail.google.com/mail/u/0/#all/1a10bdb9fb8a4dd4))

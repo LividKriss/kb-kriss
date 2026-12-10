@@ -25,6 +25,7 @@ He is Kriss's main contact at Lisama for production planning and operations. He 
 - He copies Christopher Stangeby, Charlie Selvig and Jens Olav Dankertsen (Livid), plus Paulo Teixeira and Catarina Peixoto.
 
 # History
+- 2026-12-09: Kriss asked where Asta Japan Black Dusk (FW26, MO-0013, 130 pcs) is in Lisama's planning, and for a cut and delivery date; it is not in the FW26 remainder plan or the Dec/Jan lists ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
 - 2026-12-01: Closed, no mail since 2026-11-17: Lisama — Updated production plan
 - 2026-11-17: Lisama (Emanuel) accepted Livid's payment plan (weeks 49, 50, 53) in reply to Paulo, Kriss in cc. Warning: if a plan fails again, all work for Livid stops immediately.
 - 2026-11-17: Closed, no mail since 2026-10-19: Lisama — SS27 Production Plan
@@ -46,6 +47,7 @@ He is Kriss's main contact at Lisama for production planning and operations. He 
 - 2026-05-14: Lisama was invited to Livid's manufacturer portal.
 
 # Open threads
+- Asta Japan Black Dusk MO-0013: cut and delivery date asked 2026-12-09, awaiting answer ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
 - FW26 - remainder delivery plan — Kriss asked 2026-11-09 why Kery Dry Selvage and Tori Twisted Bean are missing from last week's packing list. Delfina corrected other packing errors on 11-10 but did not answer this ([thread](https://mail.google.com/mail/u/0/#all/1a0a3f4aac9d4085))
 - Miko quality claims, batches 00725 and 00778 — Lisama proposed wash changes; Livid owes a response ([thread](https://mail.google.com/mail/u/0/#all/1a17739e265580de))
 

@@ -23,6 +23,7 @@ Since 2024-02 (first thread in index). Regular, short exchanges around inbound d
 Norwegian, very short: "Hei," + one question about when a delivery arrives. Usually writes to the traffic desk (trafikk@cargolinea.no) with Henrik and Christopher Stangeby in to/cc.
 
 # History
+- 2026-12-09: Kriss replied to Minh Tran (Henrik cc): nine open invoices, NOK 59,202.60, paid by Fri 11.12; Minh thanked him ([thread](https://mail.google.com/mail/u/0/#all/1a1d551d28fc5db7))
 - 2026-12-07: Minh Tran (Cargo Linea) wrote on the outstanding-invoices thread asking for payment and saying 4 invoices must be stopped from going to collection; no reply from Kriss yet ([thread](https://mail.google.com/mail/u/0/#all/1a1d551d28fc5db7)).
 - 2026-11-30: Closed, no mail since 2026-11-16: Livid Jeans — utestående fakturaer
 - 2026-11-16: Henrik accepted the extension: the six invoices (NOK 37,461.43) are to be paid by end of November.

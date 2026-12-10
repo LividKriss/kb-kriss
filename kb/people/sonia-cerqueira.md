@@ -25,6 +25,7 @@ Kriss has worked with Sónia since at least 2025-11 (earliest listed thread 2025
 - Always copies Paulo Teixeira (Tex Challenge) and usually Christopher Stangeby. Charlie Selvig and Jens Olav Dankertsen are added on planning emails.
 
 # History
+- 2026-12-09: Sent 5 invoices FT2 7513-7517 for ready shirts; Kriss asked that they count as one shipment with Cargo Linea (else EUR 800+ extra); one invoice next time ([thread](https://mail.google.com/mail/u/0/#all/1a25aca5a833bdc9))
 - 2026-12-07: Closed, no mail since 2026-11-23: Afonso — SS27 production plan
 - 2026-11-17: Deliberate (SS27): fabric short at Afonso, so Kriss issued MO-SS27-16 replacing MO-SS27-07 (cancelled) with the reduced quantities; Afonso to report final quantities if the fabric yields extra pieces.
 - 2026-11-17: Closed, no mail since 2026-10-20: Livid: SS27 HYDRA
@@ -43,7 +44,7 @@ Kriss has worked with Sónia since at least 2025-11 (earliest listed thread 2025
 - 2026-03-13: Kriss asked that all fabric meterage be used up in production, with no leftover stock unless planned. He received an updated stock list.
 
 # Open threads
-- None.
+- Afonso invoices FT2 7513-7517: Cargo Linea must treat them as one shipment or invoices are redone; Livid owes the Portuguese address for 81 sorted shirts ([thread](https://mail.google.com/mail/u/0/#all/1a25aca5a833bdc9))
 
 # Links
 - Organization: [AFONSO – Produção de Vestuário, Lda.](kb://livid/organizations/manufacturers/afonso.md)

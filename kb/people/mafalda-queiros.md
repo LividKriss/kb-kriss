@@ -23,6 +23,7 @@ Kriss and Christopher Stangeby work with her on all label and trims orders. Chri
 English. He opens with "Hello Mafalda," and often adds "Hope you are well." He signs "Kristoffer", sometimes "Best / Kristoffer". His messages are short and direct, usually with Christopher in cc and sometimes Paulo Teixeira (Tex-Challenge). On portal issues he is patient and explains things step by step, and he invites feedback on the portal.
 
 # History
+- 2026-12-09: Kriss forwarded GT 2026/859 (77 'HEAVE REGULAR' labels 15x70 mm not on any label order) and asked who ordered them and whether labels leave Livid stock only with a portal label order; no answer yet ([thread](https://mail.google.com/mail/u/0/#all/1a251c47401caba5))
 - 2026-12-07: Told Christopher PO-00183 must change reference to S5177 (squares, not circles); Christopher created S5177 and a new order TRO-00021 ([thread](https://mail.google.com/mail/u/0/#all/1a23bc72dadd8e73)).
 - 2026-12-04: Closed, no mail since 2026-11-19: Label order TRO-00007 (Siluete) invoice
 - 2026-11-20: Closed, no mail since 2026-11-06: Label order TRO-00009 confirmed
@@ -41,7 +42,7 @@ English. He opens with "Hello Mafalda," and often adds "Hope you are well." He s
 - 2025-10-08: Kriss placed a stock order of about 42,000 labels. The new "Made in EU" label 117220 was sampled and approved on 2025-10-24.
 
 # Open threads
-- None.
+- GT 2026/859, 77 Heave labels without label order: asked 2026-12-09, waiting for Passamar ([thread](https://mail.google.com/mail/u/0/#all/1a251c47401caba5))
 
 # Links
 - Organization: [Passamar – Passamanarias Martins, Lda](kb://livid/organizations/suppliers/passamar.md)
