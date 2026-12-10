@@ -23,6 +23,7 @@ Restocks of core denim (Fuller, Miko, Barnes, Kai) plus shirts and tees. First t
 Norwegian, "Hei Eirik,", short. Attaches the order confirmation (OC) and says what can't be delivered and when it is expected. Copies Morten Solberg Anfinsen (Standard Agency) on restock OCs. Signs "Kristoffer"; Eirik calls him "Kris".
 
 # History
+- 2026-12-10: March-return check: SO-25860 billed in full, no credit found; receipt of the 13 Barnes Japan Fade not yet verified. Reply not sent ([thread](https://mail.google.com/mail/u/0/#all/1a23b0b5a9cac958)).
 - 2026-12-03: Eirik asked Kriss to research a March return for which Retro never received a credit note ([thread](https://mail.google.com/mail/u/0/#all/1a23b0b5a9cac958)).
 - 2026-08-10: Restock OC SO-28616 sent; Fuller/Miko Indigo Dusk delayed to mid/end September; Barnes Dawn 34/32 gathered from Livid stores, so three separate deliveries.
 - 2026-06-08: Restock OC SO-27169; Miko/Fuller Indigo Dusk low until early August; Barnes Bone was a seasonal wash and is discontinued.
@@ -34,7 +35,7 @@ Norwegian, "Hei Eirik,", short. Attaches the order confirmation (OC) and says wh
 - 2024-02-13: First threads, about Jone orders for end customers (subjects only).
 
 # Open threads
-- None.
+- 2026-12-03 March return credit note ([thread](https://mail.google.com/mail/u/0/#all/1a23b0b5a9cac958)): credit owed if received; reply pending.
 
 # Links
 - Organization: [Retro](kb://livid/organizations/customers/retro.md)

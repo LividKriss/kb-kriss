@@ -1,7 +1,9 @@
 # Change log
 
 ## 2026-12-10
+- **Update** Morning brief 2026-12-10 (attended, part 1): ok high done (4 threads archived, Stork and Mill-Tex entity tasks completed in Threadflow, Gustaf/Lisama/Loom-sync tasks closed); Finexa P1858107 forwarded to Jeans PowerOffice, Intrum already there, 2 finance tasks; Elektro reply as Kriss's own draft; Lampo supplier card filled (not saved) in PowerOffice Jeans; `people/eirik-johansen.md` updated; 12 decisions in the ledger.
 
+- **Update** Mac agent 08:56: 0 forwarded, 1 customs document filed (UPS, LJAS); Finexa collection notice (Livid Jeans AS) already forwarded by Kriss, labels fixed only.
 - **Update** 6 Person notes: moved 6 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 
 ## 2026-12-10
