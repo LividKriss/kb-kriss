@@ -60,7 +60,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - 2025-12-15: Looked for the supplier of the blue jeans repair patches (Oslo Digitaltrykk).
 
 # Open threads
-- We Nordic FW27 labels: Kriss owes his view on prices and sample costs; We Nordic waits for approval before sampling ([thread](https://mail.google.com/mail/u/0/#all/1a25f19549ea09bf))
+- We Nordic FW27 labels: 2026-12-10 reply drafted in Gmail (not sent): not cheaper than Passamar overall, asks Christopher to get Passamar prices on the same designs; We Nordic waits for approval before sampling ([thread](https://mail.google.com/mail/u/0/#all/1a25f19549ea09bf))
 - Miko claims (KA7731): 2026-12-10 he counted 26 claim garments (boxes outside Kriss's office, sheet "Miko Claim"), no unsold Miko from PO-00778/PO-00725. Kriss to check Pio for old untouched stock ([thread](https://mail.google.com/mail/u/0/#all/1a25ca2c1ca8e60b))
 - Lampo — Invoice Sampling (FW27): Christopher waits for Kriss's view on Q/01742, Q/01743 and the revised Q/01751 ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb))
 - Gorgias "A note to quality control" — how to create customer return labels now; Kriss/Arnt owe the answer (draft to support ready) ([thread](https://mail.google.com/mail/u/0/#all/1a1cf144aa900a5a))
