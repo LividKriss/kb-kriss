@@ -23,6 +23,7 @@ Day-to-day contact between the Norwegian retailers and Livid. He forwards restoc
 Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC attached). He copies Jens Olav or Ole Eivind when a decision is theirs, and when retailers write to him directly he replies to them with Tue in copy.
 
 # History
+- 2026-12-10: Closed, no mail since 2026-11-26: NNor
 - 2026-12-08: Tue forwarded a message from Elisha (Brødrene Johannessen) with the trousers the earlier claim concerned (Miko, 32/32) and asked whether Livid has looked at the claim, since BJ is chasing ([thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44)).
 - 2026-12-08: Tue asked Kriss again to send Anne (MAS) the return address for the Rambler Walnut sweaters ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54)).
 - 2026-12-07: Kriss sent the reply (08:07, cc Ole Eivind): OC LO-0115 (Jekta) attached; Fuller Japan Indigo Rinse 30/32, 36/32, 30/34 and Barnes Japan Rinse 34/32, 33/34 back in 1–2 weeks; not in stock: Barnes Japan Black 34/32, 30/34, 33/34, Tia Japan Rinse 30/34, Nelson Black 2XL, Richmond 2-pack white M×2, L×2; the Burley went in a separate PostNord parcel from Livid Stavanger on 30.11 ([thread](https://mail.google.com/mail/u/0/#all/1a24f5dae055126d)).
@@ -62,7 +63,6 @@ Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC
 # Open threads
 - BJ claim, Miko 32/32: Tue asked 2026-12-08 whether Livid has looked at it; BJ is chasing ([thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44))
 - MAS Rambler Walnut return: Anne asked 2026-12-04 for the return address (Tue re-asked 2026-12-08); waits for Kriss ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54))
-- NNor — Tue will phone NNor about payment terms; NNor's overview of returns/changes to the AW order is still outstanding; Kriss may answer Tue ([thread](https://mail.google.com/mail/u/0/#all/1a1e8a1a98d9029d))
 
 # Links
 - Organization: [Standard Agency AS](kb://livid/organizations/suppliers/standard-agency.md)

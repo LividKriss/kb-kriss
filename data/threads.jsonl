@@ -1060,3 +1060,7 @@
 {"at": "2026-12-10T08:20:25+01:00", "by": "brief 10.12", "conf": "L", "grounds": "Loom LIV-M-TRNK-BLCK sizes []", "rec": "get Neil sizes created, then approve split", "thread": "1a23bc6f6b8fefc0"}
 {"ask": "FW27 ordered-materials overview for Paulo", "at": "2026-12-10T08:20:25+01:00", "by": "brief 10.12", "conf": "L", "grounds": "no such view in TF", "kind": "internal-production-question", "last_msg_at": "2026-12-09T20:20:48Z", "rec": "decide portal report; reply", "thread": "1a25bf7c5bda9b6d", "who": "Charlie"}
 {"ask": "quote: lights 6,900, sockets 1,811 each", "at": "2026-12-10T08:20:25+01:00", "by": "brief 10.12", "conf": "L", "grounds": "private = draft", "kind": "private", "last_msg_at": "2026-11-30T07:31:00Z", "rec": "you send acceptance", "thread": "1a1f0daa395fa3e4", "who": "Elektro Solutions"}
+{"at": "2026-12-10T08:40:21+01:00", "closed": true, "thread": "1a23fd774e2f0feb"}
+{"at": "2026-12-10T08:40:21+01:00", "closed": true, "thread": "1a251c47401caba5"}
+{"at": "2026-12-10T08:40:21+01:00", "closed": true, "thread": "1a21731972d72f1c"}
+{"at": "2026-12-10T08:40:21+01:00", "closed": true, "thread": "19f839975108a7e5"}

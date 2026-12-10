@@ -23,6 +23,7 @@ Day-to-day contact for manufacture orders, the SS27 production plan, pattern fil
 English. "Hello Helena," then "Hope you are well." Short and direct; she writes "Dear Kristoffer" and signs "Best Regards, Helena Isabel".
 
 # History
+- 2026-12-10: Closed, no mail since 2026-11-26: Claim: Aiden FW26 (MO-0007), measurements over spec
 - 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval
 - 2026-11-24: Closed, no mail since 2026-11-10: Silk fabric in customs
 - 2026-11-18: Helena (for Luis Fernandes) answered the Aiden claim: she objects to how the claim was raised, sent Stork's own QC measurement record, does not agree with Livid's figures, and asked for one intact piece per fabric to evaluate and possibly rewash. She said 8 invoices (about EUR 3,600) are overdue, that Stork may not proceed with Livid's order, and that Stork will ask for payment before shipment from now on. Kriss replied the same day: apologised for the tone, said the QC report shows many points at +2 cm (close to a full size), agreed to send a few shirts, said he will schedule the open invoices and report when they can be paid, and asked that any payment-term change not start mid-season.
@@ -32,7 +33,7 @@ English. "Hello Helena," then "Hope you are well." Short and direct; she writes 
 - 2026-11-09: Kriss asked her to chase the silks stuck in customs. She had been told the 3 rolls were on the way, due that week.
 
 # Open threads
-- Claim: Aiden FW26 (MO-0007), measurements over spec — Stork disputes the figures (2026-11-18); Kriss to send a few shirts for inspection; discount request (50%, EUR 2,838) still open. Kriss owes Stork a date for the 8 overdue invoices (about EUR 3,600); Stork has threatened prepayment before shipment and may not proceed with the SS27 order ([thread](https://mail.google.com/mail/u/0/#all/1a1e975b284d7461))
+- None.
 
 # Links
 - Organization: [Stork Texteis, Lda](kb://livid/organizations/manufacturers/stork-texteis.md)
