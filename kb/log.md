@@ -1,6 +1,7 @@
 # Change log
 
 ## 2026-12-10
+- **Update** Email sort (cloud 2026-12-10 09:47): 1 ✓ SINCE = last sort 09.12 15:47 minus 3 h (`after:2026/12/09`, a superset) · 2 ✓ S1 103 threads (first page read), S3 15, S2 10 · 3 ✓ Reply 4 (Miko claims count from Christopher, Denim People counter-offer, Springair/Bellanza packing list for Nawa, We Nordic label prices), swapped Waiting→Reply on 2; FYI 7 archived (Siluete QR labels, Bellanza new delivery date, rtmas booking x2, PO-00185, PO-00182, PRD ZIPS), Noise 4 archived · 4 ✓ no new task triggers · 5 ✓ Invoice 1 (Fastspring receipt, on top of FYI), Docs 1 (We Nordic LIVID10.pdf), no customs · 6 ✓ thread state 4 lines · 6b ✓ no new Action/Task/Payments threads, no tasks added (Springair task already open) · 7 ✓ S2 0 · S3 0 · 8 ✓. Classified from thread bodies; PDFs not read; already-labelled S1 threads not re-read. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 - **Update** Morning brief 2026-12-10 (attended, part 1): ok high done (4 threads archived, Stork and Mill-Tex entity tasks completed in Threadflow, Gustaf/Lisama/Loom-sync tasks closed); Finexa P1858107 forwarded to Jeans PowerOffice, Intrum already there, 2 finance tasks; Elektro reply as Kriss's own draft; Lampo supplier card filled (not saved) in PowerOffice Jeans; `people/eirik-johansen.md` updated; 12 decisions in the ledger.
 
 - **Update** Mac agent 08:56: 0 forwarded, 1 customs document filed (UPS, LJAS); Finexa collection notice (Livid Jeans AS) already forwarded by Kriss, labels fixed only.
