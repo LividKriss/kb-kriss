@@ -23,6 +23,7 @@ Billing on Livid's wholesale deliveries to Retro: invoices that don't match deli
 Norwegian, "Hei Line!", short. Owns the error, says what was fixed ("har sendt kreditnota nå"). Usually no one in copy.
 
 # History
+- 2026-12-11: Closed, no mail since 2026-11-27: Credit note for 1 missing Fuller Japan Indigo Rinse 32/34 on invoice 0112 (corrected by Line 2026-11
 - 2026-11-27: Line asked that credit notes go only to the Visma invoice address (no cc to Eirik and Jørgen); Kriss replied himself that invoices and credit notes will go to accounting only.
 - 2026-11-27: Line had not received credit note CR-0013; it was sent from Loom to Retro's Visma invoice address (cc Eirik, Jørgen); reply to Line drafted.
 - 2026-11-18: Line asked for a credit note for 1 Fuller Japan Indigo Dusk 32/34 missing against invoice 0112; Kriss asked which store lacks it (Dusk is on 0111, Bergen); Line corrected herself: it is Fuller Japan Indigo Rinse 32/34 ([thread](https://mail.google.com/mail/u/0/#all/1a1ed67f37350e1a))
@@ -36,7 +37,7 @@ Norwegian, "Hei Line!", short. Owns the error, says what was fixed ("har sendt k
 - 2024-06-05 to 2025-03-11: Missing invoice, price differences, delivery vs invoice (subjects only).
 
 # Open threads
-- Credit note for 1 missing Fuller Japan Indigo Rinse 32/34 on invoice 0112 (corrected by Line 2026-11-18, first said Dusk). Kriss to check in Loom that 0112 (LO-0094, Trondheim) includes it, then issue the credit note or ask which store is short ([thread](https://mail.google.com/mail/u/0/#all/1a1ed67f37350e1a))
+- None.
 
 # Links
 - Organization: [Retro](kb://livid/organizations/customers/retro.md)

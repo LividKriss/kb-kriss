@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-11
+
+- **Update** 1 Person notes: moved 1 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
+
 ## 2026-12-10
 - **Update** `people/christopher-stangeby.md` open thread We Nordic: reply with Passamar comparison drafted, not sent. Source: chat 2026-12-10.
 - **Update** Email sort (cloud 2026-12-10 15:47): 1 ✓ SINCE = last sort 10.12 09:47 minus 3 h (`after:2026/12/10`, a superset) · 2 ✓ S1 64 threads (all pages), S3 19, S2 17 · 3 ✓ Urgent 1 (Pontoglio PO-00186 proforma, payment copy awaited), Reply 4 (Dia Exemplar FT 02/2471 chase, Passamar answer on Lisama labels, Christopher Raja zip bags, Dia thread relabelled from FYI), swapped Reply→FYI on 3 (two Standard Agency Reklamasjon threads, Ole Eivind credits; MAS Genser, Kriss replied) and Waiting→Reply on 1; FYI archived 3 (Panama patch, PO-00189 TACS, plus above), Noise 4 archived (Skoleplattform, Replit, Sitoo, Ryanair) · 4 ✓ no new task triggers · 5 ✓ Invoice 4 (Navapi, Japan Blue PO-00150, Pontoglio proforma, Birkenstock), no customs, no new Docs · 6 ✓ thread state 4 lines · 6b ✓ tasks 3 (Navapi merged into e-1a211ef79f85f0f0, ESP repair kit order 1397, Skatteetaten Altinn letters), Passamar Waiting task closed, threads archived after task-add · 7 ✓ S2 1 · S3 1 (both = one draft-only thread 1a25fc6c1b1f4d20 with no readable message, left alone) · 8 ✓. Classified from thread reads; PDFs not read. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
