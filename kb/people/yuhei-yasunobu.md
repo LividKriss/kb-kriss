@@ -23,6 +23,7 @@ In Japan Blue threads since 2025-05 (SS26 sampling). Has been Livid's main Japan
 English. Kriss writes "Hello Yuhei," (Christopher and Yasu himself use "Yasu"). Short, direct lines, often itemised per article (e.g. "COD7245-SF – Cancelled."). Signs "Kristoffer" or "Best, Kristoffer". Copies Christopher, operations@livid.no, Reiichiro Yoshida and Issei Takahashi.
 
 # History
+- 2026-12-09/10: Advised against #RS6244-03 and #RS811-3R on PO-00185; Christopher held both and asked for alternative articles and colour cards ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15)).
 - 2026-12-09: Issei Takahashi (Japan Blue) reported ODA25315 64.3 m ready (PO-00150); Christopher confirmed DAP via DHL (JPY 111,910) and asked ready date of the Siluete lines ([thread](https://mail.google.com/mail/u/0/#all/1a0813e9ed21694c))
 - 2026-11-27: Closed, no mail since 2026-11-13: outstanding (unpaid) invoices
 - 2026-11-20: Closed, no mail since 2026-11-06: Purchase Order — PO-00150
@@ -40,6 +41,7 @@ English. Kriss writes "Hello Yuhei," (Christopher and Yasu himself use "Yasu"). 
 - 2026-03-30: Gave EXW bulk prices (JPY/m) for the PO-00021 articles.
 
 # Open threads
+- PO-00185: Japan Blue to send alternative articles (selvedge denim similar to #RS6244-03) and colour cards; asked 2026-12-10 ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15))
 - PO-00150 Siluete lines (c/#375 350 m, c/#8 60 m): Livid asked 2026-12-09 for ready date; no answer yet ([thread](https://mail.google.com/mail/u/0/#all/1a0813e9ed21694c))
 
 # Links

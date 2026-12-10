@@ -48,6 +48,7 @@ English. "Hello Catarina," then clear step-by-step explanations of portal featur
 - 2025-10-23: SS26 Bulk 2 (PO-00795): care label file, S3178/AK1 composition corrected to 99% cotton 1% PU; barcodes sent 2025-11-10.
 
 # Open threads
+- Pocket linings: Charlie asked 2026-12-10 for models, linings, supplier, article code and composition/weight ([thread](https://mail.google.com/mail/u/0/#all/1a25f41078ff0fcc))
 - FW27 SMS: Christopher asked 2026-11-30 for confirmation that the December batch (16 pcs) and January batch (13 pcs) are on track; no answer visible; Tori Japan Dive outstanding ([thread](https://mail.google.com/mail/u/0/#all/1a1599a2ecd822bd))
 - None.
 

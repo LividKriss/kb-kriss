@@ -25,6 +25,7 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 - Product and sample questions go to Christopher. Kriss handles payments, POs and portal questions.
 
 # History
+- 2026-12-10: Relayed that Bellanza confirms direct shipment of the 38 Guin pcs to South Korea on Livid's UPS account; waits for Livid's packing list ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
 - 2026-12-10: Closed, no mail since 2026-11-26: Mail correspondence style Lora
 - 2026-12-09: Kriss's correction sent (cc Petter Korseth, Christopher, Charlie): Korea direct shipment is Bellanza to Nawa, 38 pcs Guin (MO-SS27-09); Springair 34 pcs by air to Norway, bulk probably by sea; Kriss asked for box count and dimensions of the Turtle bulk. Maria will inform Springair and ask Bellanza whether they can ship direct ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
 - 2026-12-09: Asked again (to Christopher, cc Kriss) for the Korea quantities and shipping details, and for Livid's decision on the delayed Turtle; sent tracking and the list of Springair shipment samples (Lora sample with new lining included). Kriss's reply drafted: correction, the Korea direct shipment is Bellanza to Nawa (38 pcs) with the Hanam-si address; Springair's 34 pcs for an important customer go to Norway by air, the rest by sea ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
@@ -52,8 +53,7 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 - 2024-07–08: SS25 pricing and specs (Sweeny/Stack/Carmy) and Petter Korseth AS invoices (from subjects).
 
 # Open threads
-- 2026-12-09: Kriss's Springair/Korea reply sent; waits for Bellanza's answer on direct shipping and Springair's box estimate for the Turtle bulk ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
-- Springair SS27 and the Korea direct shipment: reply drafted 2026-12-09 (Bellanza to Nawa, 38 pcs; Springair 34 pcs by air, rest by sea), not yet sent; Bellanza's answer pending. Turtle delivery question to Christopher open ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
+- Springair/Korea: Bellanza confirmed 2026-12-10; Livid owes the packing list. Still open: Springair's answer on Turtle box count/dimensions and the Lora lining sample ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
 - Petter Korseth asked 2026-12-02 when Livid closes for Christmas; no reply seen in the thread ([thread](https://mail.google.com/mail/u/0/#all/1a2367015084b364))
 
 # Links

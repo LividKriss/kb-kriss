@@ -35,7 +35,7 @@ Kriss rarely writes to Steven directly. He answers Bellanza matters through the 
 - 2025-10/11: FW26 brushed pattern knit proto developed with Charlie. Yarn was changed and the quote dropped from about USD 72 to USD 37 at 100 pcs.
 
 # Open threads
-- None.
+- Delivery date for Agot, Guin Longsleeve and Guin Tee: Bellanza (Nina) proposed 15.01.2027 on 2026-12-10 and asks if OK; no Livid answer yet ([thread](https://mail.google.com/mail/u/0/#all/1a25ef1bf32625fb))
 
 # Links
 - Organization: [Bellanza](kb://livid/organizations/manufacturers/bellanza.md)

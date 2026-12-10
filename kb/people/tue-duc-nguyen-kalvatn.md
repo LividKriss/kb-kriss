@@ -62,7 +62,7 @@ Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC
 
 # Open threads
 - BJ claim, Miko 32/32: Tue asked 2026-12-08 whether Livid has looked at it; BJ is chasing ([thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44))
-- MAS Rambler Walnut return: Anne asked 2026-12-04 for the return address (Tue re-asked 2026-12-08); waits for Kriss ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54))
+- MAS Rambler Walnut return: Anne asked 2026-12-04 for the return address (Tue re-asked 2026-12-08, Anne chased 2026-12-10); waits for Kriss ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54))
 
 # Links
 - Organization: [Standard Agency AS](kb://livid/organizations/suppliers/standard-agency.md)

@@ -25,6 +25,8 @@ Kriss has worked with Sónia since at least 2025-11 (earliest listed thread 2025
 - Always copies Paulo Teixeira (Tex Challenge) and usually Christopher Stangeby. Charlie Selvig and Jens Olav Dankertsen are added on planning emails.
 
 # History
+- 2026-12-10: Confirmed Cargo Linea treats the 5 invoices as one shipment; after Kriss's request she cancelled FT 2/7518 and issued FT 2/7519, and later sent a corrected packing list plus cancellation of FT 2/7517 and new FT 2/7520 ([threads](https://mail.google.com/mail/u/0/#all/1a25b63cbdc95533), [2](https://mail.google.com/mail/u/0/#all/1a25fa10b59f52ce))
+- 2026-12-10: Replied to Christopher's SS27 shipment-sample comments: all packed and invoiced, Cargo Linea collects 11.12; she asks Livid to accept Deliberate Cream Crust (1 cm over) and ship it with the bulk ([thread](https://mail.google.com/mail/u/0/#all/1a25f3e0034635a2)).
 - 2026-12-09: Sent 5 invoices FT2 7513-7517 for ready shirts; Kriss asked that they count as one shipment with Cargo Linea (else EUR 800+ extra); one invoice next time ([thread](https://mail.google.com/mail/u/0/#all/1a25aca5a833bdc9))
 - 2026-12-07: Closed, no mail since 2026-11-23: Afonso — SS27 production plan
 - 2026-11-17: Deliberate (SS27): fabric short at Afonso, so Kriss issued MO-SS27-16 replacing MO-SS27-07 (cancelled) with the reduced quantities; Afonso to report final quantities if the fabric yields extra pieces.
@@ -44,7 +46,7 @@ Kriss has worked with Sónia since at least 2025-11 (earliest listed thread 2025
 - 2026-03-13: Kriss asked that all fabric meterage be used up in production, with no leftover stock unless planned. He received an updated stock list.
 
 # Open threads
-- Afonso invoices FT2 7513-7517: Cargo Linea must treat them as one shipment or invoices are redone; Livid owes the Portuguese address for 81 sorted shirts ([thread](https://mail.google.com/mail/u/0/#all/1a25aca5a833bdc9))
+- Deliberate Cream Crust on hold (1 cm over, sleeves +2 cm); Afonso refuses rework and asks to ship with bulk 11.12; Livid owes a decision ([thread](https://mail.google.com/mail/u/0/#all/1a25f3e0034635a2))
 
 # Links
 - Organization: [AFONSO – Produção de Vestuário, Lda.](kb://livid/organizations/manufacturers/afonso.md)

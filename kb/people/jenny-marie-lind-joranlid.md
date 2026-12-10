@@ -22,6 +22,7 @@ Since 2024-05 (subjects), active with Kriss from 2025-12 to 2026-06. Kriss mostl
 Supplier threads are in English (Kriss: "Hello <name>", short, signs "Kristoffer"), with Jenny, Charlie and Christopher in cc. Direct mails to her are in Norwegian ("Hei Jenny").
 
 # History
+- 2026-12-10: Reported the Guin Longsleeve comment did not reach Bellanza until 02.12; Kriss replied with the cause and proposed a joint review of the comment documents and item list layout ([thread](https://mail.google.com/mail/u/0/#all/1a241caf050b0c97)).
 - 2026-06-23: Kriss confirmed payment of Siluete's invoice 60 (SS27 Vela chinos proto) after reminders from Christopher.
 - 2026-05-28: Kriss registered payment of Kowa debit invoice A1807 (contract 45763-S); Kowa confirmed receipt 2026-06-01.
 - 2026-04-20: Started SS27 women's prototype development with Siluete (Vela chinos tech pack); Christopher signed Kowa's balance confirmation the same day.
@@ -32,6 +33,7 @@ Supplier threads are in English (Kriss: "Hello <name>", short, signs "Kristoffer
 - 2026-01-09: FW26 SMS production status (from subject; Kriss replied).
 
 # Open threads
+- Threadflow comment documents: Kriss proposed a review round on how the documents should look; waits for Jenny and the team ([thread](https://mail.google.com/mail/u/0/#all/1a241caf050b0c97))
 - Priser Bellanza (2026-12-07): Jenny asks Kriss to check the "utpris" (price out) for the styles in the attached "PK2026-Quotation List AW2728.xlsx"; Kriss owes an answer ([thread](https://mail.google.com/mail/u/0/#all/1a2502a14fdd1b99))
 
 # Links
