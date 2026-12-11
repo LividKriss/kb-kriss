@@ -1109,3 +1109,4 @@
 {"at": "2026-12-11T09:07:59+01:00", "closed": true, "thread": "1a251c47401caba5"}
 {"at": "2026-12-11T09:07:59+01:00", "closed": true, "thread": "1a13509eaff36b49"}
 {"at": "2026-12-11T09:07:59+01:00", "closed": true, "thread": "1a25aca5a833bdc9"}
+{"ask": "Pay proforma for PO-00189 sample meters (6 pcs Casentino)", "at": "2026-12-11T08:49:40+00:00", "by": "cloud-sort", "conf": "L", "grounds": "PDF not read; needs system check", "kind": "proforma-payment", "label": "AI/Urgent", "last_msg_at": "2026-12-11T06:58:37Z", "rec": "Check proforma PDF and pay/approve per production payment rules", "state": "TACS sent proforma 11.12; Christopher says Kriss follows up payment", "thread": "1a260053d33cbcf4", "who": "Tessitura TACS (via Christopher)"}
