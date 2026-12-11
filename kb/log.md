@@ -2,6 +2,7 @@
 
 ## 2026-12-11
 
+- **Update** Email sort (cloud 2026-12-11 05:50): 1 ✓ SINCE = last sort 10.12 15:47 minus 3 h (`after:2026/12/10`, a superset; the numeric `after:` timestamp returned nothing, so the date form was used) · 2 ✓ S1 92 threads (first page of 50 read as metadata; no next-page token returned), S3 28, S2 20 · 3 ✓ Urgent 2 (Rangel asks Kriss for commercial docs on Kuroki/Lisama PO-00135, ETA 16.12; Pontoglio PO-00186 proforma, kept), Reply 2 (Jon Sigurd Borgen convertible-loan question, Somelos PO-00187 which-design question), Payments 2 (Passamar updated account, Nilorn chase), FYI archived 9 (EGM thread with proxy, Japan Blue PO-00185, Somelos PO-00182, Lisama pocket lining, Tilgodelapp, Loom stock sync, Posten signing x2, Fazile rent attachment), Noise archived 11 (Claude newsletter, later.com, UPS notices x2, travel, Replit, LinkedIn x3, other promos) · 4 ✓ no new task triggers · 5 ✓ Invoice 1 (Fazile/Oxer rent invoice attachment, on top of FYI), Customs 1 (UPS Innførsel W459F0TWTNB), no new Docs · 6 ✓ thread state 4 lines · 6b ✓ tasks 1 added (Passamar, e-1a208449472c46a1), Nilorn task noted (new mail 11.12), both threads archived after task-add · 7 ✓ S2 0 · S3 0 · 8 ✓. Classified from thread reads; PDFs not read. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 - **Update** 1 Person notes: moved 1 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 
 ## 2026-12-10
