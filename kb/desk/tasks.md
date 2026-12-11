@@ -37,6 +37,7 @@ Every agent that finds, adds, closes or shows something Kriss has to do: the ema
 10. **One task per obligation** (Kriss, 2026-12-07). A newer mail about the same obligation as an open task (a newer reminder for the same invoice, a second request for the same filing) does not get a task of its own: add it, then `ledger.py task-merge <existing id> <new id>`. The new one is dropped as a duplicate and its thread joins the existing task (`also`), so the superseded reminder's task is closed and both threads count as tasked. If the newer mail changes the amount or the date, update the existing task's title or `due` with `task-set`. Related invoices from one supplier may share one task ("Pay Diemme 8454 and 200654/200655").
 
 # Exceptions
+- Shipment tasks (T2/T4/T5) are shown in every brief until closed, whatever their date ([task triggers](/email/task-triggers.md) rule 10, Kriss 2026-12-11).
 - HR: never a task with content. "HR matter" and the Gmail link only, as in the brief.
 
 # Examples
