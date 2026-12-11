@@ -1100,3 +1100,4 @@
 {"at": "2026-12-11T08:17:02+01:00", "by": "brief 11.12", "conf": "M", "grounds": "sent 23.11, 03.12; no answer", "rec": "send nudge, deadline Mon 14.12", "reply_to": "1a23c52dbe34accf", "row": 12, "seen": "1a23c52dbe34accf", "thread": "1a13509eaff36b49", "who": "Sandra/Paulo (Mill-Tex)"}
 {"at": "2026-12-11T08:17:02+01:00", "by": "brief 11.12", "conf": "M", "grounds": "sent 09.12 13:19; TF MO-SS27-16 0 shipped", "rec": "send nudge on single shipment", "reply_to": "1a25af5ad841438e", "row": 13, "seen": "1a25af5ad841438e", "thread": "1a25aca5a833bdc9", "who": "Sónia (Afonso)/Paulo"}
 {"at": "2026-12-11T08:17:02+01:00", "by": "brief 11.12", "conf": "M", "due": "2026-12-14", "grounds": "TF task, no comments; Dia thread not read", "kind": "tf-assigned", "rec": "chase Dia on your 19.11 proposal", "row": 15, "thread": "tf:5d0d4417-e3fc-4092-9fb8-c3dfed8918ab", "who": "Kriss"}
+{"at": "2026-12-11T08:35:53+01:00", "closed": true, "thread": "1a20c81cc0040031"}
