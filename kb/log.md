@@ -1,6 +1,7 @@
 # Change log
 
 ## 2026-12-11
+- **Update** Morning brief 2026-12-11 (part 1): sent FedEx open-items reply and Raja note to Christopher; Martin and Jon Sigurd replied by Kriss himself; Sector Alarm and SMN archived; SSB RA-0187 filled (1 210), not yet submitted; Dia FT 02/2471 found unpaid → finance task; Arbeidstilsynet → separate session.
 - **Update** Mac agent 08:58: forwarded 1 to Livid Jeans AS's PowerOffice address (Vercel receipt only, not the invoice), 0 to Ole Eivind, 3 customs documents filed (UPS imports, LJAS). Left for the brief: Klar, Ferdig - Sy! reminders 10252/10253 to Livid Jeans AS (forwarded by Ingvild, not checked against PowerOffice), TACS proforma 83/FP to Livid Jeans Unipessoal (proforma, not forwarded).
 - **Update** `people/wilhelm-siira.md`: rent 100551 paid 10.12 (PowerOffice), moved to History. Source: PowerOffice check, brief 2026-12-11.
 

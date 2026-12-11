@@ -1101,3 +1101,8 @@
 {"at": "2026-12-11T08:17:02+01:00", "by": "brief 11.12", "conf": "M", "grounds": "sent 09.12 13:19; TF MO-SS27-16 0 shipped", "rec": "send nudge on single shipment", "reply_to": "1a25af5ad841438e", "row": 13, "seen": "1a25af5ad841438e", "thread": "1a25aca5a833bdc9", "who": "Sónia (Afonso)/Paulo"}
 {"at": "2026-12-11T08:17:02+01:00", "by": "brief 11.12", "conf": "M", "due": "2026-12-14", "grounds": "TF task, no comments; Dia thread not read", "kind": "tf-assigned", "rec": "chase Dia on your 19.11 proposal", "row": 15, "thread": "tf:5d0d4417-e3fc-4092-9fb8-c3dfed8918ab", "who": "Kriss"}
 {"at": "2026-12-11T08:35:53+01:00", "closed": true, "thread": "1a20c81cc0040031"}
+{"at": "2026-12-11T09:02:19+01:00", "closed": true, "thread": "1a25ae36254b77b2"}
+{"at": "2026-12-11T09:02:19+01:00", "closed": true, "thread": "1a24fdf429b743ca"}
+{"at": "2026-12-11T09:02:19+01:00", "closed": true, "thread": "1a254f9432e98fb6"}
+{"at": "2026-12-11T09:02:19+01:00", "closed": true, "thread": "1a25f956e1a0dfac"}
+{"at": "2026-12-11T09:02:19+01:00", "closed": true, "thread": "1a260092f90a5e7f"}
