@@ -19,6 +19,7 @@ Daily working contact: about 2,100 threads in 3 years, 117 with Kriss replying i
 # How Kriss communicates with them
 Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), often with no greeting. Longer mails start "Hei ole," or "Hei dere,". When Kriss writes in English to the wholesale customers and vintage suppliers Ole manages, he copies Ole.
 # History
+- 2026-12-10: Said Livid credits two Brødrene Johannessen claims relayed by Tue: Kai Japan New Blue 30/32 and Miko 32/32 ([thread](https://mail.google.com/mail/u/0/#all/1a24c3c69ec43a05), [thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44)).
 - 2026-12-08: Closed, no mail since 2026-11-17: Fwd: Betalingspåminnelse fra Telemark Ullfilt AS, faktura 1877
 - 2026-12-07: Closed, no mail since 2026-11-23: Fwd: Förfallen Faktura Welcome
 - 2026-12-07: Closed, no mail since 2026-11-23: Nye fraktrutiner

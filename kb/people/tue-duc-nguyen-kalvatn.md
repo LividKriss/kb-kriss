@@ -23,6 +23,7 @@ Day-to-day contact between the Norwegian retailers and Livid. He forwards restoc
 Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC attached). He copies Jens Olav or Ole Eivind when a decision is theirs, and when retailers write to him directly he replies to them with Tue in copy.
 
 # History
+- 2026-12-10: Ole Eivind told Tue that Livid credits the BJ claims on Kai Japan New Blue 30/32 and Miko 32/32 ([thread](https://mail.google.com/mail/u/0/#all/1a24c3c69ec43a05), [thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44)). Asked Kriss and Ole Eivind again for MAS's return address; Kriss sent it to Anne the same day ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54)).
 - 2026-12-10: Closed, no mail since 2026-11-26: NNor
 - 2026-12-08: Tue forwarded a message from Elisha (Brødrene Johannessen) with the trousers the earlier claim concerned (Miko, 32/32) and asked whether Livid has looked at the claim, since BJ is chasing ([thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44)).
 - 2026-12-08: Tue asked Kriss again to send Anne (MAS) the return address for the Rambler Walnut sweaters ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54)).
@@ -61,8 +62,8 @@ Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC
 - 2026-02-23 – 04-09: Mark & Brandy never clarified its SS26 order (first sent as a Word file on 2025-09-10). Kriss released the reserved stock on 04-09.
 
 # Open threads
-- BJ claim, Miko 32/32: Tue asked 2026-12-08 whether Livid has looked at it; BJ is chasing ([thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44))
-- MAS Rambler Walnut return: Anne asked 2026-12-04 for the return address (Tue re-asked 2026-12-08, Anne chased 2026-12-10); waits for Kriss ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54))
+- BJ claims (Kai 30/32, Miko 32/32): Ole Eivind said 2026-12-10 Livid credits both ([thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44))
+- MAS Rambler Walnut return: Kriss sent Anne the return address 2026-12-10; waits for MAS to ship ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54))
 
 # Links
 - Organization: [Standard Agency AS](kb://livid/organizations/suppliers/standard-agency.md)

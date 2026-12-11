@@ -23,6 +23,7 @@ Since at least 2024-03 (Livid asked for a rent reduction). Rent payments, remind
 Norwegian, "Hei Wilhelm", formal and well-argued in the renegotiation (figures, market comparisons); short and apologetic on late payments. Copies Jens Olav.
 
 # History
+- 2026-12-10: Kriss replied the same day: apologised and said he would pay the November invoice (100551) now ([thread](https://mail.google.com/mail/u/0/#all/19ea0c1bcc51548f)).
 - 2026-12-10: Chased unpaid November rent (100551, due 01.12; wants it by 11.12); December invoice 100553 due 30.12 ([thread](https://mail.google.com/mail/u/0/#all/19ea0c1bcc51548f)).
 - 2026-12-09: Closed, no mail since 2026-11-25: Reforhandling leiekontrakt Stavanger
 - 2026-12-04: Closed, no mail since 2026-11-20: Ubetalt husleie okt.
@@ -42,7 +43,7 @@ Norwegian, "Hei Wilhelm", formal and well-argued in the renegotiation (figures, 
 - 2024-03-13: Livid asked for a rent reduction (from subject).
 
 # Open threads
-- Rent 100551 (November) overdue since 01.12, landlord expects payment by 2026-12-11; 100553 due 2026-12-30 ([thread](https://mail.google.com/mail/u/0/#all/19ea0c1bcc51548f))
+- Rent 100551 (November) overdue since 01.12, landlord expects payment by 2026-12-11; Kriss said 2026-12-10 he would pay it now; 100553 due 2026-12-30 ([thread](https://mail.google.com/mail/u/0/#all/19ea0c1bcc51548f))
 - Lease renewal: landlord said 2026-11-24 he would revert; Livid's NOK 500k counter of 11-23 unanswered ([thread](https://mail.google.com/mail/u/0/#all/19ea0c1bcc51548f))
 
 # Links

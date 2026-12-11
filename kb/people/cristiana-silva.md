@@ -23,6 +23,7 @@ Accounts-receivable contact since 2024-03 (first thread: payment clarification).
 English, "Hello Cristina," (her name is Cristiana: use the correct spelling), very short replies that apologise for the delay and promise a date. Usually no cc; Mafalda added when orders are blocked.
 
 # History
+- 2026-12-10: She sent an updated account statement for Livid Jeans Unipessoal: 13 open invoices, EUR 26,415.36 in total (oldest 2026/6359, 71 days past due; new since 11-16: 2026/7687, 7840, 8065). No reply from Kriss yet ([thread](https://mail.google.com/mail/u/0/#all/1a208449472c46a1)).
 - 2026-12-07: Closed, no mail since 2026-11-23: Cheking account Livid Jeans Unipessoal, Lda.
 - 2026-11-23: She chased again ("any update?"). Reply drafted for Kriss: delayed production deliveries caused a temporary cash flow issue; open amounts paid from week 50 onward; on time going forward. Invoices 6359 and 6650 had never reached PowerOffice and were forwarded the same day.
 - 2026-11-17: Closed, no mail since 2026-09-29: RE: Cheking account Livid Jeans Unipessoal, Lda.
@@ -37,7 +38,7 @@ English, "Hello Cristina," (her name is Cristiana: use the correct spelling), ve
 - 2024-03 to 2025-08: Recurring checking-account reminders for both entities and payment clarifications (from subjects).
 
 # Open threads
-- None.
+- Statement of 2026-12-10 (EUR 26,415.36 open); the week-50 payment start announced 2026-11-23 is not yet confirmed to her ([thread](https://mail.google.com/mail/u/0/#all/1a208449472c46a1))
 
 # Links
 - Organization: [Passamar – Passamanarias Martins, Lda](kb://livid/organizations/suppliers/passamar.md)

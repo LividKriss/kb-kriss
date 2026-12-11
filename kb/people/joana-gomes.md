@@ -23,6 +23,7 @@ Fabric orders for Livid's SS27 production, since 2026-06 in this file. POs are s
 English. "Hello Joana," / "Hello Fernanda,", short and direct, signs "Best, Kristoffer". Copies Christopher Stangeby and Fernanda, and sometimes Jens Olav and Paulo Teixeira (Tex-Challenge).
 
 # History
+- 2026-12-10: Sent the confirmation chart for PO-00182 (18 lines, delivery months 02–04/2027, prices to follow); Jens Olav asked if some are March/April ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c)). Asked which design Kriss means on PO-00187 ([thread](https://mail.google.com/mail/u/0/#all/1a25cba3363cf8ab)).
 - 2026-12-10: Christopher chased PO-00182 again and asked for per-article ETDs while prices are calculated; samples due early February ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c)).
 - 2026-12-04: Christopher chased PO-00182 again (Joana and Fernanda). Joana replied that some articles are new, so prices are being calculated and will be sent together; no date given. Christopher accepted ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c)).
 - 2026-11-26: Christopher sent PO-00182 (FW27 sample meters, 13 styles, 295 m, requested ETD 26 Nov); destination Afonso for now, split Afonso/Stork to be confirmed; asked for price and ETD per article.
@@ -38,6 +39,8 @@ English. "Hello Joana," / "Hello Fernanda,", short and direct, signs "Best, Kris
 - 2026-06-24: Confirmed Somelos's SS27 prices in Livid's price review.
 
 # Open threads
+- PO-00187: Joana asked 2026-12-10 which design Kriss refers to ([thread](https://mail.google.com/mail/u/0/#all/1a25cba3363cf8ab))
+- PO-00182: chart of 2026-12-10 confirms lines for 02–04/2027, prices still to come ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c))
 - PO-00182: Somelos to send all prices (and ETDs) together, no date; chased 2026-12-01, 12-04 and 12-10 (ETDs per article needed; samples due early Feb) ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c))
 
 # Links

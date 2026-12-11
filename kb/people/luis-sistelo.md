@@ -23,6 +23,8 @@ Kriss deals with him on money (payments, statements, import VAT and clearance co
 English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always copies Paulo Teixeira and Ana Costa. Kriss is brief and firm when disputing costs, e.g. on the point that Norway is outside the EU.
 
 # History
+- 2026-12-10: Asked Kriss for an update on FT 02/2471 (EUR 6,050.00), promised for 7.12 ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9)).
+- 2026-12-02: Chased the open invoices; Kriss said FT 02/2465 was registered for payment that day and FT 02/2471 on Monday ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9)).
 - 2026-12-09: Christopher answered the care-label request: label order TRO-00022 placed at Passamar for delivery to Dia (75 pcs Field Jacket, 70 pcs Kelvin/Field Coat); agreed to attach after dyeing on the Field Jacket; waits for Luís to confirm ([thread](https://mail.google.com/mail/u/0/#all/1a25a7093fcd4701))
 - 2026-12-04: Christopher (Kriss in copy) reported that the Nox Navy Starch production arrived with CF zippers too short on S and M (gap about 1.5–2 cm at collar and hem; L and the approved PPS are fine) and asked Dia to take back the S/M jackets, send measured lengths, and cover replacement and freight both ways. Luís answered that he would check; the zippers were ordered per the pattern maker's information, and it is common to split a shortage of up to about 3 cm between top and bottom. Lengths used came from his 2026-07-21 mail (Nox S 53, M 54.5, L 58, XL 60 cm) ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5)).
 - 2026-12-02: Confirmed Hayes Wide Suitpant Black and Fir Black Cady are in production, aim end of December ([thread](https://mail.google.com/mail/u/0/#all/1a1ef19933ceccfd)).
@@ -51,6 +53,7 @@ English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always co
 - 2025-09/10: SS26 production booking and PO (inferred from the subjects).
 
 # Open threads
+- Dia statement: FT 02/2471 (EUR 6,050.00) promised for 7.12, Luís asked 2026-12-10 for an update ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9))
 - Nox CF zippers: Christopher chased again 2026-12-10, no Dia answer yet ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5))
 - 2026-12-09: Luís asked Christopher urgently to update the care labels for Kelvin, Field Coat and Field Jacket (Kriss in cc); no answer visible ([thread](https://mail.google.com/mail/u/0/#all/1a25a7093fcd4701))
 - Nox CF zipper shortage on S and M: Luís to check and come back; Livid asked Dia to cover replacement and freight, not yet confirmed ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5))
