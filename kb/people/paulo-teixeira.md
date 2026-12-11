@@ -23,6 +23,7 @@ Kriss and Paulo work on season production (SS27 now, FW26 deliveries, FW27 sampl
 English. "Hello Paulo," / "Hope you are well.", signed "Best / Kristoffer" or with the signature block only. Direct and short. He chases with one-liners ("Did you see the above…"). He copies Christopher Stangeby, and usually Charlie Selvig and Jens Olav Dankertsen, on production matters.
 
 # History
+- 2026-12-11: Kriss chased Mill-Tex (Sandra, Paulo) again for 1st PPS ETDs and bulk delivery dates, asking for both by Monday 14.12. Christopher noted Paulo had written that the missing PPS (Alpha, Atohi, Relier 2nd) go out 11.12; Kriss confirmed the PPS point is clear. Batch 1 and 2 delivery dates still open ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49)).
 - 2026-11-11: Sent Kriss Dia Exemplar's account statement (overdue about EUR 15,000) ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9)).
 - 2026-12-09: Kriss replied on Mill-Tex MO-SS27-08: Livid's plan adds up to about 1,410 pcs, not 1,100; asked Paulo to check no styles were added by mistake ([thread](https://mail.google.com/mail/u/0/#all/1a2510ae58837b92))
 - 2026-12-09: Kriss replied on Stork MO-SS27-06 (plan updated, PPS and delivery dates requested, Portugal-staying goods invoiced to Livid Jeans Unipessoal) ([thread](https://mail.google.com/mail/u/0/#all/1a259c63cb7da0e4))

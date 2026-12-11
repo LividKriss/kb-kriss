@@ -23,6 +23,7 @@ Day-to-day contact for manufacture orders, the SS27 production plan, pattern fil
 English. "Hello Helena," then "Hope you are well." Short and direct; she writes "Dear Kristoffer" and signs "Best Regards, Helena Isabel".
 
 # History
+- 2026-12-11: Received the Threadflow notice for SH-00196 (Japan Blue, ODA25315 64.3 m and YM1310 2-BK 20 m, air via DHL, est. delivery 18.12); asked to confirm on arrival ([thread](https://mail.google.com/mail/u/0/#all/1a264c204f69be19)).
 - 2026-12-10: Closed, no mail since 2026-11-26: Claim: Aiden FW26 (MO-0007), measurements over spec
 - 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval
 - 2026-11-24: Closed, no mail since 2026-11-10: Silk fabric in customs
@@ -33,7 +34,7 @@ English. "Hello Helena," then "Hope you are well." Short and direct; she writes 
 - 2026-11-09: Kriss asked her to chase the silks stuck in customs. She had been told the 3 rolls were on the way, due that week.
 
 # Open threads
-- None.
+- SH-00196: Stork to confirm arrival (est. 18.12) ([thread](https://mail.google.com/mail/u/0/#all/1a264c204f69be19))
 
 # Links
 - Organization: [Stork Texteis, Lda](kb://livid/organizations/manufacturers/stork-texteis.md)

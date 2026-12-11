@@ -23,6 +23,7 @@ She is Livid's long-standing sales contact at Somelos; the 3-year index has 144 
 English. "Hello Fernanda," and "Hope you are well.", then a short request, signed "Kristoffer" or "Best / Kristoffer". He usually copies Christopher Stangeby, and often Paulo Teixeira (tex-challenge.com) and Jens Olav Dankertsen. He apologises plainly for order mistakes ("Sorry for spam of emails"). She replies "Dear Kristoffer" and is brief.
 
 # History
+- 2026-12-11: On PO-00182, told Jens Olav all samples deliver in January, weeks 02-04. Asked Livid to confirm the Oxfortor designs (col. 000015 as des. 0032/000015, and des. 0032/000085) because the PO lacks design indications ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c)).
 - 2026-11-27: Closed, no mail since 2026-11-13: Livid Jeans
 - 2026-11-20: Closed, no mail since 2026-11-06: Purchase Order
 - 2026-11-17: Closed, no mail since 2026-09-01: Urgent
@@ -40,7 +41,7 @@ English. "Hello Fernanda," and "Hope you are well.", then a short request, signe
 - 2026-01-21: Bulk lead time was 10–14 weeks; orders placed then would arrive around weeks 17–19.
 
 # Open threads
-- None.
+- PO-00182: Livid owes confirmation of the Oxfortor designs (0032/000015, 0032/000085) ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c))
 
 # Links
 - Organization: [Somelos Tecidos SA](kb://livid/organizations/suppliers/somelos.md)
