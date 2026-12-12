@@ -32,38 +32,47 @@ kb_roots:
 categories: [colleague, board-owner, manufacturer, supplier, wholesale-customer, 3pl-client, sales-agent, consumer,
              advisor, authority, landlord, investor, partner-press, vendor-sales, private]
 
+# max_words: size limit for the doc body in words (livid-kb AGENTS.md §9 R3, CFO 2026-12-12).
+# validate.py warns above it; the nightly KB upkeep run compacts or flags the doc. No limit = none.
 types:
   Person:
     template: templates/person.md
     folders: [people]
+    max_words: 800
     required: [emails, category]      # organization: kb://livid/organizations/... (optional for private)
     review_every: 365d
   Voice Profile:
     template: templates/voice-profile.md
     folders: [voice]
+    max_words: 1500
     required: [applies_to]            # a category, a list of categories, or `all`
     review_every: 180d
   Rule:
     template: templates/rule.md
     folders: [email, desk]
+    max_words: 800
     required: [applies_to]            # a category, a list, `all`, or a kb:// / bundle path
     review_every: 90d
   Process:
     template: templates/process.md
     folders: [email, desk]
+    max_words: 2500
     required: [autonomy]
     review_every: 90d
   Area:
     template: templates/area.md
     folders: [areas]
+    max_words: 1000
     required: []
     review_every: 90d
   Note:
     template: templates/note.md
     folders: [notes]
+    max_words: 800
     required: []
     review_every: 365d
   Decision:
     template: templates/decision.md
     folders: [notes]
+    max_words: 1000
     required: []

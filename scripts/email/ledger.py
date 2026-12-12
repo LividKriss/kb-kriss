@@ -203,12 +203,50 @@ def cmd_repeats(args):
         print(f"{kind} → {key} · {len(v)}x · against {len(against)} · {cases}")
 
 
+KRISS_TOP = {"people", "voice", "email", "notes", "desk", "areas"}
+
+
+def norm_doc(doc: str) -> str:
+    """One spelling per KB doc (livid-kb AGENTS.md §8): kb://livid/<path>.md or kb://kriss/<path>.md.
+    The ledger holds kb://…, livid-kb/kb/…, kb-kriss/kb/…, kb/… and bare bundle paths for the same doc."""
+    d = (doc or "").strip()
+    for pre, kb in (("kb://livid/", "livid"), ("kb://kriss/", "kriss"),
+                    ("livid-kb/kb/", "livid"), ("kb-kriss/kb/", "kriss")):
+        if d.startswith(pre):
+            rest = d[len(pre):]
+            break
+    else:
+        rest = d[3:] if d.startswith("kb/") else d.lstrip("/")
+        kb = "kriss" if rest.split("/")[0] in KRISS_TOP else "livid"
+    rest = rest.lstrip("/")
+    if rest and not rest.endswith(".md"):
+        rest += ".md"
+    return f"kb://{kb}/{rest}"
+
+
+# Ledger kinds about changing the KB itself, not using a doc for a case.
+NOT_USES = {"kb-instruction", "kb-review", "kb-governance"}
+
+
 def cmd_uses(args):
-    rows = read(DECISIONS)
+    """Uses of a doc and its stage (AGENTS.md §8): new (0), tried (1-2), established (3+) counted as
+    unchanged acceptances since the last correction (an answer `changed` or `rejected` citing the doc)."""
+    rows = sorted(read(DECISIONS), key=lambda r: r.get("at", ""))
     for doc in args:
-        used = [r for r in rows if doc in (r.get("docs") or [])]
+        key = norm_doc(doc)
+        used = [r for r in rows if key in {norm_doc(x) for x in (r.get("docs") or [])}
+                and r.get("kind") not in NOT_USES]
         c = collections.Counter(r.get("answer") for r in used)
-        print(f"{doc} · used {len(used)} · unchanged {c['agree']} · changed {c['changed']} · rejected {c['rejected']}")
+        since = 0
+        for r in used:
+            if r.get("answer") in ("changed", "rejected"):
+                since = 0
+            elif r.get("answer") == "agree":
+                since += 1
+        stage = "established" if since >= 3 else "tried" if since else "new"
+        dates = ",".join(r.get("at", "")[:10] for r in used if r.get("answer") == "agree")
+        print(f"{key} · used {len(used)} · unchanged {c['agree']} · changed {c['changed']} · "
+              f"rejected {c['rejected']} · since last correction {since} · stage {stage} · agree dates {dates}")
 
 
 # --- tasks (kb/desk/tasks.md) ---

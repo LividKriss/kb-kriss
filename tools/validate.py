@@ -282,6 +282,9 @@ def main(argv):
             elif fm.get("category") not in (None, "private", "consumer"):
                 r.warn(f, "no `organization` (expected for non-private contacts)")
 
+        mw = (types.get(fm.get('type')) or {}).get('max_words') if isinstance(fm, dict) else None
+        if mw and len(body.split()) > mw:
+            r.warn(f, f"size: {len(body.split())} words, limit {mw} for {fm.get('type')} (AGENTS.md §9 R3)")
         n = len(TODO_RE.findall(body))
         if n:
             todos[f] = n
