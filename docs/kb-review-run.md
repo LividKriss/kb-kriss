@@ -1,5 +1,7 @@
 # Weekly KB review — instructions for the Claude Code scheduled task
 
+**Retired 2026-12-12** (CFO, second confirmation in chat): replaced by the nightly KB upkeep run (livid-kb `docs/kb-upkeep-run.md`) and the KB items and Friday *KB week* block in the morning brief (livid-kb AGENTS.md §8). Kept as history only; do not run.
+
 The scheduled task's prompt only says: *"Follow docs/kb-review-run.md in /Users/kristoffer/kb-kriss."* Runs Fridays 13:00 on Kriss's MacBook Air, as a chat he answers by number. What the review covers is set in `../livid-kb/AGENTS.md` §8; this file says how to run it. Where they disagree, AGENTS.md wins.
 
 **Model:** Opus 5.5, medium effort (it proposes rule and autonomy changes). Bulk reading (log entries, docs past `stale_after`, TODO lists) goes to Sonnet subagents that return one line per item.

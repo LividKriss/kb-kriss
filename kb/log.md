@@ -1,5 +1,10 @@
 # Change log
 
+## 2026-12-12
+
+- **Update** AGENTS.md §5: Git exception for the nightly KB upkeep cloud run (CFO, second confirmation in chat 2026-12-12).
+- **Update** Weekly KB review retired (livid-kb AGENTS.md §8, CFO second confirmation in chat 2026-12-12): `docs/kb-review-run.md` marked retired, scheduled task deleted; `docs/brief-run.md` step 12 and `email/brief.md` item 10 show up to 3 KB items a day and a Friday *KB week* block; `email/email-links.md`, `desk/tasks.md`, `notes/model-routing.md`, AGENTS.md (write-path and second-confirmation lines) updated. `schema/types.yaml` `max_words` and a size warning in `tools/validate.py`. `scripts/email/ledger.py uses`: one spelling per doc (kb://…), stage (new/tried/established) counted since the last correction, KB-editing decisions not counted as uses.
+
 ## 2026-12-11
 
 - **Update** Mac agent run 2026-12-11 18:14: forwarded 4 (Birkenstock to Retail voucher address, Lisama invoice and credit note and Siluete invoice to Jeans voucher address), 1 to Ole Eivind (Birkenstock), 1 customs filed (UPS import, LJAS); suppliers Birkenstock, Lisama, Siluete; entities Livid Retail AS, Livid Jeans AS. Left for the brief: reminders (Mizuno, Spabo, Navapi, Ingvild 10252/10253), Texgoios statement of open items in the Tex-Challenge claim thread, Siluete 156 (prototype by UPS, T5 task to add: ledger.py not available to this agent).

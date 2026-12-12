@@ -12,7 +12,7 @@ applies_to: all
 ---
 
 # Applies to
-Every time an agent shows Kriss an email, a thread or a task that came from an email, in any chat or run: the morning [brief](/email/brief.md) (numbered rows, *Still open*, *Rest*, FYI, batches, follow-ups), the afternoon sweep, the bilagsmottak review (kb://livid/finance/bookkeeping/processes/bilag-review.md), the weekly KB review, the task list, and ordinary chats ("show me what's open", "which Lowell is this?").
+Every time an agent shows Kriss an email, a thread or a task that came from an email, in any chat or run: the morning [brief](/email/brief.md) (numbered rows, *Still open*, *Rest*, FYI, batches, follow-ups), the afternoon sweep, the bilagsmottak review (kb://livid/finance/bookkeeping/processes/bilag-review.md), the KB items and the Friday *KB week* block, the task list, and ordinary chats ("show me what's open", "which Lowell is this?").
 
 # Rules
 - **One link per email, always** (Kriss, 2026-12-09: "Whenever you present emails to me, I want the link to the original email. Sometimes I would want to look through more of the context."). Every email, thread or email-sourced task named to Kriss carries a link to the Gmail thread. No exceptions for short lists, batches, one-liners, re-listings or follow-ups in the same chat.
