@@ -25,16 +25,22 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 - Product and sample questions go to Christopher. Kriss handles payments, POs and portal questions.
 
 # History
+- 2024-07–08: SS25 pricing and specs (Sweeny/Stack/Carmy) and Petter Korseth AS invoices (from subjects).
 - 2026-12-10: Relayed that Bellanza confirms direct shipment of the 38 Guin pcs to South Korea on Livid's UPS account; waits for Livid's packing list ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
 - 2026-12-10: Closed, no mail since 2026-11-26: Mail correspondence style Lora
 - 2026-12-09: Kriss's correction sent (cc Petter Korseth, Christopher, Charlie): Korea direct shipment is Bellanza to Nawa, 38 pcs Guin (MO-SS27-09); Springair 34 pcs by air to Norway, bulk probably by sea; Kriss asked for box count and dimensions of the Turtle bulk. Maria will inform Springair and ask Bellanza whether they can ship direct ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
 - 2026-12-09: Asked again (to Christopher, cc Kriss) for the Korea quantities and shipping details, and for Livid's decision on the delayed Turtle; sent tracking and the list of Springair shipment samples (Lora sample with new lining included). Kriss's reply drafted: correction, the Korea direct shipment is Bellanza to Nawa (38 pcs) with the Hanam-si address; Springair's 34 pcs for an important customer go to Norway by air, the rest by sea ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
 - 2026-12-07: Relayed Springair: Turtle shipping sample to the client 16 Dec, bulk ETD about 23 Dec; asked Christopher how to handle Turtle before Christmas, and asked Kriss for delivery address, booking method and quantities for the South Korea direct shipment ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
-- 2026-12-02: Asked Mona and Gustaf when Livid closes for Christmas (office closing for parcel receipt, days not reachable by email) ([thread](https://mail.google.com/mail/u/0/#all/1a2367015084b364)).
 - 2026-12-04: Relayed Springair's SS27 update: only Turtle waits for the correct YKK zipper (Springair receives them 14 Dec, ETD 20 Dec); other styles finished, bulk can ship next week; asked Kriss for the South Korea delivery address and quantity per style ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
 - 2026-12-03: Kriss asked her for the Springair SS27 shipment-sample ETD and whether Springair can ship part of the order direct to a wholesale customer in South Korea; she will ask Springair and come back ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
+- 2026-12-02: Asked Mona and Gustaf when Livid closes for Christmas (office closing for parcel receipt, days not reachable by email) ([thread](https://mail.google.com/mail/u/0/#all/1a2367015084b364)).
 - 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval
 - 2026-11-27: Closed, no mail since 2026-11-13: Tompkins — PPS comments
+- 2026-11-11: Chased Charlie on Huzhou's behalf for an answer on the Tompkins price; Charlie confirmed USD 215.55/pc the same day.
+- 2026-11-10: Asked on Springair's behalf whether the Lora skirt can be altered (length or a lining) to make it sellable; Charlie declined ([thread](https://mail.google.com/mail/u/0/#all/1a1c54f1d80e6526))
+- 2026-10-15: Bellanza confirmed (via Maria) receipt of the SS27 deposit, ordered bulk yarn and approved the SS27 production plan; Kriss paid the deposit 2026-10-13.
+- 2026-10-14: Springair gave the size split for Lora Paper Yarn White, 71 pcs incl. 1 shipping sample.
+- 2026-10-06: Kriss held back Bellanza's 30% deposit for MO-SS27-09 until yarn and delivery dates were confirmed; Bellanza confirmed 30.12 ex factory.
 
 Earlier: Springair SS27: Turtle waits for the correct YKK zipper; Korea direct shipment is Bellanza to Nawa (38 pcs Guin, MO-SS27-09). Lora skirt alteration declined by Charlie (10.11). Bellanza SS27 prices confirmed with 15% surcharge; deposit paid 13.10, held until yarn dates confirmed. Springair PO MO-SS27-04 (8 styles, 370 pcs). Kriss asks that shipping documents say Invoice, not proforma (09.07).
 

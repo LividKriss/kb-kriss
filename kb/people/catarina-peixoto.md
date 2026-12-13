@@ -24,15 +24,20 @@ English. "Hello Catarina," then clear step-by-step explanations of portal featur
 
 # History
 - 2026-12-10: Replied to Charlie: lining ref. 700 for women's styles, PANAMA for men's ([thread](https://mail.google.com/mail/u/0/#all/1a25f41078ff0fcc)).
+- 2026-12-01: Closed, no mail since 2026-11-17: Lisama — Updated production plan
 - 2026-11-30: She sent two boxes to Livid (SMS pieces; PP protos and PPS). Only 9 of the 10 November SMS went, as Tori Japan Dive was still at the laundry ([thread](https://mail.google.com/mail/u/0/#all/1a1599a2ecd822bd))
 - 2026-11-30: Christopher told her FW27 SMS will use the new Panama Trimmings leather patches (85x60 mm) instead of those in the 19 Oct overviews; Lisama will place them on samples not yet cut; UPS tracking given 12-01, due 12-02 ([thread](https://mail.google.com/mail/u/0/#all/1a22c3ff5985cc0c))
-- 2026-12-01: Closed, no mail since 2026-11-17: Lisama — Updated production plan
 - 2026-11-26: Closed, no mail since 2026-11-12: Pending matters for Lisama ??
 - 2026-11-25: Closed, no mail since 2026-11-11: Shrinkage samples measurements — SS27 production
 - 2026-11-17: Answered Kriss's status and ETD list inline: Solace Japan Moon is not approved on Lisama's side (a problem with the fly, raised with Christopher the day before); ETDs only once KA7731 and COD77 MD-SO fabric is received; Lean and Lane Japan Dawn PP protos and Anson Version 2 are not a priority; Heave and Heave Version 2 PP protos are being made with changed fabric and wash; Tori Twisted and Lemmy Japan Moon are cut, new ETD to be discussed with Emanuel; no fabric for Kaylan Japan Moon.
 - 2026-11-17: Closed, no mail since 2026-10-22: Problems with Deliveries Dates
 - 2026-11-17: Closed, no mail since 2026-10-20: Livid — FW27 SMS overview
 - 2026-11-17: Closed, no mail since 2026-10-21: New Sample Request — SR-FW27-003
+- 2026-11-12: Kriss said most of her portal requests are fixed, incl. a Portuguese language switch remembered per user, and asked her to test and check the translations.
+- 2026-11-11: Christopher sent Livid's comments on all the SS27 shrinkage samples (zip) and asked whether the format works.
+- 2026-11-10: Said the portal's "pending matters" email (Passamar labels, incoming shipment) was unclear. Kriss explained: it asks Lisama to confirm sample ETDs, plans, requested stock moves and receipt of untracked deliveries; email replies are also fine. She then asked for: a Portuguese portal, a fabric column per sample, confirming ETDs for selected samples only, and no stock info under Labels. Same day she sent the SS27 shrinkage-sample measurements (resent as Excel at Christopher's request); Lisama wants to start cutting soon.
+- 2026-10-28: Christopher sent Catarina the FW27 SMS priority list per batch (10 pcs November, 16 end December).
+- 2026-10-20: FW27 SMS (SR-FW27-003, 39 samples): Lisama can do 26 (10 in Nov, 16 by end Dec); Catarina aligning wash names with Christopher.
 
 Earlier: Portal: first label order TRO-00011 placed via portal 19.10 (Passamar); Portuguese language switch added 12.11; 'pending matters' email asks Lisama to confirm sample ETDs and plans. FW27 SMS: Lisama can do 26 of 39 samples (10 Nov, 16 end Dec). Solace Japan Moon not approved on Lisama's side (fly). Lisama capped prototypes at 16 per month (29.09).
 

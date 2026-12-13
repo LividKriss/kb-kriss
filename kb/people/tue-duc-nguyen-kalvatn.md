@@ -33,6 +33,11 @@ Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC
 - 2026-12-04: Anne (MAS) asked Kriss which address the Rambler Walnut return goes to ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54)).
 - 2026-12-03: Replied to MAS (Anne), Kriss in cc: Rambler Walnut return taken back as part of the swap; MAS pays freight; asked Kriss to give Anne the return address ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54)).
 - 2026-12-03: Forwarded a Brødrene Johannessen warranty claim (same model and wash as the Modo claim); Ole answered Livid credits it ([thread](https://mail.google.com/mail/u/0/#all/1a23c2b989103792)).
+- 2026-12-01 — NNor: Kriss spoke with Tue; LO-0047 cancelled. Chimi: reply drafted promising both overdue invoices paid by 18.12.
+- 2026-11-18: Tue answered on NNor: no talks since the last meeting about returns/changes to their AW order; in August (with Ole Eivind) it was agreed NNor would send an overview of what to return and change, to him and Ole Eivind, and it has not arrived. He did not know the AW order is undelivered. He proposes being open with NNor about payment terms and will phone them himself ([thread](https://mail.google.com/mail/u/0/#all/1a1e8a1a98d9029d))
+- 2026-11-12: Kriss answered that white Initial shirts are expected back mid-December ([thread](https://mail.google.com/mail/u/0/#all/1a1a81c153cd6310))
+- 2026-11-06/10: Forwarded the Brødrene Johannessen Jekta restock; Kriss confirmed LO-0093 (63 pieces, some sizes missing, one pair sponsored). Tue offered to pass the shortfalls on to the customer ([thread](https://mail.google.com/mail/u/0/#all/1a1b1023bdb180d5))
+- 2026-10-29: Sent restock requests from Rolfsen (marked-up sheet) and Bogart (Kai, Barnes, Miko, Fuller), and asked Livid to credit three sponsor trousers (Rolfsen, Bogart, Walero).
 
 Earlier: Brødrene Johannessen warranty claim: Ole decided Livid credits it (03.12). Chimi: Kriss promised both overdue invoices paid by 18.12 (01.12). NNor: LO-0047 cancelled; payment terms to be handled openly, Tue phones them (18.11). Earlier: NNOR restock held until overdue invoices paid (05.2026, in debt collection); Phrase first order split in two deliveries; Loom order system and portal announced 02.09.
 

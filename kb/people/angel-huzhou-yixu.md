@@ -25,15 +25,20 @@ Supplier relationship through the agent Petter Korseth AS (on cc). Day to day Ch
 
 # History
 - 2026-12-11: Angel sent the Tompkins 2nd PP by UPS and asked for approval comments on receipt without delay. Christopher found the tracking number not yet active; she said the parcel awaited UPS pick-up, tracking visible 12-12, arrival Tuesday 12-15 at the latest ([thread](https://mail.google.com/mail/u/0/#all/1a2642bfcf094814)).
-- 2026-11-24: Charlie chose button option A for Tompkins bulk production ([thread](https://mail.google.com/mail/u/0/#all/1a2642bfcf094814)).
 - 2026-12-09/10: Angel chased the bulk lining payment; Kriss answered invoice 026959 paid 12-09 and asked Cervotessile to ship; lining sent 12-10, Angel acknowledged ([thread](https://mail.google.com/mail/u/0/#all/1a22f364aa7a729c))
 - 2026-12-03: Kriss told Cervotessile to invoice the 25 m Tompkins lining to Livid Jeans AS and ship it to Angel with tracking ([thread](https://mail.google.com/mail/u/0/#all/1a22f364aa7a729c)).
 - 2026-12-01: Angel said the bulk leather is ready and only bulk lining is missing for the 2nd PP; she asked urgently (cc Cervotessile Suzhou). Kriss replied that Livid has not ordered or supplied lining and believed she sourced it from Cervotessile; Angel replied her quotation never includes lining, Cervotessile is Livid's designated lining supplier, and asked Kriss to confirm ([thread](https://mail.google.com/mail/u/0/#all/1a22f364aa7a729c))
+- 2026-11-24: Charlie chose button option A for Tompkins bulk production ([thread](https://mail.google.com/mail/u/0/#all/1a2642bfcf094814)).
 - 2026-11-18: Angel confirmed she will arrange the custom-made bulk leather production as soon as possible (after Kriss said the 30% deposit for PI 226HZYX2035A is coming).
 - 2026-11-17: Closed, no mail since 2026-10-19: LIVID-SS27 BULK-New Sample Comments
 - 2026-11-17: Closed, no mail since 2026-10-19: Pending matters for Huzhou
 - 2026-11-17: Closed, no mail since 2026-09-11: Sourcing FW27 ... SAMPLE INVOICE FOR SS27
 - 2026-11-16: Tompkins PO received. After the deposit, bulk leather takes at least 25 days, then a 2nd PP, then at least 10 days for bulk. Delivery date only after the 2nd PP comments. Horn buttons (3 options, 36L) sent by DHL 11-17; Charlie to choose.
+- 2026-11-11: Tompkins bulk price of USD 215.55/pc excluding lining (she quoted it 11-05 for the fold-edge finish and +6 cm hem) confirmed by Charlie; the updated PO is to follow from Kriss, then she issues the PI for the deposit. Charlie also asked her again to source corozo button options.
+- 2026-10-22: Charlie chose the button for the Tompkins PPS after Angel sourced four options.
+- 2026-10-19: Custom-made leather ready; Angel to send the Tompkins PPS for workmanship, size and leather check.
+- 2026-09-21–30: SS27 Tompkins quantity (12 pcs) sent; stock leather sold out and custom leather needs about 100 garments MOQ. Kriss (09-22) asked her to check options for that small quantity; she had another supplier custom-make leather for the PPS (about 20 days).
+- 2026-09-10: Kriss apologised for the late SS27 sample-charge payment (chased since 07-30) and registered it for payment pending USD purchase.
 
 Earlier: Tompkins: bulk price USD 215.55/pc excl. lining confirmed 11.11; custom leather needs a 30% deposit first, bulk leather 25+ days, 2nd PP, then 10+ days bulk. Charlie chose button option A (24.11). Lining ordered via Cervotessile, invoice 026959 paid 09.12. MO-0008 Binou scarves placed 17.04, balance paid 14.07.
 

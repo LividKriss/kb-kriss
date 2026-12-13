@@ -33,6 +33,11 @@ English. He opens with "Hello Mafalda," and often adds "Hope you are well." He s
 - 2026-11-17: Closed, no mail since 2026-10-20: FW: PEDIDO ACESSÓRIOS PROD LIVID SS27 (PTAC.2026/350)
 - 2026-11-13: She sent Passamar's stock for the Eplehuset order: care label S3178/AE1 445 pcs, Eplehuset woven label 102238 895 pcs, size label 91523 in all eight sizes (L 218 up to XS 931).
 - 2026-10-20: Kriss confirmed that P12041/CP1 replaces the out-of-stock S3178/I1 100% cotton care label for Texgoios's SS27 order. She confirmed that the 110257 quantity is 3,570, not 357,000.
+- 2026-10-16: On TRO-00009 (C19499 vintage hangtags to the Oslo office), she flagged that she had confirmed the wrong quantity (12,000 is correct, not 24,000) and supplied the price (see the organization doc).
+- 2026-10-13: TRO-00005 for Siluete was cancelled because the overriders had no size breakdown. It was replaced on 2026-10-14 by TRO-00007, with a per-size overrider breakdown.
+- 2026-10-08: PO-00164 (S3178 care label, 10,800 pcs), where she corrected the price. She had trouble signing in to the portal, so Kriss added price editing on 2026-10-08 and Livid added a password sign-in option, which worked by 2026-10-12.
+- 2026-10-08: Christopher asked for a full overview of Livid artworks and reference codes. She is sending it in parts: card references on 2026-10-12, P12041 satin labels on 2026-10-20.
+- 2026-09-30: She confirmed PO-00163 (S3182, 102016) in the portal and asked to be able to log produced quantities. Kriss pointed her to the "Made all" / "Declare now" flow.
 
 Earlier: Since 28.09 all label orders go through the Passamar portal; Passamar sends transfer documents for each stock movement to partners (since 07.05). TRO-00005 cancelled (no size breakdown), replaced by TRO-00007. Eplehuset order stock sent 13.11. P12041/CP1 replaces out-of-stock S3178/I1 care label for Texgoios SS27.
 
