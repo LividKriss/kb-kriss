@@ -33,20 +33,8 @@ English. "Hello Catarina," then clear step-by-step explanations of portal featur
 - 2026-11-17: Closed, no mail since 2026-10-22: Problems with Deliveries Dates
 - 2026-11-17: Closed, no mail since 2026-10-20: Livid — FW27 SMS overview
 - 2026-11-17: Closed, no mail since 2026-10-21: New Sample Request — SR-FW27-003
-- 2026-11-12: Kriss said most of her portal requests are fixed, incl. a Portuguese language switch remembered per user, and asked her to test and check the translations.
-- 2026-11-11: Christopher sent Livid's comments on all the SS27 shrinkage samples (zip) and asked whether the format works.
-- 2026-11-10: Said the portal's "pending matters" email (Passamar labels, incoming shipment) was unclear. Kriss explained: it asks Lisama to confirm sample ETDs, plans, requested stock moves and receipt of untracked deliveries; email replies are also fine. She then asked for: a Portuguese portal, a fabric column per sample, confirming ETDs for selected samples only, and no stock info under Labels. Same day she sent the SS27 shrinkage-sample measurements (resent as Excel at Christopher's request); Lisama wants to start cutting soon.
-- 2026-10-28: Christopher sent Catarina the FW27 SMS priority list per batch (10 pcs November, 16 end December).
-- 2026-10-20: FW27 SMS (SR-FW27-003, 39 samples): Lisama can do 26 (10 in Nov, 16 by end Dec); Catarina aligning wash names with Christopher.
-- 2026-10-19: First label order through the portal (TRO-00011, about 63k pcs) placed and confirmed by Passamar; first delivery 2026-11-04.
-- 2026-10-18: Christopher approved using Lisama's leftover QR/Transparency labels (mixing two layouts); new Nilörn labels shipped 2026-10-20.
-- 2026-10-13: Catarina flagged Passamar portal gaps (labels for new styles, overriders per size). Kriss fixed overriders per size, sent SS27 care labels and the MO-SS27-03 item report; confirmed the file 2026-10-15.
-- 2026-10-02: Kriss sent the SS27 production plan to Emanuel and Catarina; Lisama countered with capped quantities per date (see organization doc).
-- 2026-09-29: Lisama capped prototypes at 16 per month (Emanuel; Catarina cc'd).
-- 2026-05-21: Wrong overriders on Burley Japan Kobe Blue; Kriss asked for a credit note (about €250); replacements shipped 2026-06-03.
-- 2025-12-22: Asked for updated EANs to reprint Barnes Japan Black barcodes; Kriss sent them 2026-01-16.
-- 2025-11-13: SS26 Bulk 1 (PO-00778) delivery plan; Kriss set priorities (Beth Japan Dive first).
-- 2025-10-23: SS26 Bulk 2 (PO-00795): care label file, S3178/AK1 composition corrected to 99% cotton 1% PU; barcodes sent 2025-11-10.
+
+Earlier: Portal: first label order TRO-00011 placed via portal 19.10 (Passamar); Portuguese language switch added 12.11; 'pending matters' email asks Lisama to confirm sample ETDs and plans. FW27 SMS: Lisama can do 26 of 39 samples (10 Nov, 16 end Dec). Solace Japan Moon not approved on Lisama's side (fly). Lisama capped prototypes at 16 per month (29.09).
 
 # Open threads
 - Pocket linings: Catarina answered 2026-12-10 (ref. 700 women's, PANAMA men's, tech files attached); supplier/composition per variant not stated ([thread](https://mail.google.com/mail/u/0/#all/1a25f41078ff0fcc))

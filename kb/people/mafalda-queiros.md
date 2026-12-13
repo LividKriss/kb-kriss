@@ -33,15 +33,8 @@ English. He opens with "Hello Mafalda," and often adds "Hope you are well." He s
 - 2026-11-17: Closed, no mail since 2026-10-20: FW: PEDIDO ACESSÓRIOS PROD LIVID SS27 (PTAC.2026/350)
 - 2026-11-13: She sent Passamar's stock for the Eplehuset order: care label S3178/AE1 445 pcs, Eplehuset woven label 102238 895 pcs, size label 91523 in all eight sizes (L 218 up to XS 931).
 - 2026-10-20: Kriss confirmed that P12041/CP1 replaces the out-of-stock S3178/I1 100% cotton care label for Texgoios's SS27 order. She confirmed that the 110257 quantity is 3,570, not 357,000.
-- 2026-10-16: On TRO-00009 (C19499 vintage hangtags to the Oslo office), she flagged that she had confirmed the wrong quantity (12,000 is correct, not 24,000) and supplied the price (see the organization doc).
-- 2026-10-13: TRO-00005 for Siluete was cancelled because the overriders had no size breakdown. It was replaced on 2026-10-14 by TRO-00007, with a per-size overrider breakdown.
-- 2026-10-08: PO-00164 (S3178 care label, 10,800 pcs), where she corrected the price. She had trouble signing in to the portal, so Kriss added price editing on 2026-10-08 and Livid added a password sign-in option, which worked by 2026-10-12.
-- 2026-10-08: Christopher asked for a full overview of Livid artworks and reference codes. She is sending it in parts: card references on 2026-10-12, P12041 satin labels on 2026-10-20.
-- 2026-09-28: Kriss launched the Passamar supplier portal, and from then on all label orders go through it. Officocta pushed back, so Kriss created their first order for them on 2026-09-30.
-- 2026-09-30: She confirmed PO-00163 (S3182, 102016) in the portal and asked to be able to log produced quantities. Kriss pointed her to the "Made all" / "Declare now" flow.
-- 2026-05-07: Kriss asked for a record of all stock movements to partners. Passamar agreed to send transfer documents for each shipment from then on (Celeste sends them).
-- 2026-03-27: Kriss ordered 10,000 S3841 envelopes for Norway (ready around 2026-05-07).
-- 2025-10-08: Kriss placed a stock order of about 42,000 labels. The new "Made in EU" label 117220 was sampled and approved on 2025-10-24.
+
+Earlier: Since 28.09 all label orders go through the Passamar portal; Passamar sends transfer documents for each stock movement to partners (since 07.05). TRO-00005 cancelled (no size breakdown), replaced by TRO-00007. Eplehuset order stock sent 13.11. P12041/CP1 replaces out-of-stock S3178/I1 care label for Texgoios SS27.
 
 # Open threads
 - GT 2026/859, 77 Heave labels without label order: asked 2026-12-09; Mafalda answered 2026-12-10 (Lisama ordered 500, received 423, asked for the remainder; no answer yet on who ordered the 77; 2026-12-11 Kriss set the going-forward rule and she acknowledged) ([thread](https://mail.google.com/mail/u/0/#all/1a251c47401caba5))

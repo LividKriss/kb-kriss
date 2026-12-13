@@ -1,5 +1,10 @@
 # Change log
 
+
+## 2026-12-13
+
+- **Update** KB upkeep (cloud 2026-12-13): compacted History on 10 Person notes (Ole Eivind Siggerud, Catalina Gurau, Tue Duc Nguyen Kalvatn, Charlie Selvig, Maria Furdal, Margit Woldseth, Catarina Peixoto, Angel Huzhou Yixu, Emanuel Fertuzinhos, Mafalda Queirós) to the 10 newest lines plus a short Earlier paragraph; closed-thread lines dropped; 5 brief items added.
+
 ## 2026-12-12
 
 - **Update** AGENTS.md §5: Git exception for the nightly KB upkeep cloud run (CFO, second confirmation in chat 2026-12-12).

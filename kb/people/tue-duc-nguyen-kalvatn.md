@@ -33,33 +33,8 @@ Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC
 - 2026-12-04: Anne (MAS) asked Kriss which address the Rambler Walnut return goes to ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54)).
 - 2026-12-03: Replied to MAS (Anne), Kriss in cc: Rambler Walnut return taken back as part of the swap; MAS pays freight; asked Kriss to give Anne the return address ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54)).
 - 2026-12-03: Forwarded a Brødrene Johannessen warranty claim (same model and wash as the Modo claim); Ole answered Livid credits it ([thread](https://mail.google.com/mail/u/0/#all/1a23c2b989103792)).
-- 2026-12-01 — NNor: Kriss spoke with Tue; LO-0047 cancelled. Chimi: reply drafted promising both overdue invoices paid by 18.12.
-- 2026-11-18: Tue answered on NNor: no talks since the last meeting about returns/changes to their AW order; in August (with Ole Eivind) it was agreed NNor would send an overview of what to return and change, to him and Ole Eivind, and it has not arrived. He did not know the AW order is undelivered. He proposes being open with NNor about payment terms and will phone them himself ([thread](https://mail.google.com/mail/u/0/#all/1a1e8a1a98d9029d))
-- 2026-11-17: Closed, no mail since 2026-10-29: Fwd: Supplering Livid
-- 2026-11-17: Closed, no mail since 2026-10-29: Bogart supplering
-- 2026-11-17: Closed, no mail since 2026-11-03: Spons
-- 2026-11-17: Closed, no mail since 2026-11-03: Fwd: MD1-000712
-- 2026-11-17: Closed, no mail since 2026-11-03: Reklamasjon
-- 2026-11-17: Closed, no mail since 2026-10-09: Fwd: Spons Livid mm
-- 2026-11-17: Closed, no mail since 2026-10-06: Fwd: Ny bukse
-- 2026-11-17: Closed, no mail since 2026-10-01: Fwd: NNOR faktura
-- 2026-11-17: Closed, no mail since 2026-09-23: Fwd: Ombytte — Miko
-- 2026-11-17: Closed, no mail since 2026-09-18: Aw26 ordrer
-- 2026-11-17: Closed, no mail since 2026-09-17: Spons
-- 2026-11-17: Closed, no mail since 2026-09-04: Fwd: Feilproduksjon!
-- 2026-11-12: Kriss answered that white Initial shirts are expected back mid-December ([thread](https://mail.google.com/mail/u/0/#all/1a1a81c153cd6310))
-- 2026-11-06/10: Forwarded the Brødrene Johannessen Jekta restock; Kriss confirmed LO-0093 (63 pieces, some sizes missing, one pair sponsored). Tue offered to pass the shortfalls on to the customer ([thread](https://mail.google.com/mail/u/0/#all/1a1b1023bdb180d5))
-- 2026-10-29: Sent restock requests from Rolfsen (marked-up sheet) and Bogart (Kai, Barnes, Miko, Fuller), and asked Livid to credit three sponsor trousers (Rolfsen, Bogart, Walero).
-- 2026-10-08: Asked Livid to credit MAS for an approved Barnes claim that still has no credit note. For a Bogart sponsor trouser, Livid offered a replacement trouser instead of a credit.
-- 2026-09-16: Chased the status of AW26 deliveries (Rolfsen, BJ). Kriss shared a delivery schedule that is updated as things change and said the jeans were delayed by Japanese denim supply.
-- 2026-09-02: Kriss announced the new Loom order system and customer portal to the agents and retailers, and asked each retailer which email should receive invoices.
-- 2026-06-10: NNOR asked to swap goods and cut its AW26 order. Kriss agreed to a swap and to resizing the order at sell-in, and said NNOR's unpaid invoices had gone to debt collection.
-- 2026-05-19–28: BJ returns and credit muddle (only 1 of 4 boxes had been credited). Kriss sent a credit note of about 60K, took back a double delivery and chased about 190K overdue. Tue was copied.
-- 2026-05-22: Kriss asked Chimi (a brand Tue represents, which Livid buys from) for a further delay on its overdue invoices, citing temporary liquidity pressure.
-- 2026-05-22: Credit notes sent for Modo claims that had been chased since March (MD1-000613/645/663).
-- 2026-05-06: Kriss held back NNOR's restock until overdue invoices were paid.
-- 2026-03-12–30: Phrase's first order was too large for a 100K credit after Kriss's credit check. It was split into two deliveries, the second after the first is paid.
-- 2026-02-23 – 04-09: Mark & Brandy never clarified its SS26 order (first sent as a Word file on 2025-09-10). Kriss released the reserved stock on 04-09.
+
+Earlier: Brødrene Johannessen warranty claim: Ole decided Livid credits it (03.12). Chimi: Kriss promised both overdue invoices paid by 18.12 (01.12). NNor: LO-0047 cancelled; payment terms to be handled openly, Tue phones them (18.11). Earlier: NNOR restock held until overdue invoices paid (05.2026, in debt collection); Phrase first order split in two deliveries; Loom order system and portal announced 02.09.
 
 # Open threads
 - BJ claims (Kai 30/32, Miko 32/32): Ole Eivind said 2026-12-10 Livid credits both ([thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44))

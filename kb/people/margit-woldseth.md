@@ -33,19 +33,8 @@ Norwegian. "Hei Margit," usually followed by "Håper alt er bra.", signed "Krist
 - 2026-11-19: Margit sent the invitation for Fri 2026-11-20 at 09:00; she will try to come to Livid in person, with a Teams link as backup (T-bane closure in Oslo; she must be elsewhere by 12:00). Kriss replied that was fine ([thread](https://mail.google.com/mail/u/0/#all/1a1edc33eef2e88e)).
 - 2026-11-18: Kriss asked for a follow-up meeting on Friday 2026-11-20 to present this year's results, the forecast and Livid's thinking on financing (fixing the funding structure and temporary needs), with Jens in copy. Margit: fine, preferably before 12:00. Kriss proposed 09:00, in person at Livid's office if possible ([thread](https://mail.google.com/mail/u/0/#all/1a1edc33eef2e88e))
 - 2026-11-17: Closed, no mail since 2026-10-30: Møte i dag
-- 2026-11-17: Closed, no mail since 2026-09-09: Fornyelse garanti EKsfin: Kriss said he would check the external remarks the bank flagged. Neither t
-- 2026-10-30: Kriss asked for a status meeting the same day to go through fresh figures (with Jens).
-- 2026-10-30: Margit flagged SMN's foreign-payment system change (international payments unavailable 5 Nov 15:30 to 9 Nov 11:00). Kriss thanked her.
-- 2026-09-09: Eksfin working-capital guarantee renewal. Kriss confirmed about 30% export share for Livid Jeans AS. The bank flagged external remarks (reminders sent to the wrong address) for Kriss to check.
-- 2026-08-30: Kriss sent figures to July and a status update (strategy shift from growth to profitability, cost cuts, production delays).
-- 2026-08-13: Kriss sent the 2025 group accounts with the auditor's report, after the 30.06 covenant deadline.
-- 2026-07-09: The bank confirmed it saw no breach for the late annual accounts or for a one-day overdraft caused by an FX settlement. The temporary overdraft increase runs to Dec 2026 and needs a new credit assessment after that.
-- 2026-05-28: Margit and her manager visited the Livid office. Kriss handed over the 2026 budgets.
-- 2026-02-26: Rent guarantee for Livid Retail AS (Markveien, landlord Spabo) issued, after collection cases on Retail were cleared.
-- 2026-02-17: A DNB Næringseiendom "påkrav" on a rent guarantee turned out to be only a notice. The case was closed.
-- 2026-02-09: The bank notified a breach of the FX derivative limit. Kriss will review the hedging need before summer.
-- 2025-12-05: Request to increase the overdraft facility with an Eksfin guarantee sent for decision. The temporary increase was granted (inferred from the 2026-07-09 thread).
-- 2025-10-13: 9-month instalment holiday, to June 2026, on the loans outside the growth/Eksfin guarantees. This followed 3 months granted in July 2025.
+
+Earlier: Financing 2026: Kriss presented results and forecast 20.11 and sent materials 24.11; proposed NOK 2–3m equity, a bank match and no instalments in 2027. Margit cannot open a new case until the bank's external remarks (reminders sent to the wrong address) are removed. Earlier: Eksfin guarantee renewal (09.09); overdraft increase runs to Dec 2026; rent guarantee for Retail issued 26.02; FX derivative limit breach noted 09.02.
 
 # Open threads
 - Financing request: documents sent 24.11; waiting for the bank's answer on matching and avdragsfrihet 2027 ([thread](https://mail.google.com/mail/u/0/#all/1a20c81cc0040031))

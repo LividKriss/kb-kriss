@@ -35,22 +35,8 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 - 2026-12-03: Kriss asked her for the Springair SS27 shipment-sample ETD and whether Springair can ship part of the order direct to a wholesale customer in South Korea; she will ask Springair and come back ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).
 - 2026-11-30: Closed, no mail since 2026-11-16: Production plan SS27 for approval
 - 2026-11-27: Closed, no mail since 2026-11-13: Tompkins — PPS comments
-- 2026-11-17: Closed, no mail since 2026-10-26: FW: Production plan SS27 for approval — Livid/Bellanza
-- 2026-11-17: Closed, no mail since 2026-10-26: New Manufacture Order — MO-SS27-04
-- 2026-11-17: Closed, no mail since 2026-10-19: Pending matters for Springair
-- 2026-11-17: Closed, no mail since 2026-08-28: FW: 2025.10.27---2026.08.20 SAMPLE COST LIST — Springair
-- 2026-11-11: Chased Charlie on Huzhou's behalf for an answer on the Tompkins price; Charlie confirmed USD 215.55/pc the same day.
-- 2026-11-10: Asked on Springair's behalf whether the Lora skirt can be altered (length or a lining) to make it sellable; Charlie declined ([thread](https://mail.google.com/mail/u/0/#all/1a1c54f1d80e6526))
-- 2026-10-15: Bellanza confirmed (via Maria) receipt of the SS27 deposit, ordered bulk yarn and approved the SS27 production plan; Kriss paid the deposit 2026-10-13.
-- 2026-10-14: Springair gave the size split for Lora Paper Yarn White, 71 pcs incl. 1 shipping sample.
-- 2026-10-06: Kriss held back Bellanza's 30% deposit for MO-SS27-09 until yarn and delivery dates were confirmed; Bellanza confirmed 30.12 ex factory.
-- 2026-09-29: Bellanza confirmed SS27 prices (15% surcharge included; Agot repriced).
-- 2026-09-28: Maria checked Springair PO MO-SS27-04 (8 styles, 370 pcs) before Livid sent it via the portal; Livid asked for mid-November delivery.
-- 2026-09-22: Bellanza's FW26 remainder (SBW26-068) was paid in advance and shipped by UPS Expedited.
-- 2026-09-10: Kriss sent SS27 production bookings for Bellanza and Springair through Maria.
-- 2026-08-19: Kriss paid the Springair FW26 sea-freight balance (about USD 24k) after reminders. He noted the factory had deducted its bank fees from the deposit.
-- 2026-07-09: Kriss asked Springair to mark the shipping documents "Invoice", not "proforma"; they corrected it.
-- 2024-07–08: SS25 pricing and specs (Sweeny/Stack/Carmy) and Petter Korseth AS invoices (from subjects).
+
+Earlier: Springair SS27: Turtle waits for the correct YKK zipper; Korea direct shipment is Bellanza to Nawa (38 pcs Guin, MO-SS27-09). Lora skirt alteration declined by Charlie (10.11). Bellanza SS27 prices confirmed with 15% surcharge; deposit paid 13.10, held until yarn dates confirmed. Springair PO MO-SS27-04 (8 styles, 370 pcs). Kriss asks that shipping documents say Invoice, not proforma (09.07).
 
 # Open threads
 - Springair/Korea: Bellanza confirmed 2026-12-10; Livid owes the packing list. Still open: Springair's answer on Turtle box count/dimensions and the Lora lining sample ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))

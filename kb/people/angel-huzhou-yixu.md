@@ -34,17 +34,8 @@ Supplier relationship through the agent Petter Korseth AS (on cc). Day to day Ch
 - 2026-11-17: Closed, no mail since 2026-10-19: Pending matters for Huzhou
 - 2026-11-17: Closed, no mail since 2026-09-11: Sourcing FW27 ... SAMPLE INVOICE FOR SS27
 - 2026-11-16: Tompkins PO received. After the deposit, bulk leather takes at least 25 days, then a 2nd PP, then at least 10 days for bulk. Delivery date only after the 2nd PP comments. Horn buttons (3 options, 36L) sent by DHL 11-17; Charlie to choose.
-- 2026-11-11: Tompkins bulk price of USD 215.55/pc excluding lining (she quoted it 11-05 for the fold-edge finish and +6 cm hem) confirmed by Charlie; the updated PO is to follow from Kriss, then she issues the PI for the deposit. Charlie also asked her again to source corozo button options.
-- 2026-10-22: Charlie chose the button for the Tompkins PPS after Angel sourced four options.
-- 2026-10-19: Custom-made leather ready; Angel to send the Tompkins PPS for workmanship, size and leather check.
-- 2026-09-21–30: SS27 Tompkins quantity (12 pcs) sent; stock leather sold out and custom leather needs about 100 garments MOQ. Kriss (09-22) asked her to check options for that small quantity; she had another supplier custom-make leather for the PPS (about 20 days).
-- 2026-09-10: Kriss apologised for the late SS27 sample-charge payment (chased since 07-30) and registered it for payment pending USD purchase.
-- 2026-09-10: Tompkins Black first sample reviewed: proceed to PPS (SR-SS27-077).
-- 2026-06-23–07-14: MO-0008 bulk ready in mid-June. Livid first wanted shipping on 07-24; Huzhou asked to ship sooner because of the humid season. Kriss paid the balance (deposit deducted) on 07-14 and asked for UPS Expedited.
-- 2026-06-15: Binou shipment samples (Dachs, Porcelain) approved; bulk to ship on Livid's UPS account.
-- 2026-05-21: Transparency/QR labels arrived without holes; Huzhou borrowed a machine to punch them.
-- 2026-04-17: MO-0008 (Binou fur scarves) placed.
-- 2026-01-04: FW26 samples sent by DHL (inferred from subject).
+
+Earlier: Tompkins: bulk price USD 215.55/pc excl. lining confirmed 11.11; custom leather needs a 30% deposit first, bulk leather 25+ days, 2nd PP, then 10+ days bulk. Charlie chose button option A (24.11). Lining ordered via Cervotessile, invoice 026959 paid 09.12. MO-0008 Binou scarves placed 17.04, balance paid 14.07.
 
 # Open threads
 - Tompkins 2nd PP (UPS, sent 2026-12-11, expected by 12-15): Livid to comment on approval when received; Angel waits for the comment before bulk ([thread](https://mail.google.com/mail/u/0/#all/1a2642bfcf094814))
