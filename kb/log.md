@@ -3,6 +3,7 @@
 
 ## 2026-12-13
 
+- **Update** 10 Person notes compacted by the 13.12 KB upkeep run restored to their 15 newest History lines by date (the run kept 10 by list position, against livid-kb AGENTS.md §9 R2): angel-huzhou-yixu, catalina-gurau, catarina-peixoto, charlie-selvig, emanuel-fertuzinhos, mafalda-queiros, margit-woldseth, maria-furdal, ole-eivind-siggerud, tue-duc-nguyen-kalvatn. Source: run commit 9271e5a.
 - **Update** KB upkeep (cloud 2026-12-13): compacted History on 10 Person notes (Ole Eivind Siggerud, Catalina Gurau, Tue Duc Nguyen Kalvatn, Charlie Selvig, Maria Furdal, Margit Woldseth, Catarina Peixoto, Angel Huzhou Yixu, Emanuel Fertuzinhos, Mafalda Queirós) to the 10 newest lines plus a short Earlier paragraph; closed-thread lines dropped; 5 brief items added.
 
 ## 2026-12-12
