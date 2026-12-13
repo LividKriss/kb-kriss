@@ -50,7 +50,7 @@ Also on request ("go through my email", "inbox zero"): part B in that chat.
    - an `AI/Waiting` thread whose counterpart has answered (in the thread or another one, [actions](/email/actions.md));
    - an `AI/Action` alert the system shows resolved (e.g. a Loom Webshipper issue now shipped);
    - an open task whose system or sent mail shows it done (closed with `ledger.py task-close <id> --note "<evidence>"`);
-   - an item Kriss has already dealt with: his own sent mail in any thread, or a KB History line, shows it done (e.g. the claim already made to the supplier). In approval mode ([brief format](/email/brief.md), Exceptions) these are **not** closed before presenting; they are listed as High "close" items for his word.
+   - a *housekeeping close* ([brief format](/email/brief.md), Exceptions; Kriss, 2026-12-13): High, and settled by Kriss's own sent mail or a KB History line, FYI, owned by a colleague, waiting on the counterpart after his latest question, or an HR notice, with none of the guards there. Guarded items stay High "close" rows for his word.
 
    Close = `scripts/email/gt done <thread>`, then `ledger.py thread-close`. Apply the brief state: leave out hidden ("later") items until their date, and move items shown twice without an answer to *Still open*.
 2. **Investigate and recommend** (livid-kb AGENTS.md §7a; Kriss, 2026-11-19): every remaining item is checked before it is shown, not after Kriss asks.

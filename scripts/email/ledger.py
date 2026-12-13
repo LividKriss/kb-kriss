@@ -170,13 +170,30 @@ def pct(a: int, n: int) -> str:
     return f"{100 * a // n}%" if n else "-"
 
 
+# Old ledger kinds counted as one kind of decision (Kriss, second confirmation 2026-12-13).
+# New decisions use the canonical kind directly.
+KIND_ALIASES = {
+    "close-handled": "housekeeping-close",
+    "close-handled-colleague": "housekeeping-close",
+    "archive-fyi": "housekeeping-close",
+    "thread-close": "housekeeping-close",
+    "waiting-supplier-reply": "housekeeping-close",
+    "hr-archive": "housekeeping-close",
+}
+
+
+def kind_of(r: dict) -> str:
+    k = r.get("kind") or "?"
+    return KIND_ALIASES.get(k, k)
+
+
 def cmd_stats(args):
     days = int(args[1]) if args[:1] == ["--days"] else 28
     rows = [r for r in since(days) if r.get("answer") not in (None, "none", "later")]
     by_kind = collections.defaultdict(list)
     by_conf = collections.defaultdict(list)
     for r in rows:
-        by_kind[r["kind"]].append(r)
+        by_kind[kind_of(r)].append(r)
         by_conf[r.get("conf", "?")].append(r)
     print(f"Decisions answered, last {days} days: {len(rows)}")
     print("By confidence: " + " · ".join(
@@ -193,11 +210,11 @@ def cmd_repeats(args):
     groups = collections.defaultdict(list)
     for r in read(DECISIONS):
         if r.get("decision_key") and r.get("answer") in ("agree", "changed"):
-            groups[(r["kind"], r["decision_key"])].append(r)
+            groups[(kind_of(r), r["decision_key"])].append(r)
     for (kind, key), v in sorted(groups.items(), key=lambda kv: -len(kv[1])):
         if len(v) < m:
             continue
-        against = [x for x in read(DECISIONS) if x.get("kind") == kind and x.get("decision_key") not in (key, None)
+        against = [x for x in read(DECISIONS) if kind_of(x) == kind and x.get("decision_key") not in (key, None)
                    and x.get("answer") in ("agree", "changed")]
         cases = "; ".join(f"{x['at'][:10]} {x.get('counterpart', '')}".strip() for x in v[-5:])
         print(f"{kind} → {key} · {len(v)}x · against {len(against)} · {cases}")
