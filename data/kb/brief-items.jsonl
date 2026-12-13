@@ -5,3 +5,5 @@
 {"kind": "split", "doc": "kb://livid/systems/threadflow.md", "rec": "Split the Threadflow page into linked pages per feature.", "conf": "M", "reason": "3,400 words against 2,500; History is short, so a split is the only way down.", "grounds": "KB: systems/threadflow.md (draft); kb_upkeep report 2026-12-13", "id": "kb-20261213-1563", "status": "open", "added": "2026-12-13"}
 {"id": "kb-20261213-9afb", "status": "closed", "answer": "done in chat 13.12: compacted and facts lifted instead of split", "closed": "2026-12-13"}
 {"id": "kb-20261213-7f2f", "status": "closed", "answer": "done in chat 13.12: compacted and facts lifted instead of split", "closed": "2026-12-13"}
+{"id": "kb-20261213-4e3c", "status": "closed", "answer": "done in chat 13.12: build notes moved out, regrouped by topic", "closed": "2026-12-13"}
+{"id": "kb-20261213-1563", "status": "closed", "answer": "done in chat 13.12: build notes moved out, regrouped by topic", "closed": "2026-12-13"}
