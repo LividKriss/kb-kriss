@@ -424,3 +424,47 @@
 {"ask": "No fraktetikett for repair order 15956 (RS-1027) to Svalbard; Posten/Bring?", "at": "2026-12-14T05:51:01+00:00", "by": "cloud-sort", "conf": "L", "grounds": "no KB rule read", "kind": "internal-question", "label": "AI/Reply", "last_msg_at": "2026-12-12T16:17:46Z", "rec": "Answer how Svalbard repair shipments are booked", "state": "Fwd 12.12", "thread": "1a26b0bdb746552b", "who": "Christopher (Trondheim)"}
 {"ask": "Texgoios proposes EUR 4 600 credit on AW26 claims P260050; accept?", "at": "2026-12-14T05:51:01+00:00", "by": "cloud-sort", "conf": "L", "grounds": "claim terms are Kriss's decision", "kind": "supplier-claim", "label": "AI/Reply", "last_msg_at": "2026-12-11T16:42:20Z", "rec": "Decide on credit proposal (money): Kriss decides", "state": "Proposal 11.12 16:42", "thread": "1a0f1bebf9882224", "who": "Paulo Teixeira (Tex-Challenge) for Texgoios"}
 {"ask": "Invoice 10053 to Livid Retail AS", "at": "2026-12-14T05:51:01+00:00", "by": "cloud-sort", "conf": "L", "grounds": "PDF not read", "kind": "invoice", "label": "AI/Invoice", "last_msg_at": "2026-12-12T11:19:37Z", "rec": "Mac agent reads and routes", "state": "Received 12.12, PDF not read", "thread": "1a269fae166f77af", "who": "Dino Dikic (Fiken)"}
+{"at": "2026-12-14T08:35:23+01:00", "closed": true, "thread": "1a269fae166f77af"}
+{"at": "2026-12-14T08:49:47+01:00", "closed": true, "thread": "1a27357314cc1295 1a273571133e4850 1a27356f86c86308 1a27356d1ccfb1f3 1a27356b0a1672e9 1a273568c590e7a9 1a2735684b5b0e42 1a2735669d43fc4b 1a273564ca49eadd 1a27355ffc36dd89 1a27355e74ff3d33 1a27355dd659ad26 1a1a63475f0be13b 1a273132b950980c 1a26eab9b5973e63"}
+{"at": "2026-12-14T08:49:49+01:00", "closed": true, "thread": "1a25cb56bfe1cd9e"}
+{"at": "2026-12-14T09:00:08+01:00", "closed": true, "thread": "1a27357314cc1295"}
+{"at": "2026-12-14T09:00:10+01:00", "closed": true, "thread": "1a273571133e4850"}
+{"at": "2026-12-14T09:00:11+01:00", "closed": true, "thread": "1a27356f86c86308"}
+{"at": "2026-12-14T09:00:13+01:00", "closed": true, "thread": "1a27356d1ccfb1f3"}
+{"at": "2026-12-14T09:00:14+01:00", "closed": true, "thread": "1a27356b0a1672e9"}
+{"at": "2026-12-14T09:00:16+01:00", "closed": true, "thread": "1a273568c590e7a9"}
+{"at": "2026-12-14T09:00:17+01:00", "closed": true, "thread": "1a2735684b5b0e42"}
+{"at": "2026-12-14T09:00:19+01:00", "closed": true, "thread": "1a2735669d43fc4b"}
+{"at": "2026-12-14T09:00:20+01:00", "closed": true, "thread": "1a273564ca49eadd"}
+{"at": "2026-12-14T09:00:22+01:00", "closed": true, "thread": "1a27355ffc36dd89"}
+{"at": "2026-12-14T09:00:23+01:00", "closed": true, "thread": "1a27355e74ff3d33"}
+{"at": "2026-12-14T09:00:25+01:00", "closed": true, "thread": "1a27355dd659ad26"}
+{"at": "2026-12-14T09:00:27+01:00", "closed": true, "thread": "1a1a63475f0be13b"}
+{"at": "2026-12-14T09:00:28+01:00", "closed": true, "thread": "1a273132b950980c"}
+{"at": "2026-12-14T09:00:30+01:00", "closed": true, "thread": "1a26eab9b5973e63"}
+{"at": "2026-12-14T09:02:46+01:00", "closed": true, "thread": "1a2365ed1ef37e3a"}
+{"at": "2026-12-14T09:02:47+01:00", "closed": true, "thread": "1a2315c2cb84b67a"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "H", "rec": "close: log as Threadflow change request", "state": "presented 14.12 row 1", "thread": "1a2509328f7798cd"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "H", "rec": "close: log as Loom change requests", "state": "presented 14.12 row 1", "thread": "1a240d1f95e23318"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "M", "rec": "don't renew DEAR; check 28.10 dump downloaded before 01:00; archive notice + Emonkey", "state": "presented 14.12 row 2", "thread": "1a271d96bc4d1909"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "M", "rec": "archive with DEAR notice", "state": "presented 14.12 row 2", "thread": "1a19bff6f2275892"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "M", "rec": "reply: undo does not refund; check store first", "state": "presented 14.12 row 3", "thread": "1a26b10f03b30277"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "M", "rec": "reply Emanuel: Asta end-Jan batch + SS27 points", "state": "presented 14.12 row 4", "thread": "1a25b44cdb0fd23d"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "M", "rec": "covered by row 4 reply", "state": "presented 14.12 row 4", "thread": "1a2170ac4fae0bb0"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "M", "rec": "close: FW26 remainder delivered; open lines in row 4", "state": "presented 14.12 row 4", "thread": "1a0a3f4aac9d4085"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "M", "rec": "reply Maria with 38-pc packing list; confirm SR-SS27-110 in transit", "state": "presented 14.12 row 7", "thread": "1a23bc6f3358d2dd"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "M", "rec": "check resupply xlsx, send OC to Jørgen", "state": "presented 14.12 row 8", "thread": "1a27300a02126ef5"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "M", "rec": "send 2025 tax return PDF to Innowin", "state": "presented 14.12 row 9", "thread": "1a0a9b10a72cf46e"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "M", "rec": "reply Mathilde: include prep time", "state": "presented 14.12 row 10", "thread": "1a2179d3278f7134"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "check Pio for 1396/1397/1399, reply Elisabeth", "state": "presented 14.12 row 11", "thread": "1a2645c31b4a6b07"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "reply: book Svalbard manually; carrier your call", "state": "presented 14.12 row 12", "thread": "1a26b0bdb746552b"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "reply Delfina: ready at Cadica, not dispatched", "state": "presented 14.12 row 13", "thread": "1a17ce34d8d6f2dd"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "reply Emanuel on Miko claims (records, inspection)", "state": "presented 14.12 row 14", "thread": "1a17739e265580de"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "part of row 14", "state": "presented 14.12 row 14", "thread": "1a21beecad6678c8"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "part of row 14", "state": "presented 14.12 row 14", "thread": "1a25ca2c1ca8e60b"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "Texgoios credit 4,600 vs 5,193: your call", "state": "presented 14.12 row 15", "thread": "1a0f1bebf9882224"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "UBO declaration: your input", "state": "presented 14.12 row 18", "thread": "19d71117bea687e9"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "→ bilag review, answer after", "state": "presented 14.12 row 19", "thread": "1a1d56b6fb8caa17"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "→ bilag review", "state": "presented 14.12 row 19", "thread": "1a264552551ea3e0"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "→ bilag review", "state": "presented 14.12 row 19", "thread": "1a23fd774e2f0feb"}
+{"at": "2026-12-14T09:05:38+01:00", "by": "brief", "conf": "L", "rec": "→ bilag review", "state": "presented 14.12 row 19", "thread": "1a1ca48fe9c87ba9"}
