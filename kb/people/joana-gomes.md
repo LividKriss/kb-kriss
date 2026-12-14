@@ -23,6 +23,7 @@ Fabric orders for Livid's SS27 production, since 2026-06 in this file. POs are s
 English. "Hello Joana," / "Hello Fernanda,", short and direct, signs "Best, Kristoffer". Copies Christopher Stangeby and Fernanda, and sometimes Jens Olav and Paulo Teixeira (Tex-Challenge).
 
 # History
+- 2026-12-11: Replied on PO-00187: Somelos has booked Oxfortor 0032 colours 000015 and 000085 and will deliver to Afonso asap ([thread](https://mail.google.com/mail/u/0/#all/1a25cba3363cf8ab))
 - 2026-12-10: Sent the confirmation chart for PO-00182 (18 lines, delivery months 02–04/2027, prices to follow); Jens Olav asked if some are March/April ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c)). Asked which design Kriss means on PO-00187 ([thread](https://mail.google.com/mail/u/0/#all/1a25cba3363cf8ab)).
 - 2026-12-10: Christopher chased PO-00182 again and asked for per-article ETDs while prices are calculated; samples due early February ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c)).
 - 2026-12-04: Christopher chased PO-00182 again (Joana and Fernanda). Joana replied that some articles are new, so prices are being calculated and will be sent together; no date given. Christopher accepted ([thread](https://mail.google.com/mail/u/0/#all/1a21731972d72f1c)).

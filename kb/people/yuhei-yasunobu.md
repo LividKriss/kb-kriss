@@ -23,6 +23,8 @@ In Japan Blue threads since 2025-05 (SS26 sampling). Has been Livid's main Japan
 English. Kriss writes "Hello Yuhei," (Christopher and Yasu himself use "Yasu"). Short, direct lines, often itemised per article (e.g. "COD7245-SF – Cancelled."). Signs "Kristoffer" or "Best, Kristoffer". Copies Christopher, operations@livid.no, Reiichiro Yoshida and Issei Takahashi.
 
 # History
+- 2026-12-11: On PO-00185 Christopher said Livid wants selvedge like RS6244-03 (13-14 oz) and RS811-3R (10-12 oz); Yasu will send swatches ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15))
+- 2026-12-11: Confirmed the other ODA25315 lines on PO-00150 (for Siluete) had arrived at the packing warehouse and should ship next week ([thread](https://mail.google.com/mail/u/0/#all/1a0813e9ed21694c))
 - 2026-12-11: Yasu confirmed shipment of #OAD25292 and YM1020 on PO-00185 and that no selvedge denim is available to ship early next year (next free stock around autumn 2027). Christopher asked for shipping information once dispatched and an overview of stock expected around next autumn ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15)).
 - 2026-12-09/10: Advised against #RS6244-03 and #RS811-3R on PO-00185; Christopher held both and asked for alternative articles and colour cards ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15)).
 - 2026-12-09: Issei Takahashi (Japan Blue) reported ODA25315 64.3 m ready (PO-00150); Christopher confirmed DAP via DHL (JPY 111,910) and asked ready date of the Siluete lines ([thread](https://mail.google.com/mail/u/0/#all/1a0813e9ed21694c))

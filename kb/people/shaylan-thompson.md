@@ -23,6 +23,7 @@ A new US wholesale account from 2026-03, handled with Ole Eivind (sales). Ole ru
 English. Opens with "Hey Shaylan" / "Hello Shaylan", signs "Best, Kristoffer". Explains terms and pricing in detail with numbered options. Usually copies Ole Eivind, Jens Olav and Sarah at YOKIE.
 
 # History
+- 2026-12-14: Asked Kriss to confirm receipt of the Sept–Oct consignment payouts; sent the November consignment sales report and asked for the November invoice ([thread](https://mail.google.com/mail/u/0/#all/1a035ab0345d7fad)).
 - 2026-11-30: Closed, no mail since 2026-11-16: Livid FW26 delivery
 - 2026-11-16: Livid is selling well; she will send a short restock list (low items plus extra styles). Ole will process it.
 - 2026-11-06: Confirmed she received the Sept–Oct consignment invoice and sent the payout (asked Kriss to confirm receipt).

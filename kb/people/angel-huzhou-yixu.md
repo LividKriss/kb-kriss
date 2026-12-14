@@ -24,6 +24,7 @@ Supplier relationship through the agent Petter Korseth AS (on cc). Day to day Ch
 - About Huzhou matters Kriss often answers the agent (Maria Furdal) in Norwegian instead, copying Christopher and Petter Korseth.
 
 # History
+- 2026-12-14: Angel asked Christopher to check and confirm the bulk sticker layout (hangtag and polybag) for Tompkins ([thread](https://mail.google.com/mail/u/0/#all/1a273132b950980c)).
 - 2026-12-11: Angel sent the Tompkins 2nd PP by UPS and asked for approval comments on receipt without delay. Christopher found the tracking number not yet active; she said the parcel awaited UPS pick-up, tracking visible 12-12, arrival Tuesday 12-15 at the latest ([thread](https://mail.google.com/mail/u/0/#all/1a2642bfcf094814)).
 - 2026-12-09/10: Angel chased the bulk lining payment; Kriss answered invoice 026959 paid 12-09 and asked Cervotessile to ship; lining sent 12-10, Angel acknowledged ([thread](https://mail.google.com/mail/u/0/#all/1a22f364aa7a729c))
 - 2026-12-03: Kriss told Cervotessile to invoice the 25 m Tompkins lining to Livid Jeans AS and ship it to Angel with tracking ([thread](https://mail.google.com/mail/u/0/#all/1a22f364aa7a729c)).
