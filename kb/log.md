@@ -1,6 +1,8 @@
 # Change log
 
 ## 2026-12-14
+
+- **Update** Morning brief 2026-12-14: rows 20 (H 1 · M 9 · L 10), sent 7 (Christopher, Maria, Eskil, Delfina, Paulo, Sandra DXF, Catalina), closed 39, tasks +4 (Dino Dikic, Pontoglio, Miko internal, Innowin), Retro order LO-0117 placed, KB writes 2 (livid-kb Unipessoal ownership, UPS Svalbard). Pending send: Charlie forward (4), Jørgen (8). Son Venin held to 16.12.
 - **Update** Brief screen reverted (Kriss, chat 2026-12-14, after the voice test: big slides for small emails make the brief slower; stay with the chat brief and scheduled tasks). `email/brief.md`, `docs/brief-run.md`, `notes/model-routing.md` and `.claude/settings.json` restored to their versions before today's change; `scripts/brief/` and its data in Application Support deleted.
 - **Update** `email/brief.md` screen rules: speech follows the screen, one or two sentences about the slide on screen only, no recaps (Kriss, voice test 2026-12-14).
 
@@ -9,6 +11,8 @@
 
 
 ## 2026-12-14
+
+- **Update** Morning brief 2026-12-14: rows 20 (H 1 · M 9 · L 10), sent 7 (Christopher, Maria, Eskil, Delfina, Paulo, Sandra DXF, Catalina), closed 39, tasks +4 (Dino Dikic, Pontoglio, Miko internal, Innowin), Retro order LO-0117 placed, KB writes 2 (livid-kb Unipessoal ownership, UPS Svalbard). Pending send: Charlie forward (4), Jørgen (8). Son Venin held to 16.12.
 - **Update** Morning brief on a full-screen brief screen, by voice (Kriss, chat 2026-12-14: present it visually, grouped, clean, with more on request; Claude keeps control of the screen; voice conversation through Claude's voice mode; approved work in the background while moving on). New `scripts/brief/` (`deck` command, local server with instant push, display-only page, PDF page rendering; data in Application Support, not the repo). `email/brief.md` new *On the screen, by voice* rules; `docs/brief-run.md` steps 14–15 (deck, slide by slide, background helpers on Sonnet/Opus, chat fallback); open question to Kriss whether the reply layer counts as shown in full; pilot until a real brief has run; `notes/model-routing.md`. `.claude/settings.json` allows `scripts/brief/deck` (Kriss's explicit yes in chat 2026-12-14).
 
 - **Update** Email KB sync (cloud 2026-12-14 07:02): 1 ✓ Email sort (cloud 2026-12-14 06:50) present · 2 ✓ one `[KB-inbox]` draft (full-business QC policy, needs second confirmation, held until the Octa claim settles), left in place · 3 ✓ KB sync: 100 threads without `AI/KB-synced` (2 pages); 78 bulk-labelled (newsletters, platform, invoice, customs, HR, Loom/Replit notices); 20 substantive read by 2 subagents, 10 Person notes got History lines (Angel, Jørgen Rosenlund, Shaylan, Joana Gomes, Paulo Teixeira, Emanuel, Delfina, Patricia Faísca, Yuhei Yasunobu, Walter Manfroi) · 4 ✓ follow-ups: all 10 Waiting threads from the last 14 days checked, counterpart replied last in 8 (no task), the other 2 already have tasks; none added or closed · 5 ✓ no reply drafts · 6 ✓ stale sweep in run report · 8 ✓ Gmail drafts untouched. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
