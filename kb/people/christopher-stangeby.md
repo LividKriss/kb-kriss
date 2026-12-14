@@ -24,6 +24,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - Christopher chases Kriss on pending supplier payments (short reminders); Kriss replies with the action taken.
 
 # History
+- 2026-12-14: Closed, no mail since 2026-11-30: Threadflow Fixes
 - 2026-12-10/11: Forwarded a Rajapack back-in-stock notice (RGPG1622, zip bags 160x220 mm) and asked whether Livid has a Raja account. Kriss answered there is none and to order in the company's name; Christopher confirmed done 12-11 ([thread](https://mail.google.com/mail/u/0/#all/1a260092f90a5e7f)).
 - 2026-12-10: Forwarded We Nordic Label Studios' FW27 label and hangtag prices and asked Kriss what he thinks ([thread](https://mail.google.com/mail/u/0/#all/1a25f19549ea09bf)).
 - 2026-12-04 / 12-07: Christopher sent Lampo's FW27 sampling invoices (Q/01741 Dia, Q/01742 Stork, Q/01743 Mill-Tex) and asked Kriss for his view; on 12-07 he sent a revised Dia invoice Q/01751 replacing Q/01741 (Dia had left out a line) ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb)).
@@ -65,7 +66,6 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - Miko claims (KA7731): 2026-12-10 he counted 26 claim garments (boxes outside Kriss's office, sheet "Miko Claim"), no unsold Miko from PO-00778/PO-00725. Kriss to check Pio for old untouched stock ([thread](https://mail.google.com/mail/u/0/#all/1a25ca2c1ca8e60b))
 - Lampo — Invoice Sampling (FW27): Christopher waits for Kriss's view on Q/01742, Q/01743 and the revised Q/01751 ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb))
 - Gorgias "A note to quality control" — how to create customer return labels now; Kriss/Arnt owe the answer (draft to support ready) ([thread](https://mail.google.com/mail/u/0/#all/1a1cf144aa900a5a))
-- Threadflow Fixes — Kriss's 11-18 status sent (see History). Still open: Eplehuset shirt needs SS27 prices; thread and belt loops from Lisama on hold; Inventory on the same shipment as samples waits for a Loom change; Threadflow2 planning session proposed to Kriss ([thread](https://mail.google.com/mail/u/0/#all/1a10bdb9fb8a4dd4))
 
 # Links
 - Organization: Livid (colleague).

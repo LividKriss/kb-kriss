@@ -4,7 +4,7 @@
 The page only shows; every change comes from this command. Data (deck, attachments, state) lives in
 ~/Library/Application Support/kb-kriss/brief/, never in the repo (raw mail). Stdlib only.
 
-  deck start                 start the server (if needed) and open the full-screen window (if none is open)
+  deck start [--no-window]   start the server (if needed) and open the full-screen window (if none is open)
   deck load FILE.json        prepare attachments and show a new deck (see README.md for the format)
   deck go N|next|prev|first|last|overview
   deck show slide|message|reply|thread|sources|attachment [K [PAGE]]
@@ -16,7 +16,8 @@ The page only shows; every change comes from this command. Data (deck, attachmen
   deck job ID "label" [--done|--failed] [--note TEXT]   background work shown in the corner
   deck note "text"           one short line at the bottom of the screen ("" clears)
   deck status                where the screen is
-  deck stop                  stop the server and close the window
+  deck restart               restart the server (after a code change); the window stays
+  deck stop [--keep]         stop the server, close the window and delete the deck and attachments
 """
 import json, os, shutil, signal, subprocess, sys, threading, time, urllib.request
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
@@ -59,7 +60,7 @@ class State:
         self.cond.notify_all()
 
     def snapshot(self):
-        return {"ver": self.ver, "deck_ver": self.deck_ver, **self.ui}
+        return {"ver": self.ver, "deck_ver": self.deck_ver, "page_ver": int((HERE / "viewer.html").stat().st_mtime), **self.ui}
 
 
 S = None
@@ -128,11 +129,13 @@ def apply(cmd):
         u["scroll"] = 0 if cmd["how"] == "top" else max(0, u["scroll"] + (1 if cmd["how"] == "down" else -1))
         return True, f"scroll {u['scroll']}"
     if op == "mark":
+        group_rows = {str(r.get("n")) for s in slides() for r in s.get("items", [])}
         for t in expand(cmd["which"]):
-            i = find_slide(t)
-            if i is None:
-                return False, f"no slide {t}"
-            sid = slides()[i]["id"]
+            i = None if t in group_rows else find_slide(t)
+            if i is None and t not in group_rows:
+                return False, f"no item {t}"
+            # marks are keyed by the row number Kriss hears (slide n or a row inside a group slide)
+            sid = t if i is None else str(slides()[i].get("n", slides()[i]["id"]))
             if cmd["status"] == "open":
                 u["marks"].pop(sid, None)
             else:
@@ -174,6 +177,9 @@ def find_slide(t):
     """A slide is found by its row number n (what Kriss hears), else by id, else by 1-based position with '#'."""
     for i, s in enumerate(slides()):
         if str(s.get("n", "")) == t or s.get("id") == t:
+            return i
+    for i, s in enumerate(slides()):  # a row inside a group slide → that slide
+        if any(str(r.get("n", "")) == t for r in s.get("items", [])):
             return i
     if t.startswith("#") and t[1:].isdigit():
         return int(t[1:]) - 1
@@ -226,6 +232,9 @@ class Handler(BaseHTTPRequestHandler):
     def do_POST(self):
         if self.path != "/cmd":
             return self.send(404, {"error": "not found"})
+        # Only the deck command may drive the screen: a web page would send an Origin header.
+        if self.headers.get("Origin") or self.headers.get("Content-Type") != "application/json":
+            return self.send(403, {"ok": False, "msg": "forbidden"})
         cmd = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
         with S.cond:
             try:
@@ -323,13 +332,17 @@ def start(open_window=True):
     print(f"brief screen at {BASE}/ ({len(json.loads((DATA / 'deck.json').read_text())['slides']) if (DATA / 'deck.json').exists() else 0} slides)")
 
 
-def stop():
+def stop(wipe=False):
     subprocess.run(["pkill", "-f", f"user-data-dir={PROFILE}"], check=False)
     try:
         os.kill(int((DATA / "server.pid").read_text()), signal.SIGTERM)
     except Exception:
         pass
-    print("stopped")
+    if wipe:  # raw mail never outlives the brief (kb-kriss AGENTS.md §2.1)
+        for f in ("deck.json", "state.json"):
+            (DATA / f).unlink(missing_ok=True)
+        shutil.rmtree(FILES, ignore_errors=True)
+    print("stopped" + (", deck and attachments deleted" if wipe else ""))
 
 # ---------------------------------------------------------------- attachments
 
@@ -423,7 +436,14 @@ def main(argv):
     if op == "start":
         return start(open_window="--no-window" not in a)
     if op == "stop":
-        return stop()
+        return stop(wipe="--keep" not in a)
+    if op == "restart":  # new server code; the open window reconnects by itself
+        try:
+            os.kill(int((DATA / "server.pid").read_text()), signal.SIGTERM)
+            time.sleep(0.3)
+        except Exception:
+            pass
+        return start(open_window=False)
     if op == "load":
         return load(a[0])
     if op == "status":

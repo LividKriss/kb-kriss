@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Brief</title>
+<style>
+:root {
+  --bg: #101113; --panel: #17181b; --line: #26282c; --text: #eceae5; --muted: #8e8c87; --faint: #5d5c59;
+  --high: #74c69d; --medium: #e9b863; --low: #e77d6f; --accent: #9db7e8;
+  --u: min(1vw, 1.6vh);           /* one unit scales with the screen */
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: var(--bg); color: var(--text); overflow: hidden; cursor: none;
+  font-family: -apple-system, "SF Pro Display", "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; }
+#app { position: fixed; inset: 0; display: grid; grid-template-rows: auto 1fr auto; padding: calc(3.2*var(--u)) calc(5*var(--u)) calc(2.2*var(--u)); }
+.fade { }
+@keyframes in { from { opacity: .35 } to { opacity: 1 } }
+
+/* top bar */
+.top { display: flex; justify-content: space-between; align-items: baseline; font-size: calc(1.15*var(--u)); letter-spacing: .08em;
+  text-transform: uppercase; color: var(--muted); }
+.top .pos { font-variant-numeric: tabular-nums; }
+.pill { display: inline-flex; align-items: center; gap: .45em; padding: .3em .8em; border-radius: 99px; font-size: calc(1.1*var(--u));
+  letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line); color: var(--text); margin-left: 1.2em; }
+
+/* main stage */
+.stage { min-height: 0; display: flex; align-items: safe center; padding: calc(2*var(--u)) 0; overflow: hidden; }
+.item { width: 100%; display: grid; grid-template-columns: 1fr; gap: calc(5*var(--u)); align-items: center; }
+.item.with-att { grid-template-columns: 1.15fr 1fr; }
+.who { font-size: calc(1.6*var(--u)); color: var(--muted); margin-bottom: calc(1*var(--u)); }
+.who b { color: var(--text); font-weight: 600; }
+h1 { font-size: calc(3.2*var(--u)); line-height: 1.12; font-weight: 650; letter-spacing: -.015em; max-width: 26ch; }
+.meta { margin-top: calc(1*var(--u)); font-size: calc(1.3*var(--u)); color: var(--faint); }
+.rec { margin-top: calc(3.2*var(--u)); padding-left: calc(1.8*var(--u)); border-left: 3px solid var(--c, var(--line)); }
+.conf { font-size: calc(1.15*var(--u)); letter-spacing: .1em; text-transform: uppercase; color: var(--c); font-weight: 600; }
+.rec .what { font-size: calc(2.3*var(--u)); line-height: 1.25; margin-top: calc(.7*var(--u)); font-weight: 500; max-width: 34ch; }
+.rec .why { font-size: calc(1.55*var(--u)); line-height: 1.45; color: var(--muted); margin-top: calc(.9*var(--u)); max-width: 52ch; }
+ul.points { list-style: none; margin-top: calc(2.6*var(--u)); display: grid; gap: calc(1*var(--u)); }
+ul.points li { font-size: calc(1.55*var(--u)); line-height: 1.4; color: var(--text); padding-left: 1.2em; position: relative; max-width: 54ch; }
+ul.points li::before { content: ""; position: absolute; left: 0; top: .62em; width: .42em; height: 1px; background: var(--muted); }
+.avail { margin-top: calc(2.6*var(--u)); display: flex; gap: calc(1.6*var(--u)); font-size: calc(1.15*var(--u)); color: var(--faint);
+  letter-spacing: .06em; text-transform: uppercase; }
+.preview { display: flex; flex-direction: column; gap: calc(1*var(--u)); align-items: stretch; min-width: 0; }
+.preview .main { background: #fff; border-radius: 6px; overflow: hidden; max-height: 64vh; display: flex; justify-content: center;
+  box-shadow: 0 10px 40px rgba(0,0,0,.45); }
+.preview .main img { max-width: 100%; max-height: 64vh; object-fit: contain; display: block; }
+.preview .cap { font-size: calc(1.2*var(--u)); color: var(--muted); display: flex; justify-content: space-between; }
+.thumbs { display: flex; gap: calc(.8*var(--u)); }
+.thumbs div { width: calc(7*var(--u)); height: calc(9*var(--u)); background: #fff center/cover no-repeat; border-radius: 3px; opacity: .8; position: relative; }
+.thumbs span { position: absolute; bottom: -1.5em; left: 0; font-size: calc(1*var(--u)); color: var(--faint); }
+.nofile { background: var(--panel); color: var(--muted); border-radius: 6px; padding: calc(3*var(--u)); font-size: calc(1.4*var(--u)); }
+
+/* group */
+.group { width: 100%; }
+.group .sub { font-size: calc(1.6*var(--u)); color: var(--muted); margin-top: calc(1*var(--u)); }
+table { width: 100%; border-collapse: collapse; margin-top: calc(3.5*var(--u)); }
+td { padding: calc(1.15*var(--u)) calc(1*var(--u)); border-top: 1px solid var(--line); font-size: calc(1.55*var(--u)); vertical-align: baseline; }
+td.n { width: 3.5em; color: var(--muted); font-variant-numeric: tabular-nums; }
+td.w b { font-weight: 600; } td.w span { color: var(--muted); margin-left: .6em; }
+td.r { color: var(--text); width: 42%; }
+td.c { width: 5em; text-align: right; white-space: nowrap; }
+.dot { display: inline-block; width: .6em; height: .6em; border-radius: 50%; background: var(--c); }
+tr.marked td { color: var(--faint) !important; } tr.marked td.w b { color: var(--faint); }
+tr.marked td.c::after { content: attr(data-mark); font-size: calc(1.05*var(--u)); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+tr.marked .dot { display: none; }
+
+/* text and cover */
+.text { max-width: 70ch; }
+.stats { display: flex; gap: calc(5*var(--u)); margin-top: calc(4*var(--u)); }
+.stat .v { font-size: calc(4.2*var(--u)); font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat .l { font-size: calc(1.15*var(--u)); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-top: .3em; }
+
+/* reading layers */
+.layer { width: 100%; height: 100%; display: grid; grid-template-rows: auto 1fr; min-height: 0; }
+.layer .head { font-size: calc(1.2*var(--u)); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: calc(2*var(--u)); }
+.layer .head b { color: var(--text); letter-spacing: 0; text-transform: none; font-weight: 600; font-size: calc(1.6*var(--u)); margin-right: .8em; }
+.viewport { overflow: hidden; min-height: 0; position: relative;
+  -webkit-mask-image: linear-gradient(to bottom, #000 88%, transparent); }
+.scroller { transition: transform 140ms ease-out; }
+.body { font-size: calc(1.85*var(--u)); line-height: 1.55; white-space: pre-wrap; max-width: 66ch; color: var(--text); }
+.body .ask { background: rgba(233,184,99,.16); color: var(--medium); border-radius: 3px; padding: 0 .2em; }
+.msg + .msg { margin-top: calc(3*var(--u)); padding-top: calc(3*var(--u)); border-top: 1px solid var(--line); }
+.msg .from { font-size: calc(1.35*var(--u)); color: var(--muted); margin-bottom: calc(1*var(--u)); }
+.msg .from b { color: var(--text); font-weight: 600; }
+.msg .body { font-size: calc(1.6*var(--u)); }
+.src { font-size: calc(1.5*var(--u)); line-height: 1.5; color: var(--text); }
+.src li { margin-bottom: calc(1*var(--u)); list-style: none; } .src li span { color: var(--muted); }
+
+/* attachment */
+.attview { position: fixed; inset: 0; background: #0b0b0c; display: flex; align-items: flex-start; justify-content: center; overflow: hidden; z-index: 5; }
+.attview img { display: block; transition: transform 140ms ease-out; background: #fff; }
+.attview .cap { position: fixed; left: calc(3*var(--u)); bottom: calc(2*var(--u)); font-size: calc(1.2*var(--u)); color: var(--muted);
+  background: rgba(16,17,19,.85); padding: .5em .9em; border-radius: 6px; z-index: 6; }
+
+/* overview */
+.ov { width: 100%; columns: 3; column-gap: calc(4*var(--u)); }
+.ov section { break-inside: avoid; margin-bottom: calc(3*var(--u)); }
+.ov h3 { font-size: calc(1.1*var(--u)); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; margin-bottom: calc(1*var(--u)); }
+.ov .r { display: flex; gap: .8em; align-items: baseline; font-size: calc(1.4*var(--u)); padding: calc(.55*var(--u)) 0; border-top: 1px solid var(--line); }
+.ov .r .k { color: var(--muted); width: 1.8em; font-variant-numeric: tabular-nums; }
+.ov .r .t { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ov .r.cur .t { color: var(--accent); }
+.ov .r.done .t { color: var(--faint); }
+.ov .r .m { font-size: calc(1*var(--u)); letter-spacing: .08em; text-transform: uppercase; color: var(--faint); }
+
+/* bottom bar */
+.bottom { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: calc(3*var(--u)); }
+.note { font-size: calc(1.5*var(--u)); color: var(--text); min-height: 1.4em; }
+.jobs { font-size: calc(1.15*var(--u)); color: var(--muted); text-align: right; display: grid; gap: .35em; }
+.jobs .run::before { content: ""; display: inline-block; width: .5em; height: .5em; border-radius: 50%; background: var(--accent);
+  margin-right: .6em; animation: pulse 1.2s ease-in-out infinite; }
+.jobs .ok::before { content: "✓ "; color: var(--high); } .jobs .bad { color: var(--low); } .jobs .bad::before { content: "! "; }
+@keyframes pulse { 50% { opacity: .25 } }
+.progress { grid-column: 1 / -1; display: flex; gap: 3px; margin-top: calc(1.4*var(--u)); }
+.progress i { flex: 1; height: 3px; background: var(--line); border-radius: 2px; }
+.progress i.done { background: var(--muted); } .progress i.cur { background: var(--accent); }
+.empty { color: var(--muted); font-size: calc(2*var(--u)); }
+</style>
+</head>
+<body>
+<div id="app"><div class="top"></div><div class="stage"><div class="empty">Waiting for the brief…</div></div><div class="bottom"></div></div>
+<script>
+let deck = null, deckVer = -1, ui = null, lastKey = "", pageVer = 0;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rich = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+const CONF = { high: "var(--high)", medium: "var(--medium)", low: "var(--low)" };
+const LABEL = { done: "Done", sent: "Sent", later: "Later", task: "Task", skip: "Skipped" };
+const keyOf = s => String(s.n ?? s.id);
+
+async function loadDeck() {
+  const r = await (await fetch("/deck")).json();
+  deck = r.deck; deckVer = r.deck_ver;
+  for (const s of deck.slides || []) for (const a of s.attachments || []) for (const p of a.pages || []) { const i = new Image(); i.src = p; }
+}
+
+function connect() {
+  const es = new EventSource("/events");
+  es.onmessage = async e => {
+    const st = JSON.parse(e.data);
+    if (pageVer && st.page_ver !== pageVer) return location.reload();   // the screen's own code changed
+    pageVer = st.page_ver;
+    if (st.deck_ver !== deckVer) await loadDeck();
+    ui = st; render();
+  };
+  es.onerror = () => { es.close(); setTimeout(connect, 500); };
+}
+
+function render() {
+  if (!deck || !deck.slides || !deck.slides.length) return;
+  const s = deck.slides[Math.min(ui.cursor, deck.slides.length - 1)];
+  const key = [ui.cursor, ui.view, ui.att, deckVer].join("|");
+  const fresh = key !== lastKey; lastKey = key;
+  renderTop(s); renderStage(s, fresh); renderBottom();
+}
+
+function renderTop(s) {
+  const i = ui.cursor + 1, n = deck.slides.length;
+  const m = ui.marks[keyOf(s)];
+  $(".top").innerHTML = `<div>${esc(ui.view === "overview" ? (deck.title || "Brief") : (s.section || deck.title || "Brief"))}${m ? `<span class="pill">${LABEL[m.status] || esc(m.status)}${m.note ? " · " + esc(m.note) : ""}</span>` : ""}</div>
+    <div class="pos">${ui.view === "overview" ? "Overview" : `${i} / ${n}`}</div>`;
+}
+
+function renderStage(s, fresh) {
+  const st = $(".stage");
+  const scrollOnly = !fresh && ["message","reply","thread","sources"].includes(ui.view);
+  if (scrollOnly) { applyScroll(); return; }
+  let html;
+  if (ui.view === "overview") html = overview();
+  else if (ui.view === "attachment") html = attachment(s);
+  else if (ui.view === "slide") html = ({ group, text: textSlide, cover }[s.kind] || item)(s);
+  else html = layer(s, ui.view);
+  st.innerHTML = `<div class="${fresh && ui.view !== "attachment" ? "fade" : ""}" style="width:100%;height:${ui.view === "slide" || ui.view === "overview" ? "auto" : "100%"}">${html}</div>`;
+  applyScroll(); applyZoom();
+}
+
+function item(s) {
+  const c = CONF[(s.rec?.conf || "").toLowerCase()] || "var(--line)";
+  const atts = s.attachments || [];
+  const avail = [s.message && "Message", s.reply && "Reply ready", s.thread && `Thread · ${s.thread.length}`, s.sources && "Sources"].filter(Boolean);
+  const left = `<div>
+      ${s.who ? `<div class="who">${s.n != null ? `<span style="color:var(--faint)">${esc(s.n)} · </span>` : ""}<b>${esc(s.who)}</b></div>` : ""}
+      <h1>${rich(s.title)}</h1>
+      ${s.meta ? `<div class="meta">${esc(s.meta)}</div>` : ""}
+      ${s.rec ? `<div class="rec" style="--c:${c}">
+          ${s.rec.conf ? `<div class="conf">${esc(s.rec.conf)}${s.rec.short ? ` · <span style="color:var(--muted);letter-spacing:.04em;text-transform:none">${esc(s.rec.short)}</span>` : ""}</div>` : ""}
+          <div class="what">${rich(s.rec.text)}</div>
+          ${s.rec.why ? `<div class="why">${rich(s.rec.why)}</div>` : ""}</div>` : ""}
+      ${s.points?.length ? `<ul class="points">${s.points.map(p => `<li>${rich(p)}</li>`).join("")}</ul>` : ""}
+      ${avail.length ? `<div class="avail">${avail.map(a => `<span>${a}</span>`).join("")}</div>` : ""}
+    </div>`;
+  if (!atts.length) return `<div class="item">${left}</div>`;
+  const a = atts[0];
+  const main = a.pages?.length ? `<div class="main"><img src="${a.pages[0]}"></div>` : `<div class="nofile">${esc(a.name)} · can't be previewed</div>`;
+  const thumbs = atts.slice(1).map((b, k) => `<div style="background-image:url('${b.pages?.[0] || ""}')"><span>${k + 2}</span></div>`).join("");
+  return `<div class="item with-att">${left}<div class="preview">${main}
+      <div class="cap"><span>${esc(a.name)}</span><span>${a.total > 1 ? `${a.total} pages` : ""}${atts.length > 1 ? ` · ${atts.length} files` : ""}</span></div>
+      ${thumbs ? `<div class="thumbs">${thumbs}</div>` : ""}</div></div>`;
+}
+
+function group(s) {
+  const rows = (s.items || []).map(r => {
+    const m = ui.marks[String(r.n)];
+    return `<tr class="${m ? "marked" : ""}" data-mark="${m ? (LABEL[m.status] || m.status) : ""}">
+      <td class="n">${esc(r.n)}</td><td class="w"><b>${esc(r.who)}</b><span>${esc(r.what)}</span></td>
+      <td class="r">${rich(r.rec)}</td><td class="c" data-mark="${m ? (LABEL[m.status] || m.status) : ""}"><span class="dot" style="--c:${CONF[(r.conf || "").toLowerCase()] || "var(--line)"}"></span></td></tr>`;
+  }).join("");
+  return `<div class="group"><h1 style="max-width:none">${rich(s.title)}</h1>${s.subtitle ? `<div class="sub">${rich(s.subtitle)}</div>` : ""}<table>${rows}</table></div>`;
+}
+
+function textSlide(s) {
+  return `<div class="text">${s.who ? `<div class="who"><b>${esc(s.who)}</b></div>` : ""}<h1>${rich(s.title)}</h1>
+    ${s.subtitle ? `<div class="rec"><div class="why" style="margin:0">${rich(s.subtitle)}</div></div>` : ""}
+    ${s.points?.length ? `<ul class="points">${s.points.map(p => `<li>${rich(p)}</li>`).join("")}</ul>` : ""}</div>`;
+}
+
+function cover(s) {
+  return `<div class="text"><div class="who">${esc(s.who || "")}</div><h1 style="font-size:calc(5*var(--u))">${rich(s.title)}</h1>
+    ${s.subtitle ? `<div class="meta" style="font-size:calc(1.7*var(--u));color:var(--muted)">${rich(s.subtitle)}</div>` : ""}
+    ${s.stats?.length ? `<div class="stats">${s.stats.map(x => `<div class="stat"><div class="v">${esc(x.value)}</div><div class="l">${esc(x.label)}</div></div>`).join("")}</div>` : ""}
+    ${s.points?.length ? `<ul class="points" style="margin-top:calc(4*var(--u))">${s.points.map(p => `<li>${rich(p)}</li>`).join("")}</ul>` : ""}</div>`;
+}
+
+function markAsk(text) { return esc(text).replace(/\[KRISS:[^\]]*\]/g, m => `<span class="ask">${m}</span>`); }
+
+function layer(s, v) {
+  let head, inner;
+  if (v === "message") {
+    const m = s.message;
+    head = `<b>${esc(m.from)}</b>${esc(m.date || "")}`;
+    inner = `<div class="body">${esc(m.body)}</div>`;
+  } else if (v === "reply") {
+    const r = s.reply;
+    head = `<b>Suggested reply</b>${r.to ? "to " + esc(r.to) : ""}${r.note ? " · " + esc(r.note) : ""}`;
+    inner = `<div class="body">${markAsk(r.body)}</div>`;
+  } else if (v === "thread") {
+    head = `<b>${esc(s.who || s.title)}</b>${s.thread.length} messages, newest first`;
+    inner = s.thread.map(m => `<div class="msg"><div class="from"><b>${esc(m.from)}</b> · ${esc(m.date || "")}</div><div class="body">${esc(m.body)}</div></div>`).join("");
+  } else {
+    head = `<b>Sources</b>${esc(s.title)}`;
+    inner = `<ul class="src">${s.sources.map(x => typeof x === "string" ? `<li>${rich(x)}</li>` : `<li><span>${esc(x.label)}:</span> ${rich(x.text)}</li>`).join("")}
+      ${s.link ? `<li><span>Gmail:</span> ${esc(s.link)}</li>` : ""}</ul>`;
+  }
+  return `<div class="layer"><div class="head">${head}</div><div class="viewport"><div class="scroller">${inner}</div></div></div>`;
+}
+
+function attachment(s) {
+  const a = (s.attachments || [])[ui.att]; if (!a) return "";
+  const src = a.pages?.[ui.page];
+  return `<div class="attview">${src ? `<img src="${src}">` : `<div class="nofile" style="margin-top:30vh">${esc(a.name)} · can't be previewed</div>`}
+    <div class="cap">${esc(a.name)}${a.pages?.length > 1 || a.total > 1 ? ` · page ${ui.page + 1} of ${a.total || a.pages.length}` : ""}${(s.attachments.length > 1) ? ` · file ${ui.att + 1} of ${s.attachments.length}` : ""}</div></div>`;
+}
+
+function applyZoom() {
+  const img = document.querySelector(".attview img"); if (!img) return;
+  const vw = innerWidth, vh = innerHeight;
+  const fit = () => {
+    const r = img.naturalWidth / img.naturalHeight || 0.7;
+    let h = vh, w = h * r; if (w > vw) { w = vw; h = w / r; }
+    img.style.width = (w * ui.zoom) + "px"; img.style.height = (h * ui.zoom) + "px";
+    const over = Math.max(0, h * ui.zoom - vh);
+    img.style.transform = `translateY(${-Math.min(over, ui.scroll * vh * 0.6)}px)`;
+    img.style.marginTop = over > 0 ? "0" : ((vh - h * ui.zoom) / 2) + "px";   // centred when it fits
+  };
+  img.complete ? fit() : (img.onload = fit);
+}
+
+function applyScroll() {
+  const sc = document.querySelector(".scroller"); if (!sc) { applyZoom(); return; }
+  const vp = sc.parentElement;
+  const max = Math.max(0, sc.scrollHeight - vp.clientHeight + 40);
+  sc.style.transform = `translateY(${-Math.min(max, ui.scroll * vp.clientHeight * 0.7)}px)`;
+}
+
+function overview() {
+  const secs = [];
+  deck.slides.forEach((s, i) => {
+    const name = s.section || "—";
+    let sec = secs.find(x => x.name === name); if (!sec) secs.push(sec = { name, rows: [] });
+    const row = (k, t, m, conf, cur) => `<div class="r ${cur ? "cur" : ""} ${m ? "done" : ""}"><span class="k">${esc(k)}</span>
+      <span class="t">${esc(String(t).replace(/\*\*/g, ""))}</span>
+      ${m ? `<span class="m">${LABEL[m.status] || esc(m.status)}</span>` : conf ? `<span class="dot" style="--c:${CONF[conf.toLowerCase()] || "var(--line)"}"></span>` : ""}</div>`;
+    if (s.kind === "group") (s.items || []).forEach(r => sec.rows.push(row(r.n, `${r.who} — ${r.what}`, ui.marks[String(r.n)], r.conf, i === ui.cursor)));
+    else if (s.kind === "item" || s.n != null) sec.rows.push(row(s.n ?? "", s.title, ui.marks[keyOf(s)], s.rec?.conf, i === ui.cursor));
+  });
+  return `<div class="ov">${secs.filter(x => x.rows.length).map(x => `<section><h3>${esc(x.name)}</h3>${x.rows.join("")}</section>`).join("")}</div>`;
+}
+
+function renderBottom() {
+  const now = Date.now() / 1000;
+  const jobs = (ui.jobs || []).filter(j => j.state === "running" || j.state === "failed" || now - j.at < 45);
+  const segs = deck.slides.map((s, i) => `<i class="${i === ui.cursor ? "cur" : ui.marks[keyOf(s)] ? "done" : ""}"></i>`).join("");
+  $(".bottom").innerHTML = `<div class="note">${rich(ui.note || "")}</div>
+    <div class="jobs">${jobs.map(j => `<div class="${j.state === "running" ? "run" : j.state === "failed" ? "bad" : "ok"}">${esc(j.label)}${j.note ? " · " + esc(j.note) : ""}</div>`).join("")}</div>
+    <div class="progress">${segs}</div>`;
+}
+setInterval(() => { if (ui && deck) renderBottom(); }, 5000);   // let finished jobs fade out
+addEventListener("resize", () => ui && render());
+
+(async () => { await loadDeck().catch(() => {}); connect(); })();
+</script>
+</body>
+</html>
