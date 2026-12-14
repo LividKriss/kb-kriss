@@ -3,6 +3,7 @@
 
 ## 2026-12-14
 
+- **Update** Email sort (cloud 2026-12-14 06:50): 1 ✓ SINCE = last sort 11.12 15:50 minus 3 h (`after:2026/12/11`, date form, a superset) · 2 ✓ S1 pages 1–2 read (estimate 201; pages 3–5 cover mail from before 11.12 09:00, already sorted by earlier runs, not read), S2 45, S3 67 · 3 ✓ Urgent 1 (Cin7 Core/DEAR data deleted 15.12 01:00), Reply 5 (Yokie payouts, Christopher Loom undo question, Christopher Svalbard repair label, Texgoios EUR 4 600 credit proposal, Blue.Men KA7731), Action 3 (Nordea Liv report x2, Fazile MVA request), HR 1, FYI archived 15, Noise archived 38 · 4 ✓ no new task triggers (Modo Sunday stock reports Noise per T3) · 5 ✓ Invoice 1 (Dino Dikic 10053), Payments 3 (GlobalConnect, Nilorn statement, Ringstad), no new Customs/Docs · 6 ✓ thread state 6 lines · 6b ✓ tasks 6 added (GlobalConnect, Nilorn, Ringstad, Nordea x2, Fazile), threads archived after task-add · 7 ✓ S2 1 · S3 0 (S2 = thread 1a25fc6c1b1f4d20, automated account mail, left alone as before) · 8 ✓. Classified from snippets and metadata; PDFs not read. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 - **Update** KB upkeep (cloud 2026-12-14): promoted 0, compacted 0, state lines closed 0, TODOs answered 0 / parked 0, brief items 3 (split: Paulo Teixeira, Christopher Stangeby, Luis Sistelo)
 
 ## 2026-12-13
