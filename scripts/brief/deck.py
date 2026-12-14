@@ -324,6 +324,9 @@ def start(open_window=True):
             sys.exit(f"server did not start, see {DATA / 'server.log'}")
     st = call("/state")
     if open_window and st.get("clients", 0) == 0:
+        # A closed window leaves its Chrome running with no window, and a new launch then shows nothing.
+        subprocess.run(["pkill", "-f", f"user-data-dir={PROFILE}"], check=False)
+        time.sleep(0.8)
         # A Chrome instance of its own (separate profile): app window, full screen, no tabs or toolbars.
         subprocess.Popen([CHROME, f"--user-data-dir={PROFILE}", f"--app={BASE}/", "--start-fullscreen",
                           "--no-first-run", "--no-default-browser-check", "--disable-features=Translate",

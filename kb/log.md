@@ -1,6 +1,7 @@
 # Change log
 
 ## 2026-12-14
+- **Update** `email/brief.md` screen rules: speech follows the screen, one or two sentences about the slide on screen only, no recaps (Kriss, voice test 2026-12-14).
 
 - **Update** Email sort (cloud 2026-12-14 09:50): 1 ✓ SINCE = last sort 14.12 06:50 minus 3 h (`after:2026/12/14`, date form) · 2 ✓ S1 33 threads (1 page), S2 5 · 3 ✓ Noise 15 (flowkey, Lensway, AWS, 12 Threadflow weekly "Pending matters" digests to suppliers, archived), FYI 5 (Loom costing gaps, Supplering, Konkurranser, Tompkins sticker layout, Charlie sample-stock thread), HR 1 (Altinn sykmelding x3, archived), Waiting 1 (Abel payment plan, Kriss answered 14.12 with receipt); no new Urgent/Reply/Action · 4 ✓ no new task triggers · 5 ✓ no new Invoice/Payments/Customs/Docs · 6 ✓ no thread-state lines (nothing new left in the inbox) · 6b ✓ no new tasks needed · 7 ✓ S2 1 · S3 0 (S2 = thread 1a25fc6c1b1f4d20, automated account mail, left alone as before) · 8 ✓. Classified from snippets and metadata; PDFs not read. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 - **Update** 1 Person notes: moved 1 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
