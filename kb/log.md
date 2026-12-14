@@ -1,6 +1,10 @@
 # Change log
 
 
+## 2026-12-14
+
+- **Update** KB upkeep (cloud 2026-12-14): promoted 0, compacted 0, state lines closed 0, TODOs answered 0 / parked 0, brief items 3 (split: Paulo Teixeira, Christopher Stangeby, Luis Sistelo)
+
 ## 2026-12-13
 
 - **Update** Housekeeping closes act first, report after (Kriss, second confirmation in chat 2026-12-13; 33 of 35 accepted unchanged 19.11–11.12): `email/brief.md` (Exceptions, sections 1 and 3), `email/daily-run.md` step 1b, `docs/brief-run.md` steps 8 and 15; one reopen moves it back to approval. `scripts/email/ledger.py`: six old kinds (close-handled, close-handled-colleague, archive-fyi, thread-close, waiting-supplier-reply, hr-archive) counted as `housekeeping-close` in `stats` and `repeats`. Source: chat comparing Grok Bot with the Claude setup.
