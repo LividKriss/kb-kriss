@@ -20,6 +20,7 @@ Since 2023-10 (first thread in the index); 62 threads, heaviest around season or
 # How Kriss communicates with them
 English, "Hello Sandra," + "Hope you are well.", short, signs "Kristoffer". Usually copies Paulo Teixeira and Christopher Stangeby. Chases with one-line follow-ups ("Could you please advice?"). In disputes he writes to Paulo, firm and formal, with Sandra on cc.
 # History
+- 2026-12-14: Kriss chased the DXF pattern files for SS27 styles (first asked 24.11); AW26 claim settled via Paulo with a flat EUR 4,600 credit ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-a:r-8900168211685450726))
 - 2026-12-11: Kriss chased Mill-Tex for 1st PPS ETDs and bulk delivery dates by Mon 14.12 ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49)).
 - 2026-12-03: Kriss chased her and Paulo again for 1st PPS ETDs and SS27 production dates ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49)).
 - 2026-11-20: Closed, no mail since 2026-11-06: Prices and lead time Eplehuset: Paulo quoted on 2026-10-21. Kriss owes a go-ahead after checking wit
@@ -36,7 +37,7 @@ English, "Hello Sandra," + "Hope you are well.", short, signs "Kristoffer". Usua
 - 2026-02-16: Kriss sent adjusted FW26 quantities. Fleece for the second Noya colour was already knitted, so that colour was kept.
 
 # Open threads
-- None.
+- DXF pattern files for SS27 styles: asked 24.11 and 14.12, not yet received ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-a:r-8900168211685450726))
 
 # Links
 - Organization: [Texgoios S.A.](kb://livid/organizations/manufacturers/mill-tex.md)

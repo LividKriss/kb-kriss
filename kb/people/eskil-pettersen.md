@@ -23,6 +23,7 @@ They have been in contact since at least 2023-11-08. The work peaks every June�
 Norwegian. Opens with "Hei Eskil," and often "Håper alt er bra." Signs "Kristoffer" or doesn't sign at all. Messages are short, and replies can be a single line ("Ingen endringer", "Flott!", "Yes ..."). When Eskil sends a list of questions, Kriss answers inline, point by point. He copies Jens Olav Dankertsen on Dankertsen Holding matters. Eskil writes tersely ("Hei." … "Mvh EP"), so short answers are fine.
 
 # History
+- 2026-12-14: Kriss asked for the 2025 accounts and tax return for Livid Jeans AS (needed by Innowin); Eskil sent both PDFs the same morning ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-f:1884546346974412035))
 - 2026-10-20: Kriss asked for the Livid Jeans AS share register in English. Eskil sent the Norwegian version because EP's system can't produce it in English.
 - 2026-07-13 – 07-24: Finished the 2025 accounts. Livid Retail AS notes were updated after the auditor's comments (group debt, purchases from the parent, pledges/guarantees). The signing round was re-sent to all three board members. The auditor prepared and filed the Livid Jeans AS group accounts.
 - 2026-06-19 – 06-29: Dankertsen Holding AS is moving to Signatur Revisjon for 2025, and EP still does its accounts. Eskil sent the ledger to the auditor and noted that the auditor change isn't registered in Brønnøysund.

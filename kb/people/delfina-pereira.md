@@ -24,6 +24,7 @@ She is the day-to-day admin and logistics contact for Livid's production at Lisa
 - He copies Paulo Teixeira (Tex-Challenge) on threads with her.
 
 # History
+- 2026-12-14: Kriss replied: slight delay with Cadica, goods expected to ship in the next few days, he will follow up ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-f:1880198095822058205))
 - 2026-12-11: Asked Kriss for news on shipping the Cadica reprint of the shortages (600 pcs V2 Havana, 300 pcs V3 Grey) ([thread](https://mail.google.com/mail/u/0/#all/1a17ce34d8d6f2dd))
 - 2026-12-10: Closed, no mail since 2026-11-26: Tori Twisted Bean (FW26, MO-0002): invoice and packing list requested 2026-11-26; awaiting her reply
 - 2026-11-26: Assistant sent, on Kriss's approval (in Portuguese, Paulo in cc), a request for the invoice and packing list for the FW26 Tori Twisted Bean shipment (MO-0002), which arrived at Livid without documents.
@@ -43,7 +44,7 @@ She is the day-to-day admin and logistics contact for Livid's production at Lisa
 - 2024-11 to 2024-12: Import documents and customs paperwork for Kowa fabric (inferred from subjects).
 
 # Open threads
-- None.
+- Cadica reprint (600 V2 Havana, 300 V3 Grey): Lisama waits for dispatch; Kriss to chase Cadica ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-f:1880198095822058205))
 
 # Links
 - Organization: [LISAMA – Sociedade de Confecções, Lda.](kb://livid/organizations/manufacturers/lisama.md)

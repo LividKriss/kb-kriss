@@ -23,6 +23,7 @@ Kriss and Paulo work on season production (SS27 now, FW26 deliveries, FW27 sampl
 English. "Hello Paulo," / "Hope you are well.", signed "Best / Kristoffer" or with the signature block only. Direct and short. He chases with one-liners ("Did you see the above…"). He copies Christopher Stangeby, and usually Charlie Selvig and Jens Olav Dankertsen, on production matters.
 
 # History
+- 2026-12-14: Kriss accepted the EUR 4,600 flat credit on the AW26 claim and asked for the credit note ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-f:1877750269954499108))
 - 2026-12-11: After meeting José Santos (Texgoios/Mill-Tex), proposed a credit of EUR 4,600.00 against Mill-Tex's outstanding balance of EUR 15,065.55, on the understanding that the claimed pieces need not be returned. Answer to Kriss's claim of 24.11 (EUR 5,193) ([thread](https://mail.google.com/mail/u/0/#all/1a0f1bebf9882224))
 - 2026-12-11: Kriss chased Mill-Tex (Sandra, Paulo) again for 1st PPS ETDs and bulk delivery dates, asking for both by Monday 14.12. Christopher noted Paulo had written that the missing PPS (Alpha, Atohi, Relier 2nd) go out 11.12; Kriss confirmed the PPS point is clear. Batch 1 and 2 delivery dates still open ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49)).
 - 2026-11-11: Sent Kriss Dia Exemplar's account statement (overdue about EUR 15,000) ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9)).
