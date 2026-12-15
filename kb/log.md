@@ -2,6 +2,7 @@
 
 ## 2026-12-15
 
+- **Update** Mac agent 04:50: 1 forwarded (Japan Blue fabric invoice, Livid Jeans AS; T2 candidate, `AI/Task` + [Doc] draft, task left for the brief), 0 to Ole Eivind, 0 filed; 4 new messages, 2 with a PDF (Soundtrack final reminder, Livid Retail AS, invoice not checked against PowerOffice, left for the brief). Gmail connection errors delayed the run.
 - **Update** 7 Person notes: moved 9 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 
 ## 2026-12-14
