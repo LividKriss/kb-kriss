@@ -24,7 +24,7 @@ Every email the assistant sends, replies to or forwards from Kriss's work Gmail 
 | Level | Meaning | Disclaimer ([signature](/email/signature.md)) |
 |---|---|---|
 | `draft` | Gmail draft only; Kriss sends it himself from Gmail | none |
-| `send-after-approval` | the assistant sends after Kriss approves that specific email in the brief chat or another chat | reviewed |
+| `send-after-approval` | the assistant sends after Kriss approves that specific email in the brief chat or another chat | none (Kriss, 2026-12-15) |
 | `auto-send` | the assistant sends on its own, within the guardrails below | auto-sent |
 
 # Email classes and maximum level
@@ -84,3 +84,4 @@ Kriss says **"stop sending"** (any chat): the assistant creates a Gmail draft wi
 Build brief "Sending email" + Kriss's answers in step 5b (2026-10-23): sensitive classes draft-only (he sends himself), daily cap 20, invoice forwards and Ole Eivind notices recorded as system auto-sends.
 2026-10-27 (Kriss, second confirmation): no disclaimer on `draft` and `send-after-approval` mail; the auto-sent disclaimer only where Kriss has not reviewed the email.
 2026-11-04 (Kriss, second confirmation): `send-after-approval` carries the reviewed disclaimer again; only `draft` mail that Kriss sends himself goes without.
+2026-12-15 (Kriss, second confirmation in the brief chat): no disclaimer on mail Kriss reviews and approves in a chat (`send-after-approval`); the auto-sent disclaimer stays on auto-sent and system mail.

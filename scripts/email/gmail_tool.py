@@ -692,8 +692,8 @@ def cmd_send_reply(svc, args):
     if args.own_draft:
         if any(k in text for k in DISCLAIMER_KEYS):
             sys.exit("Refusing: a draft Kriss sends himself carries no AI disclaimer (kb/email/signature.md)")
-    elif not any(k in text for k in DISCLAIMER_KEYS):
-        text += "\n\n" + REVIEWED[args.lang or reply_language(text)]
+    # Kriss, 2026-12-15 (second confirmation): mail he approved in the chat goes out without the reviewed
+    # AI disclaimer (kb/email/signature.md, send-policy.md). REVIEWED is kept for reference only.
     body = Path(args.body_file).with_suffix(".send.txt")
     body.write_text(text + "\n")
     # Newer-mail guard: nothing may have arrived after the newest message Kriss saw in the brief (--seen,
@@ -779,8 +779,11 @@ def cmd_send_draft(svc, args):
     if not rcpts or not rcpts <= VOUCHER_TO:
         m, mid = d["message"], d["message"]["id"]
         text = body_text(svc, mid, m, "text/plain") + body_text(svc, mid, m, "text/html")
-        if not any(k in text for k in DISCLAIMER_KEYS):
-            sys.exit(f"Refusing: draft {args.draft_id} has no AI disclaimer (kb/email/signature.md)")
+        # Kriss, 2026-12-15: approved mail no longer needs the reviewed disclaimer; refuse only a
+        # leftover *reviewed* disclaimer so old drafts don't go out with it.
+        if any(v in text for v in REVIEWED.values()):
+            sys.exit(f"Refusing: draft {args.draft_id} still has the reviewed AI disclaimer, removed 2026-12-15 "
+                     f"(kb/email/signature.md); take it out first")
     stray = stray_inline_parts(d["message"])
     if stray:
         sys.exit(f"Refusing: draft {args.draft_id} carries {len(stray)} stray inline image(s) that would go out "
