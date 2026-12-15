@@ -23,6 +23,7 @@ Kriss and Paulo work on season production (SS27 now, FW26 deliveries, FW27 sampl
 English. "Hello Paulo," / "Hope you are well.", signed "Best / Kristoffer" or with the signature block only. Direct and short. He chases with one-liners ("Did you see the above…"). He copies Christopher Stangeby, and usually Charlie Selvig and Jens Olav Dankertsen, on production matters.
 
 # History
+- 2026-12-14: Texgoios accounting sent the AW26 claim credit note of EUR 4,600.20; Kriss forwarded it to the PowerOffice invoice inbox ([thread](https://mail.google.com/mail/u/0/#all/1a0f1bebf9882224)).
 - 2026-12-15: Closed, no mail since 2026-11-03: Miko quality claims, batches 00725 and 00778
 - 2026-12-14: Kriss accepted the EUR 4,600 flat credit on the AW26 claim and asked for the credit note ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-f:1877750269954499108))
 - 2026-12-11: After meeting José Santos (Texgoios/Mill-Tex), proposed a credit of EUR 4,600.00 against Mill-Tex's outstanding balance of EUR 15,065.55, on the understanding that the claimed pieces need not be returned. Answer to Kriss's claim of 24.11 (EUR 5,193) ([thread](https://mail.google.com/mail/u/0/#all/1a0f1bebf9882224))

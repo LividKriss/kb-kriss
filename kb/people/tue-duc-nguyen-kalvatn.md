@@ -23,6 +23,8 @@ Day-to-day contact between the Norwegian retailers and Livid. He forwards restoc
 Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC attached). He copies Jens Olav or Ole Eivind when a decision is theirs, and when retailers write to him directly he replies to them with Tue in copy.
 
 # History
+- 2026-12-14: Asked Kriss for a more concrete payment status on the two overdue Chimi invoices, as Chimi keeps chasing ([thread](https://mail.google.com/mail/u/0/#all/1a22bc826be3083b)).
+- 2026-12-14: Brødrene Johannessen sold 32 in the competition period and could have sold more if all supplements had arrived; MAS has not said whether it joins ([thread](https://mail.google.com/mail/u/0/#all/1a26eab9b5973e63)).
 - 2026-12-10: Ole Eivind told Tue that Livid credits the BJ claims on Kai Japan New Blue 30/32 and Miko 32/32 ([thread](https://mail.google.com/mail/u/0/#all/1a24c3c69ec43a05), [thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44)). Asked Kriss and Ole Eivind again for MAS's return address; Kriss sent it to Anne the same day ([thread](https://mail.google.com/mail/u/0/#all/1a23b3622b1b5f54)).
 - 2026-12-10: Closed, no mail since 2026-11-26: NNor
 - 2026-12-08: Tue forwarded a message from Elisha (Brødrene Johannessen) with the trousers the earlier claim concerned (Miko, 32/32) and asked whether Livid has looked at the claim, since BJ is chasing ([thread](https://mail.google.com/mail/u/0/#all/1a255b7b215fdf44)).

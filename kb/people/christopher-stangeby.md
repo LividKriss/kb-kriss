@@ -24,6 +24,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - Christopher chases Kriss on pending supplier payments (short reminders); Kriss replies with the action taken.
 
 # History
+- 2026-12-14: Asked Pontoglio whether articles 930 000 NF, 920 000 NC, 105 000 NF and 122 000 NF are available in PFD (PO-00186); answer: none ([thread](https://mail.google.com/mail/u/0/#all/1a25cb56bfe1cd9e)).
 - 2026-12-14: Asked whether "Undo mistaken fulfilment" in Loom refunds W-31486-1; Kriss: no, refund manually in Shopify ([thread](https://mail.google.com/mail/u/0/#all/1a26b10f03b30277))
 - 2026-12-14: Closed, no mail since 2026-11-30: Threadflow Fixes
 - 2026-12-10/11: Forwarded a Rajapack back-in-stock notice (RGPG1622, zip bags 160x220 mm) and asked whether Livid has a Raja account. Kriss answered there is none and to order in the company's name; Christopher confirmed done 12-11 ([thread](https://mail.google.com/mail/u/0/#all/1a260092f90a5e7f)).

@@ -23,6 +23,7 @@ He has been on Livid's shipment threads since 2023 (copied). He handled occasion
 English. Opens with "Hello," and uses "Hello Fábio," when replying to him personally. Approvals are one word ("approved", "Yes", "Asap please"). Kriss copies the whole Rangel team (Rodrigo, João, Pedro Lerias, Sara, and Ana when she is involved). When shipments slip he is direct and asks for an explanation (e.g. "Can you please break down the delay?"). He looped Lisama (Emanuel, Delfina) in to sort out a delivery time on short notice.
 
 # History
+- 2026-12-14: Asked Kriss for a power of attorney (importer name and EORI, signer's name and ID number, signed and stamped by the importer on page 2) for customs clearance of OPOSI2601344; the commercial documents asked for 10.12 are still outstanding ([thread](https://mail.google.com/mail/u/0/#all/1a0edf4ea2167cb1)).
 - 2026-12-10: Asked Kriss for the commercial documents for OPOSI2601344 ([thread](https://mail.google.com/mail/u/0/#all/1a0edf4ea2167cb1)).
 - 2026-11-26: Closed, no mail since 2026-11-12: NEW BK Kuroki inv. 26-1641 / OPOSI2601344
 - 2026-11-26: Closed, no mail since 2026-11-12: New shipment request Japan Blue 0189-00059578 / OPOSI2601362

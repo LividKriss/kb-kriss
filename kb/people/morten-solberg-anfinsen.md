@@ -23,6 +23,7 @@ Kriss handles Standard's quarterly commission (provisjon) reports and their paym
 Norwegian, "Hei Morten," with short replies, often "Topp, sender ut" plus the OC. Morten writes informally ("Hallais", signs "-M-"). On retailer restocks Kriss replies to the store directly with Morten in copy. He often opens by apologising for slow follow-up.
 
 # History
+- 2026-12-14: Reported on the store competitions: Retro Bergen sold 25 jeans, KRS/Nordre silent and leaving Livid from spring; Sylli (Retro) reported Livid as no. 4 brand in October (24 pairs), 10 in the competition period, and sent a restock list ([thread](https://mail.google.com/mail/u/0/#all/1a26eab9b5973e63)).
 - 2026-12-14: Morten (cc on Retro's restock) asked Kriss to give a pip about the store competition when there is time ([thread](https://mail.google.com/mail/u/0/#all/1a27300a02126ef5)).
 - 2026-12-11: Bogart supplement (LO-0105): Morten said Bogart was chasing; Kriss answered that only the central-warehouse shipment had gone through and the Stavanger part was now sent to picking ([thread](https://mail.google.com/mail/u/0/#all/1a20f02d605b0da6)).
 - 2026-12-10: Closed, no mail since 2026-11-26: NNor
