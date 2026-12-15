@@ -519,3 +519,7 @@
 {"ask": "signed and stamped POA and commercial docs for PO-00135", "at": "2026-12-15T08:49:12+00:00", "by": "cloud-sort", "conf": "L", "deadline": "2026-12-16", "grounds": "docs not read", "kind": "customs-docs", "last_msg_at": "2026-12-14T17:23:14Z", "state": "Urgent, ETA 16.12", "thread": "1a0edf4ea2167cb1", "who": "Rangel"}
 {"ask": "POG access and financing status", "at": "2026-12-15T08:49:12+00:00", "by": "cloud-sort", "conf": "L", "grounds": "judgement call", "kind": "audit", "last_msg_at": "2026-12-14T16:57:26Z", "state": "Reply, new mail 14.12", "thread": "1a20e1ddbd819e00", "who": "Signatur Revisjon (Jon)"}
 {"at": "2026-12-15T10:17:00+01:00", "closed": true, "thread": "1a27300a02126ef5"}
+{"at": "2026-12-15T10:32:39+01:00", "closed": true, "thread": "1a0edf4ea2167cb1"}
+{"at": "2026-12-15T10:32:39+01:00", "closed": true, "thread": "1a25b44cdb0fd23d"}
+{"at": "2026-12-15T10:32:39+01:00", "closed": true, "thread": "1a035ab0345d7fad"}
+{"at": "2026-12-15T10:32:39+01:00", "closed": true, "thread": "1a25aa784c2c44a3"}

@@ -781,7 +781,8 @@ def cmd_send_draft(svc, args):
         text = body_text(svc, mid, m, "text/plain") + body_text(svc, mid, m, "text/html")
         # Kriss, 2026-12-15: approved mail no longer needs the reviewed disclaimer; refuse only a
         # leftover *reviewed* disclaimer so old drafts don't go out with it.
-        if any(v in text for v in REVIEWED.values()):
+        own = re.split(r'class="gmail_quote|\n>|\nOn .{0,200}wrote:|\nDen .{0,200}skrev', text)[0]
+        if any(v in own for v in REVIEWED.values()):
             sys.exit(f"Refusing: draft {args.draft_id} still has the reviewed AI disclaimer, removed 2026-12-15 "
                      f"(kb/email/signature.md); take it out first")
     stray = stray_inline_parts(d["message"])
