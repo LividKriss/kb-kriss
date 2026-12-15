@@ -23,6 +23,7 @@ Kriss and Paulo work on season production (SS27 now, FW26 deliveries, FW27 sampl
 English. "Hello Paulo," / "Hope you are well.", signed "Best / Kristoffer" or with the signature block only. Direct and short. He chases with one-liners ("Did you see the above…"). He copies Christopher Stangeby, and usually Charlie Selvig and Jens Olav Dankertsen, on production matters.
 
 # History
+- 2026-12-15: Closed, no mail since 2026-11-03: Miko quality claims, batches 00725 and 00778
 - 2026-12-14: Kriss accepted the EUR 4,600 flat credit on the AW26 claim and asked for the credit note ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-f:1877750269954499108))
 - 2026-12-11: After meeting José Santos (Texgoios/Mill-Tex), proposed a credit of EUR 4,600.00 against Mill-Tex's outstanding balance of EUR 15,065.55, on the understanding that the claimed pieces need not be returned. Answer to Kriss's claim of 24.11 (EUR 5,193) ([thread](https://mail.google.com/mail/u/0/#all/1a0f1bebf9882224))
 - 2026-12-11: Kriss chased Mill-Tex (Sandra, Paulo) again for 1st PPS ETDs and bulk delivery dates, asking for both by Monday 14.12. Christopher noted Paulo had written that the missing PPS (Alpha, Atohi, Relier 2nd) go out 11.12; Kriss confirmed the PPS point is clear. Batch 1 and 2 delivery dates still open ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49)).
@@ -68,7 +69,6 @@ English. "Hello Paulo," / "Hope you are well.", signed "Best / Kristoffer" or wi
 - MILL-TEX MO-SS27-08: waits for Paulo's check of 1,100 vs 1,410 pcs and Mill-Tex's remaining dates ([thread](https://mail.google.com/mail/u/0/#all/1a2510ae58837b92))
 - Stork MO-SS27-06: Paulo owes PPS dates and Batch 2/3 delivery dates; Livid owes the Portuguese delivery address ([thread](https://mail.google.com/mail/u/0/#all/1a259c63cb7da0e4))
 - MILL-TEX: order MO-SS27-08 with the correct prices — Kriss sent the reply with the updated MO-SS27-08 PDF 2026-12-08 11:27; Mill-Tex still owes the Batch 1 delivery date and ETDs for the open 1st PPS ([thread](https://mail.google.com/mail/u/0/#all/1a2510ae58837b92))
-- Miko quality claims, batches 00725 and 00778 — Lisama proposed wash changes; Livid owes a response ([thread](https://mail.google.com/mail/u/0/#all/1a17739e265580de))
 - SS27 pending matters Mill-Tex: price question closed (Kriss accepted the revised Atohi/Alpha prices 2026-11-18). Mill-Tex owes confirmation of batch 1 (35 colourways, 2,870 pcs, 11 Dec), a delivery date for the velour styles, and PPS ETDs ([thread](https://mail.google.com/mail/u/0/#all/1a13509eaff36b49))
 
 # Links

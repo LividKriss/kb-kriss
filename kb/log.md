@@ -1,5 +1,9 @@
 # Change log
 
+## 2026-12-15
+
+- **Update** 7 Person notes: moved 9 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
+
 ## 2026-12-14
 
 - **Update** Mac agent 20:51: 0 forwarded, 0 to Ole Eivind, 1 customs document filed (UPS import, Livid Jeans AS); 4 new messages, none with a PDF (Posten signing, Jens Olav's distribution-platform files, newsletters, left for the brief).

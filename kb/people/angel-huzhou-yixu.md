@@ -24,6 +24,8 @@ Supplier relationship through the agent Petter Korseth AS (on cc). Day to day Ch
 - About Huzhou matters Kriss often answers the agent (Maria Furdal) in Norwegian instead, copying Christopher and Petter Korseth.
 
 # History
+- 2026-12-15: Closed, no mail since 2026-12-01: 2026-11-16: Angel asked whether Livid makes and sends the woven care label, hangtag, logo label and 
+- 2026-12-15: Closed, no mail since 2026-12-01: Tompkins — production
 - 2026-12-14: Angel asked Christopher to check and confirm the bulk sticker layout (hangtag and polybag) for Tompkins ([thread](https://mail.google.com/mail/u/0/#all/1a273132b950980c)).
 - 2026-12-11: Angel sent the Tompkins 2nd PP by UPS and asked for approval comments on receipt without delay. Christopher found the tracking number not yet active; she said the parcel awaited UPS pick-up, tracking visible 12-12, arrival Tuesday 12-15 at the latest ([thread](https://mail.google.com/mail/u/0/#all/1a2642bfcf094814)).
 - 2026-12-09/10: Angel chased the bulk lining payment; Kriss answered invoice 026959 paid 12-09 and asked Cervotessile to ship; lining sent 12-10, Angel acknowledged ([thread](https://mail.google.com/mail/u/0/#all/1a22f364aa7a729c))
@@ -46,9 +48,7 @@ Earlier: Tompkins: bulk price USD 215.55/pc excl. lining confirmed 11.11; custom
 # Open threads
 - Tompkins 2nd PP (UPS, sent 2026-12-11, expected by 12-15): Livid to comment on approval when received; Angel waits for the comment before bulk ([thread](https://mail.google.com/mail/u/0/#all/1a2642bfcf094814))
 - 2026-12-09: Angel asked for a reply on the bulk lining payment before the Christmas holiday, else bulk production is delayed; no Livid answer in the thread ([thread](https://mail.google.com/mail/u/0/#all/1a22f364aa7a729c))
-- 2026-11-16: Angel asked whether Livid makes and sends the woven care label, hangtag, logo label and size label; no answer visible ([thread](https://mail.google.com/mail/u/0/#all/1a1e3724e8480362))
 - Tompkins bulk lining: who orders the lining from Cervotessile is unresolved; Angel awaits Kriss's confirmation (2026-12-01), the 2nd PP waits for it ([thread](https://mail.google.com/mail/u/0/#all/1a22f364aa7a729c))
-- Tompkins - production — Bulk PI 226HZYX2035A issued; Kriss owes the 30% deposit and signed PI (Angel starts custom leather, bulk takes 25+ days after deposit); horn button option A chosen 2026-11-24; Livid ships labels this week or next ([thread](https://mail.google.com/mail/u/0/#all/1a1e3724e8480362))
 
 # Links
 - Organization: [Huzhou Yixu Imp. & Exp. Co., Ltd](kb://livid/organizations/manufacturers/huzhou-yixu.md)

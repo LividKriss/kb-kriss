@@ -23,6 +23,7 @@ Since 2023-10 (wash comments, SS24 PO). One of Livid's main day-to-day contacts 
 English. "Hello Catarina," then clear step-by-step explanations of portal features with files attached; signs "Best / Kristoffer". Replies to all: Emanuel Fertuzinhos, Paulo Teixeira (Tex-Challenge), Christopher Stangeby, Charlie Selvig, Jens Olav Dankertsen, sometimes Hugo. She opens with "Dear Kristoffer, hi" and uses either of her two addresses.
 
 # History
+- 2026-12-15: Closed, no mail since 2026-12-01: FW27 SMS: Christopher asked 2026-11-30 for confirmation that the December batch (16 pcs) and January
 - 2026-12-10: Replied to Charlie: lining ref. 700 for women's styles, PANAMA for men's ([thread](https://mail.google.com/mail/u/0/#all/1a25f41078ff0fcc)).
 - 2026-12-01: Closed, no mail since 2026-11-17: Lisama — Updated production plan
 - 2026-11-30: She sent two boxes to Livid (SMS pieces; PP protos and PPS). Only 9 of the 10 November SMS went, as Tori Japan Dive was still at the laundry ([thread](https://mail.google.com/mail/u/0/#all/1a1599a2ecd822bd))
@@ -43,7 +44,6 @@ Earlier: Portal: first label order TRO-00011 placed via portal 19.10 (Passamar);
 
 # Open threads
 - Pocket linings: Catarina answered 2026-12-10 (ref. 700 women's, PANAMA men's, tech files attached); supplier/composition per variant not stated ([thread](https://mail.google.com/mail/u/0/#all/1a25f41078ff0fcc))
-- FW27 SMS: Christopher asked 2026-11-30 for confirmation that the December batch (16 pcs) and January batch (13 pcs) are on track; no answer visible; Tori Japan Dive outstanding ([thread](https://mail.google.com/mail/u/0/#all/1a1599a2ecd822bd))
 - None.
 
 # Links
