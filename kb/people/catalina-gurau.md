@@ -23,6 +23,7 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-12-15: Kriss asked for estimated ex-factory dates per style for the styles approved 12-13.11 and said comments on her four open samples follow the same day (thread 1a12fc6a9456f240)
 - 2026-12-15: Closed, no mail since 2026-12-01: MO-SS27-10 samples: Livid owes comments after the fitting; payment of invoices 128/137/139 asked 202
 - 2026-12-14: Kriss asked for SS27 dates per style and batch; she needs Livid's approval or a new PPS for four samples (Kaylan Shorts Soft Uniform, Leisure Trouser Ochre, Leisure Shorts black, Gardener Pants Flax) first ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-f:1878841529252377152))
 - 2026-12-10: Beige Drill QR labels ready at Nilörn 16 Dec; she says Fuller Chino cutting is done and Solace Beige Drill is cut last, so the labels should arrive in time ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399)).

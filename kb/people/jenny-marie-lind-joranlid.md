@@ -22,6 +22,7 @@ Since 2024-05 (subjects), active with Kriss from 2025-12 to 2026-06. Kriss mostl
 Supplier threads are in English (Kriss: "Hello <name>", short, signs "Kristoffer"), with Jenny, Charlie and Christopher in cc. Direct mails to her are in Norwegian ("Hei Jenny").
 
 # History
+- 2026-12-15: Replied to Kriss: commenting and samples work well as they are; she wants both item name and code in the comment PDF item list (thread 1a241caf050b0c97)
 - 2026-12-10: Reported the Guin Longsleeve comment did not reach Bellanza until 02.12; Kriss replied with the cause and proposed a joint review of the comment documents and item list layout ([thread](https://mail.google.com/mail/u/0/#all/1a241caf050b0c97)).
 - 2026-06-23: Kriss confirmed payment of Siluete's invoice 60 (SS27 Vela chinos proto) after reminders from Christopher.
 - 2026-05-28: Kriss registered payment of Kowa debit invoice A1807 (contract 45763-S); Kowa confirmed receipt 2026-06-01.

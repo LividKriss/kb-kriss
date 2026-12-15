@@ -24,6 +24,7 @@ She is the day-to-day admin and logistics contact for Livid's production at Lisa
 - He copies Paulo Teixeira (Tex-Challenge) on threads with her.
 
 # History
+- 2026-12-15: Kriss asked her to fill in, sign and stamp the POA for Rangel's Barcelona customs agent (OPOSI2601344, inv. 26-1641, goods to Barcelona around 16.12); she returned it signed the same day to Fábio and Kriss (thread 1a27905551dccebc)
 - 2026-12-14: Kriss replied: slight delay with Cadica, goods expected to ship in the next few days, he will follow up ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-f:1880198095822058205))
 - 2026-12-11: Asked Kriss for news on shipping the Cadica reprint of the shortages (600 pcs V2 Havana, 300 pcs V3 Grey) ([thread](https://mail.google.com/mail/u/0/#all/1a17ce34d8d6f2dd))
 - 2026-12-10: Closed, no mail since 2026-11-26: Tori Twisted Bean (FW26, MO-0002): invoice and packing list requested 2026-11-26; awaiting her reply

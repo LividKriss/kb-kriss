@@ -22,6 +22,8 @@ A daily working colleague. Kriss copies her on all factory production-plan email
 Internal mail is in Norwegian: "Hei Charlie," or "Hei dere,". It is short and practical, signed "Kristoffer", usually with Jens Olav and Christopher in cc, and often Ole Eivind. Supplier threads with her are in English.
 
 # History
+- 2026-12-15: Told Charlotte (Manufacture Oslo) the six gift cards are ready for collection at the office (thread 1a25aa784c2c44a3)
+- 2026-12-15: Agreed that item names should be in the comment PDF item list (thread 1a241caf050b0c97)
 - 2026-12-14: Suggested watching Tori's size/length split for SS27: the 32 length sells clearly best so far; asked whether to put in a memo after Christmas ([thread](https://mail.google.com/mail/u/0/#all/1a274ef54ef2f582)).
 - 2026-12-14: Asta Japan Black Dusk (MO-0013): Charlie answered "put 100 Stucco + 100 Black Dusk, low-risk bet", for delivery end of January ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d)).
 - 2026-12-09: Agreed to supply 6 gift cards of NOK 1,500 to Manufacture Oslo and looped Kriss in for invoicing; see [Manufacture Oslo](kb://livid/organizations/customers/manufacture-oslo.md).

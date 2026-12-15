@@ -22,6 +22,7 @@ Kriss's closest management counterpart. Kriss copies him on factory production p
 Norwegian. One-to-one, Kriss is very short and candid, often with no greeting ("Helt ærlig synes jeg …"). Group mails start "Hei dere," and spell out who does what (e.g. "@Ole"). In English supplier and landlord threads, Kriss leads and Jens is in cc.
 
 # History
+- 2026-12-15: Kriss sent Jens a draft lender update for review (thread 1a27966d0397fffe)
 - 2026-12-14: Sent Kriss the export (data and functional description) of the distribution platform, which is being moved into Loom ([thread](https://mail.google.com/mail/u/0/#all/1a275e6f953c954b)).
 - 2026-12-13: Asked Standard Agency how the store competitions went ([thread](https://mail.google.com/mail/u/0/#all/1a26eab9b5973e63)).
 - 2026-12-04: Core styles thread: said the definition of core is changing (see [core](kb://livid/glossary/core.md)); dry selvage a potential core candidate ([thread](https://mail.google.com/mail/u/0/#all/1a23c315b78e41ac)). Replied to the week 48 report: men's shirts roughly flat Aug to date, stores should work on shirt visibility, styling and product knowledge ([thread](https://mail.google.com/mail/u/0/#all/1a2315b78f29b009)).

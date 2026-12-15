@@ -25,6 +25,7 @@ Livid stores, receives, picks and ships goods for both brands from its warehouse
 - Copies Christopher Stangeby (and help@livid.no) on anything to do with the warehouse. Christopher asked to be copied on all such mail (2026-03-10).
 
 # History
+- 2026-12-15: Lillunn orders before Christmas: 1397 shipped, 1404 sent with PostNord, 1398 waits for the scarf, 1400 can wait (thread 1a274c238c3a8256)
 - 2026-12-11: Lillunn order #1396: asked Livid to ship one grey Marius blanket today (the other is out of stock, customer refunded). Asked whether the package at PIO for order 1397 had been found and could ship today. Asked to hold order #1399. Said the 5 in stock must go to a store and she would enter that order the same day ([thread](https://mail.google.com/mail/u/0/#all/1a2645c31b4a6b07)).
 - 2026-11-17: Closed, no mail since 2026-09-16: Ordre torsdag — ESP butikk haster mest
 - 2026-11-17: Closed, no mail since 2026-09-22: Fwd: [ESP Oslo] Order #1236

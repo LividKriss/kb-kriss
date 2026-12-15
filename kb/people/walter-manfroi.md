@@ -25,6 +25,7 @@ He is Livid's channel for buying Kuroki denim: KB77BK-LD (black), KA7731, KB77TT
 - He is firm when something doesn't fit, but courteous ("Very sorry, but we need this amended").
 
 # History
+- 2026-12-15: Kriss sent PO-00188 with KA7731 at 5,000 m and asked the KB77BK -LD lead time; Walter: 4 weeks. Kriss told him to start 5,000 m KB77BK-LD, KA7731 stays 5,000 m, probably everything ships together. Walter also sent Charlie the inspection sheet for the KA7731 material (file 25-1220) (threads 1a10bd3ee751b272, 1a25ca2bf102e1f4)
 - 2026-12-15: Kriss cut KA7731 on PO-00188 back to 5,000 m; reply to Walter with the updated PO and a request for the KB77BK -LD finish lead time drafted in Gmail ([thread](https://mail.google.com/mail/u/0/#all/1a10bd3ee751b272))
 - 2026-12-11: Said the damage starts at the seams (construction or washing, not fabric); asked for 1-2 m of the material to be retested at Kuroki or a third-party lab and for Lisama's wash recipe and stitching parameters ([thread](https://mail.google.com/mail/u/0/#all/1a25ca2bf102e1f4))
 - 2026-12-11: Walter answered the KA7731 tearing claim: he asked Kuroki and a Japanese garment factory/mill; their view is that it is not a fabric problem and that needles, washing and cutting are the likely cause; material was tested before shipping. He proposed that, if Livid has more of this material, the Japanese factory remakes 1-2 pairs to test another construction ([thread](https://mail.google.com/mail/u/0/#all/1a25ca2bf102e1f4)).

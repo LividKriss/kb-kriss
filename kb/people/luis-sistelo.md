@@ -23,6 +23,7 @@ Kriss deals with him on money (payments, statements, import VAT and clearance co
 English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always copies Paulo Teixeira and Ana Costa. Kriss is brief and firm when disputing costs, e.g. on the point that Norway is outside the EU.
 
 # History
+- 2026-12-15: Kriss (to Luis and Ana) asked whether Batch 1 is still on track for 18.12 and for ex-factory dates per style and Hayes/Fir estimates; no reply yet (thread 1a159532a2e94bbc)
 - 2026-12-10: Asked Kriss for an update on FT 02/2471 (EUR 6,050.00), promised for 7.12 ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9)).
 - 2026-12-02: Chased the open invoices; Kriss said FT 02/2465 was registered for payment that day and FT 02/2471 on Monday ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9)).
 - 2026-12-09: Christopher answered the care-label request: label order TRO-00022 placed at Passamar for delivery to Dia (75 pcs Field Jacket, 70 pcs Kelvin/Field Coat); agreed to attach after dyeing on the Field Jacket; waits for Luís to confirm ([thread](https://mail.google.com/mail/u/0/#all/1a25a7093fcd4701))

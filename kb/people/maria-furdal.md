@@ -25,6 +25,7 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 - Product and sample questions go to Christopher. Kriss handles payments, POs and portal questions.
 
 # History
+- 2026-12-15: Relayed carton estimates: Springair 12 cartons, 1.15 cbm, 240 kg, bulk ready next week; Bellanza 5 cartons 60x40x45 cm, 55 kg, 0.54 cbm; asked how Livid wants it shipped and, if Springair books, for forwarder contact details (thread 1a23bc6f3358d2dd)
 - 2026-12-14: Kriss confirmed Bellanza ships to Korea directly and asked for a carton estimate for the rest of the bulk; she said Springair's shipment samples arrive today and asked for comments ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
 - 2024-07–08: SS25 pricing and specs (Sweeny/Stack/Carmy) and Petter Korseth AS invoices (from subjects).
 - 2026-12-10: Relayed that Bellanza confirms direct shipment of the 38 Guin pcs to South Korea on Livid's UPS account; waits for Livid's packing list ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd)).

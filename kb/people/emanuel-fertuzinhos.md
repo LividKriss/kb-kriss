@@ -25,6 +25,7 @@ He is Kriss's main contact at Lisama for production planning and operations. He 
 - He copies Christopher Stangeby, Charlie Selvig and Jens Olav Dankertsen (Livid), plus Paulo Teixeira and Catarina Peixoto.
 
 # History
+- 2026-12-15: Kriss told Emanuel Livid keeps the 130 pcs of Asta Japan Black Dusk (MO-0013) as ordered and asked for delivery in the end-of-January batch (thread 1a25b44cdb0fd23d); the 14.12 line above says 100 pcs, see conflict TODO in the Lisama doc
 - 2026-12-14: Livid's decision on Black Dusk (MO-0013, was 130 pcs): 100 pcs, delivered with Stucco end of January; not yet sent to Lisama ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d)).
 - 2026-12-15: Closed, no mail since 2026-11-10: FW26 — remainder delivery plan
 - 2026-12-15: Closed, no mail since 2026-11-03: Miko quality claims, batches 00725 and 00778
