@@ -524,3 +524,6 @@
 {"at": "2026-12-15T10:32:39+01:00", "closed": true, "thread": "1a035ab0345d7fad"}
 {"at": "2026-12-15T10:32:39+01:00", "closed": true, "thread": "1a25aa784c2c44a3"}
 {"at": "2026-12-15T12:22:06+01:00", "closed": true, "thread": "1a1bfd7523a8fec8"}
+{"ask": "Anders (Blender) asks if the agreed 261.250 is paid", "at": "2026-12-15T12:55:00+01:00", "by": "cloud-sort", "class": "Reply", "conf": "L", "grounds": "payment plan agreed 19.11; PowerOffice not checked", "kind": "payment-chaser", "label": "Reply", "last_msg_at": "2026-12-15T09:01:34Z", "link": "https://mail.google.com/mail/u/0/#all/1a1777e9f3d167af", "rec": "check payment status, answer Anders", "thread": "1a1777e9f3d167af"}
+{"at": "2026-12-15T11:49:29+00:00", "closed": true, "thread": "1a0edf4ea2167cb1"}
+{"at": "2026-12-15T11:49:29+00:00", "closed": true, "thread": "1a27905551dccebc"}
