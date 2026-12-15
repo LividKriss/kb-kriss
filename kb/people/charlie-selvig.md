@@ -22,6 +22,9 @@ A daily working colleague. Kriss copies her on all factory production-plan email
 Internal mail is in Norwegian: "Hei Charlie," or "Hei dere,". It is short and practical, signed "Kristoffer", usually with Jens Olav and Christopher in cc, and often Ole Eivind. Supplier threads with her are in English.
 
 # History
+- 2026-12-14: Suggested watching Tori's size/length split for SS27: the 32 length sells clearly best so far; asked whether to put in a memo after Christmas ([thread](https://mail.google.com/mail/u/0/#all/1a274ef54ef2f582)).
+- 2026-12-14: Asta Japan Black Dusk (MO-0013): Charlie answered "put 100 Stucco + 100 Black Dusk, low-risk bet", for delivery end of January ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d)).
+- 2026-12-09: Agreed to supply 6 gift cards of NOK 1,500 to Manufacture Oslo and looped Kriss in for invoicing; see [Manufacture Oslo](kb://livid/organizations/customers/manufacture-oslo.md).
 - 2026-12-10: Asked why pocket linings have never been on jeans item lists and wants to add them; Kriss: only because supplier and code were unknown, in principle all trims and parts belong on the item list as it links to the transparency platform ([thread](https://mail.google.com/mail/u/0/#all/1a25f2dfd41213dd))
 - 2026-12-10: Closed, no mail since 2026-11-26: Mail correspondence style Lora: 2026-11-23 Kriss checked the books (nothing paid or reserved on Lora
 - 2026-12-09: Charlie asked how Paulo can get an overview of collection fabrics and deliveries; Kriss listed what Threadflow gives suppliers and proposed a season collection-overview report; Charlie: materials tagged fw27 collection are enough ([thread](https://mail.google.com/mail/u/0/#all/1a25bf7c5bda9b6d))
@@ -41,6 +44,7 @@ Internal mail is in Norwegian: "Hei Charlie," or "Hei dere,". It is short and pr
 Earlier: Ksenia gift card handled as single-use Sitoo code KSENIA2500 (08.12). QC: no shipment samples where PPS approved; factory QC report; tolerances in Threadflow; bulk ships after QC approval (17.11, accepted). Aiden FW26 claim sent to Stork (EUR 2,838, 17.11). Denim People: tolerance standard accepted, advance payment proposed. Atohi/Alpha SS27 cancelled after price rise (20.10). Springair Lora dispute open (10.11).
 
 # Open threads
+- Tori SS27 inndeling/benlengder: memo after Christmas? Awaiting Kriss's answer ([thread](https://mail.google.com/mail/u/0/#all/1a274ef54ef2f582))
 - Collection overview for Paulo: no decision; TODO(cfo): build a portal report of materials tagged fw27 collection? ([thread](https://mail.google.com/mail/u/0/#all/1a25bf7c5bda9b6d))
 - Levering av Asta Black Dusk: replied 2026-12-09; asked Emanuel the same day; Kriss to come back to Charlie with a date once Lisama answers ([thread](https://mail.google.com/mail/u/0/#all/1a25b34cd46b2320))
 - Gavekort (NOK 2,500 to model Ksenia): 2026-12-08 Kriss made a single-use in-store Sitoo code KSENIA2500 instead of a gift card; reply drafted in Gmail (store only, ask if she wants a web code instead), not yet sent ([thread](https://mail.google.com/mail/u/0/#all/1a2410a178c33245))

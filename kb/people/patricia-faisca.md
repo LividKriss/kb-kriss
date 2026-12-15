@@ -23,6 +23,7 @@ Since at least 2024-01-15. She handles bookkeeping, VAT returns and refund claim
 English. "Hello Patricia/Patrícia," then a short message signed "Kristoffer". Many messages are bare forwards of supplier invoice PDFs with no text. When he asks for invoices he sends structured line items plus EXW/weight/origin-declaration text, and copies Paulo Teixeira (Tex Challenge) on export invoices. He nudges with one-liners ("Any news on this?").
 
 # History
+- 2026-12-14: Kriss sent a draft UBO declaration; Patrícia replied that the UBO himself should sign and offered to ask the bank if that is acceptable. Kriss answered that both of them will sign and he will send it shortly ([thread](https://mail.google.com/mail/u/0/#all/19d71117bea687e9)).
 - 2026-12-11: Andrew Kennard (HK) relayed the bank's new request for the web-bank opening: a UBO (Ultimate Beneficial Owner) Declaration for the client company ([thread](https://mail.google.com/mail/u/0/#all/19d71117bea687e9))
 - 2026-11-17: Closed, no mail since 2026-11-03: Help with opening web bank
 - 2026-11-17: Closed, no mail since 2026-10-12: Order at our office
@@ -38,7 +39,7 @@ English. "Hello Patricia/Patrícia," then a short message signed "Kristoffer". M
 - 2025-05-27: Kriss approved the 2024 accounts and HK filed the corporate tax return.
 
 # Open threads
-- None.
+- Web bank: signed UBO declaration to HK, then HK submits it to Millennium ([thread](https://mail.google.com/mail/u/0/#all/19d71117bea687e9))
 
 # Links
 - Organization: [HK Consulting Ltd](kb://livid/organizations/advisors/hk-consulting.md)

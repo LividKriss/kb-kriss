@@ -25,6 +25,7 @@ He is Kriss's main contact at Lisama for production planning and operations. He 
 - He copies Christopher Stangeby, Charlie Selvig and Jens Olav Dankertsen (Livid), plus Paulo Teixeira and Catarina Peixoto.
 
 # History
+- 2026-12-14: Livid's decision on Black Dusk (MO-0013, was 130 pcs): 100 pcs, delivered with Stucco end of January; not yet sent to Lisama ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d)).
 - 2026-12-15: Closed, no mail since 2026-11-10: FW26 — remainder delivery plan
 - 2026-12-15: Closed, no mail since 2026-11-03: Miko quality claims, batches 00725 and 00778
 - 2026-12-11: Asked Kriss which batch Asta Japan Black Dusk (MO-0013) can be delivered in ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
@@ -47,6 +48,7 @@ He is Kriss's main contact at Lisama for production planning and operations. He 
 Earlier: Lisama accepted Livid's payment plan (weeks 49, 50, 53) 17.11; if a plan fails again all work for Livid stops. SS27 plan: batch 1 18 Dec, batch 2 29 Jan, batch 5 2 Apr; capacity about 2,550 pcs by 18.12. KA7731 fabric 1,700 m short, restock delayed at Rangel. FW27 SMS: 26 of 39 samples (10 Nov, 16 end Dec). Miko claims: no returned pieces needed.
 
 # Open threads
+- Black Dusk: Livid's decision 14.12 is 100 pcs, delivery with Stucco end of January; not yet sent to Lisama ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
 - Asta Japan Black Dusk MO-0013: cut and delivery date asked 2026-12-09, awaiting answer ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
 
 # Links

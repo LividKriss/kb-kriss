@@ -23,6 +23,7 @@ Kriss handles Standard's quarterly commission (provisjon) reports and their paym
 Norwegian, "Hei Morten," with short replies, often "Topp, sender ut" plus the OC. Morten writes informally ("Hallais", signs "-M-"). On retailer restocks Kriss replies to the store directly with Morten in copy. He often opens by apologising for slow follow-up.
 
 # History
+- 2026-12-14: Morten (cc on Retro's restock) asked Kriss to give a pip about the store competition when there is time ([thread](https://mail.google.com/mail/u/0/#all/1a27300a02126ef5)).
 - 2026-12-11: Bogart supplement (LO-0105): Morten said Bogart was chasing; Kriss answered that only the central-warehouse shipment had gone through and the Stavanger part was now sent to picking ([thread](https://mail.google.com/mail/u/0/#all/1a20f02d605b0da6)).
 - 2026-12-10: Closed, no mail since 2026-11-26: NNor
 - 2026-12-08: TexCon agreement: Morten asked to confirm before his 09.12 12:00 meeting with TexCon's chain lead. Kriss asked Standard to take 12% commission on TexCon turnover, "then we go"; Morten agreed the same afternoon ([thread](https://mail.google.com/mail/u/0/#all/1a235b31ebf87e80))
