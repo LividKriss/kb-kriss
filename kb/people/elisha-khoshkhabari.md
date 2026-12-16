@@ -23,6 +23,7 @@ Wholesale customer since 2025-07, when Livid delivered the opening order for the
 Norwegian, "Hei Elisha!", friendly and short; signed "Kristoffer". Kriss copies Tue (agent) and often Lars Eriksen on returns and invoice matters. When something went wrong he apologises and offers compensation (free freight, stock pulled from Livid stores).
 
 # History
+- 2026-12-15: Sent Tue the list of sponsor trousers for the BJ competition; forwarded to Ole Eivind 16.12 ([thread](https://mail.google.com/mail/u/0/#all/1a27d55b54d699eb))
 - 2026-11-24: Closed, no mail since 2026-11-10: Fwd: Påfyll
 - 2026-11-17: Closed, no mail since 2026-09-24: Tilgang kundeportal
 - 2026-11-06: Restock order for Jekta confirmed as LO-0093 (63 pieces) via Tue; Hayes Black left out (supplier change), several sizes back in Dec/Jan, Fuller Rinse 29/32 sponsored with a separate credit note, Beth Dive to ship late the following week ([thread](https://mail.google.com/mail/u/0/#all/1a1b1023bdb180d5))

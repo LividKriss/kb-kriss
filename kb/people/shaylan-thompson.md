@@ -23,6 +23,7 @@ A new US wholesale account from 2026-03, handled with Ole Eivind (sales). Ole ru
 English. Opens with "Hey Shaylan" / "Hello Shaylan", signs "Best, Kristoffer". Explains terms and pricing in detail with numbered options. Usually copies Ole Eivind, Jens Olav and Sarah at YOKIE.
 
 # History
+- 2026-12-15: Ole Eivind sent her the Alpine-delivery invoice and the draft replenishment order (Extensive silk shirts added, Tiki shirts sold out in L); she is to confirm or adjust ([thread](https://mail.google.com/mail/u/0/#all/1a035ab0345d7fad))
 - 2026-12-15: Kriss confirmed the Sept-Oct payout was received 09.11 (invoice 0106, USD 846), sent invoice 0155 for November (USD 594, 4 pcs), and said open amounts can be paid together once the replenishment order with Ole Eivind is final (thread 1a035ab0345d7fad)
 - 2026-12-14: Asked Kriss to confirm receipt of the Sept–Oct consignment payouts; sent the November consignment sales report and asked for the November invoice ([thread](https://mail.google.com/mail/u/0/#all/1a035ab0345d7fad)).
 - 2026-11-30: Closed, no mail since 2026-11-16: Livid FW26 delivery
@@ -39,7 +40,7 @@ English. Opens with "Hey Shaylan" / "Hello Shaylan", signs "Best, Kristoffer". E
 - 2026-03-06: Ole sent the consignment agreement and the FW26 order confirmation.
 
 # Open threads
-- None.
+- Replenishment order draft: waits for Shaylan to confirm/adjust; payment link follows (sent 2026-12-15) ([thread](https://mail.google.com/mail/u/0/#all/1a035ab0345d7fad))
 
 # Links
 - Organization: [YOKIE (Thompson Creative Group LLC)](kb://livid/organizations/customers/yokie.md)

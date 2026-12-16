@@ -24,6 +24,9 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - Christopher chases Kriss on pending supplier payments (short reminders); Kriss replies with the action taken.
 
 # History
+- 2026-12-15: Told Maria (Springair) the shipment samples arrived 14.12 and he will comment on them 16.12 ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
+- 2026-12-12: Forwarded the Trondheim store's report that Loom rejects the destination address for repair order 15956 (RS-1027, address at UNIS in Svalbard). 15.12: reminder, no answer ([thread](https://mail.google.com/mail/u/0/#all/1a26b0bdb746552b))
+- 2026-12-11: Sent revised Lampo invoice for Stork (Q/01776 replaces Q/01742, one zipper length changed); Stork asks for the payment date. 15.12: reminder, no answer yet ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb))
 - 2026-12-14: Asked Pontoglio whether articles 930 000 NF, 920 000 NC, 105 000 NF and 122 000 NF are available in PFD (PO-00186); answer: none ([thread](https://mail.google.com/mail/u/0/#all/1a25cb56bfe1cd9e)).
 - 2026-12-14: Asked whether "Undo mistaken fulfilment" in Loom refunds W-31486-1; Kriss: no, refund manually in Shopify ([thread](https://mail.google.com/mail/u/0/#all/1a26b10f03b30277))
 - 2026-12-14: Closed, no mail since 2026-11-30: Threadflow Fixes

@@ -23,6 +23,7 @@ Since 2026-04 (RFQ PO-00026). Fabric orders for Livid production (ART. HELIOS DE
 English, "Hello Chiara"/"Hello all", very short. Cc's operations@livid.no, Christopher and Cervotessile's sales contacts (incl. sophie@kvimantextil.se).
 
 # History
+- 2026-12-15: Added to the PO-00194 thread by Nives Perini (replacing Maria Luisa Cerana): MUGHETTO sample meters, 11 m, to Dia ([thread](https://mail.google.com/mail/u/0/#all/1a27a1a0426193ec))
 - 2026-11-17: Closed, no mail since 2026-10-28: Purchase Order — PO-00149
 - 2026-10-19: Delivery of HELIOS for PO-00149 postponed from 10-19 to 10-23.
 - 2026-09-17: Order confirmation sent for PO-00149 (HELIOS, Kriss adjusted the quantity to 130 m on 2026-09-08).
@@ -34,7 +35,7 @@ English, "Hello Chiara"/"Hello all", very short. Cc's operations@livid.no, Chris
 - 2026-04-22: Price offer for PO-00026; all articles in stock.
 
 # Open threads
-- None.
+- PO-00194 (MUGHETTO sample meters 11 m): Christopher asked 15.12 for order confirmation and proforma; no answer yet ([thread](https://mail.google.com/mail/u/0/#all/1a27a1a0426193ec))
 
 # Links
 - Organization: [Cervotessile S.p.A.](kb://livid/organizations/suppliers/cervotessile.md)
