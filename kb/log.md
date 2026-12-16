@@ -1,6 +1,7 @@
 # Change log
 
 ## 2026-12-16
+- **Update** Email sort (cloud 2026-12-16 06:55): 1 ✓ SINCE = last sort 15.12 15:48 minus 3 h (`after:2026/12/15`) · 2 ✓ S1 ~85 threads (2 pages), S2 28 · 3 ✓ Urgent 1 new (Svea Finans purring to Livid Retail AS, collection letter; also `AI/Invoice`), Reply 3 new/moved to inbox (SKU 3PL proposal received, Panama Trimmings Italian producer contacts, Denim People Marco suggests one-style start; `AI/Docs` on SKU), FYI 14 (Standard Agency competition, Resend 80%/100% quota, Samesystem Stavanger vaktplan, Japan Blue PO-00185, Lampo, Yokie, Kaffe, POs 191/192/194, Konkurranser, Springair, Agenda utkast; archived), Noise 14 (Ryanair ×2, Cloudflare, Joor, PostNord, Travellink, Wispr, Flowkey, LinkedIn ×3, workplacerealty, MNS, Tesla payment-failed notice (private)), archived/read · 4 ✓ no new task triggers · 5 ✓ Svea + Cutters receipt `AI/Invoice`, Bring sea-import rates `AI/Docs`; UPS Innførsel already `AI/Filed` · 6 ✓ thread state 4 lines · 6b ✓ no Action/Task/Payments, no new tasks · 7 ✓ S2 0 real · S3 0 real (known message-level label quirk on 5 threads; 2 Anthropic account mails not readable) · 8 ✓. Classified from snippets and metadata; PDFs not read. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 - **Update** KB upkeep (cloud 2026-12-16): promoted 0, compacted 0, state lines closed 0, TODOs answered 0 / parked 0, brief items 4
 
 - **Update** 2 Person notes: moved 2 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
