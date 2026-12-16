@@ -44,6 +44,7 @@ English. Opens with "Hello," and uses "Hello Fábio," when replying to him perso
 - 2025-10-20: "Air quote" thread (subject only).
 
 # Open threads
+- Kriss asked 16.12 to be told when OPOSI2601344 is discharged and ready for Lisama ([thread](https://mail.google.com/mail/u/0/#all/1a20762b3a652337))
 - OPOSI2601344 (Kuroki 26-1641): arrived Barcelona 13.12, waiting to be discharged; POA returned 15.12, customs clearance pending. OPOSI2601384 and OPOSI2601362 ETA Barcelona 26.12 ([thread](https://mail.google.com/mail/u/0/#all/1a20762b3a652337), [POA](https://mail.google.com/mail/u/0/#all/1a0edf4ea2167cb1))
 
 # Links

@@ -23,6 +23,7 @@ Payment reminders since 2025-02, roughly monthly since late 2025. The pattern: a
 Norwegian, very short ("Hei!" + one or two lines promising payment). Always copies Tonje Johansen (UPS Norway) and upsnocollection@ups.com.
 
 # History
+- 2026-12-16: UPS payment reminder for account 0000W459F0, payment requested by 22.12, otherwise credit block ([thread](https://mail.google.com/mail/u/0/#all/1a27e810a6c73c19))
 - 2026-11-26: Closed, no mail since 2026-11-12: UPS 0000W459F0 LIVID JEANS AS
 - 2026-11-12: Kriss replied that the overdue invoices were paid on 11-11.
 - 2026-11-11: Account suspended again over October invoices; debt collection if unpaid by 2026-11-17 (reminder 2026-11-04 had set a 2026-11-10 deadline).

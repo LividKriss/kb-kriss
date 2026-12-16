@@ -25,6 +25,7 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 - Product and sample questions go to Christopher. Kriss handles payments, POs and portal questions.
 
 # History
+- 2026-12-16: Said Springair has sent the Turtle shipment sample (tracking sent) and hopes Livid has it by end of week ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
 - 2026-12-15: Christopher said the shipment samples arrived 14.12 and he will comment 16.12; she noted it ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
 - 2026-12-16: Closed, no mail since 2026-12-02: Petter Korseth asked 2026-12-02 when Livid closes for Christmas; no reply seen in the thread
 - 2026-12-15: Relayed carton estimates: Springair 12 cartons, 1.15 cbm, 240 kg, bulk ready next week; Bellanza 5 cartons 60x40x45 cm, 55 kg, 0.54 cbm; asked how Livid wants it shipped and, if Springair books, for forwarder contact details (thread 1a23bc6f3358d2dd)
@@ -49,7 +50,7 @@ She works with Kriss on payments (deposits, balances, receipts), POs and deliver
 Earlier: Springair SS27: Turtle waits for the correct YKK zipper; Korea direct shipment is Bellanza to Nawa (38 pcs Guin, MO-SS27-09). Lora skirt alteration declined by Charlie (10.11). Bellanza SS27 prices confirmed with 15% surcharge; deposit paid 13.10, held until yarn dates confirmed. Springair PO MO-SS27-04 (8 styles, 370 pcs). Kriss asks that shipping documents say Invoice, not proforma (09.07).
 
 # Open threads
-- Springair/Korea: Bellanza confirmed 2026-12-10; Livid owes the packing list. Still open: Springair's answer on Turtle box count/dimensions and the Lora lining sample ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
+- Springair/Korea: Bellanza confirmed 2026-12-10; Livid owes the packing list. Turtle shipment sample sent 16.12; air or sea for the rest still open ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
 
 # Links
 - Organization: [Petter Korseth AS](kb://livid/organizations/manufacturers/petter-korseth.md)

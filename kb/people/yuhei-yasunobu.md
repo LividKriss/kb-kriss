@@ -23,6 +23,7 @@ In Japan Blue threads since 2025-05 (SS26 sampling). Has been Livid's main Japan
 English. Kriss writes "Hello Yuhei," (Christopher and Yasu himself use "Yasu"). Short, direct lines, often itemised per article (e.g. "COD7245-SF – Cancelled."). Signs "Kristoffer" or "Best, Kristoffer". Copies Christopher, operations@livid.no, Reiichiro Yoshida and Issei Takahashi.
 
 # History
+- 2026-12-16: Sent photos of three selvedge articles, will send swatches and compile non-selvedge 11 oz options for PO-00185; Issei said remaining ODA25315 lines are ready and Christopher confirmed DHL DAP to Siluete ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15))
 - 2026-12-16: Listed three 13-14 oz selvedge articles expected around next autumn (#RS66-ID ~600 m Sep 2027; #CSV7426-3R ~400 m May 2027; #RS932C-SN ~4,000 m Nov 2027); asked whether Livid already has swatches ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15))
 - 2026-12-15: Issei Takahashi (Japan Blue) reported PO-00185 shipped by DHL and sent invoice 0189-00064984, the EPA commercial invoice and a waybill ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15)).
 - 2026-12-11: On PO-00185 Christopher said Livid wants selvedge like RS6244-03 (13-14 oz) and RS811-3R (10-12 oz); Yasu will send swatches ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15))

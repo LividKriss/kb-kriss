@@ -35,7 +35,7 @@ Norwegian (Brede writes nynorsk). "Hei Brede," signed "Kristoffer"; short and pr
 - 2026-01-26: 3PL contract signed after a meeting at Livid on 2026-01-19.
 
 # Open threads
-- None.
+- 16.12: asked if the order received 15.12 can ship the same day, before the PostNord cut-off ([thread](https://mail.google.com/mail/u/0/#all/1a27e6e01c09def2))
 
 # Links
 - Organization: [No More Mondays (Myklé)](kb://livid/organizations/customers/no-more-mondays.md)

@@ -25,6 +25,7 @@ He is Kriss's main contact at Lisama for production planning and operations. He 
 - He copies Christopher Stangeby, Charlie Selvig and Jens Olav Dankertsen (Livid), plus Paulo Teixeira and Catarina Peixoto.
 
 # History
+- 2026-12-16: Said Lisama will schedule MO-0013 for end of January; Kriss replied 09:28 with fabric status (KA7731 and HI50158 arrived Barcelona 13.12; KB77BK-LD, COD77, YM1320 ETA 26.12) ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
 - 2026-12-16: Emanuel confirmed Asta Japan Black Dusk (MO-0013) for the end-of-January batch and asked for the status of KB77BK and KA7731; Lisama has no fabric for Keri Wide Japan Black and Fuller Japan Black Dusk. Draft reply with the Rangel sea-shipment status prepared for Kriss ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
 - 2026-12-15: Kriss told Emanuel Livid keeps the 130 pcs of Asta Japan Black Dusk (MO-0013) as ordered and asked for delivery in the end-of-January batch (thread 1a25b44cdb0fd23d); the 14.12 line above says 100 pcs, see conflict TODO in the Lisama doc
 - 2026-12-14: Livid's decision on Black Dusk (MO-0013, was 130 pcs): 100 pcs, delivered with Stucco end of January; not yet sent to Lisama ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d)).
