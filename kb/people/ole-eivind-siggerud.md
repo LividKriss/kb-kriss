@@ -19,6 +19,7 @@ Daily working contact: about 2,100 threads in 3 years, 117 with Kriss replying i
 # How Kriss communicates with them
 Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), often with no greeting. Longer mails start "Hei ole," or "Hei dere,". When Kriss writes in English to the wholesale customers and vintage suppliers Ole manages, he copies Ole.
 # History
+- 2026-12-16: Closed, no mail since 2026-12-02: Livid x Park Mall SS27
 - 2026-12-14: Confirmed the Retro Bergen supplement (7 of 11 pairs ship now, rest after new production around Christmas) ([thread](https://mail.google.com/mail/u/0/#all/1a26eab9b5973e63)).
 - 2026-12-15: Closed, no mail since 2026-12-01: Fwd: DIEMME outstanding payment Livid Retail: forwarded 2026-12-01; see Diemme History
 - 2026-12-14: Replied on the SS27 Buying Planner: Birkenstock invoice 5190036896 is SS27; he has a few orders left to fix; Birkenstock master data can be exported from the B2B ([thread](https://mail.google.com/mail/?authuser=kristoffer@livid.no#all/thread-f:1884281518241269766))
@@ -42,7 +43,6 @@ Earlier: Until mid-November: Park Mall took replacement hoodies (zippers replace
 
 # Open threads
 - SKU-endring APT Black Stripe på SS27-ordre: waiting for Ole's view on sending SSENSE an updated order confirmation (sent 2026-11-30)
-- Livid x Park Mall SS27 — customer takes replacement hoodies and cancels the Deka knits (11-19); Kriss may need to cancel/adjust the Deka order and the open second-shipment proforma ([thread](https://mail.google.com/mail/u/0/#all/19ff53ca42975db8))
 
 # Links
 - Organization: Livid (colleague).

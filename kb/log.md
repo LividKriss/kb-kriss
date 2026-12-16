@@ -1,6 +1,10 @@
 # Change log
 
 ## 2026-12-16
+
+- **Update** 2 Person notes: moved 2 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
+
+## 2026-12-16
 - **Update** Mac agent (00:10): 0 forwarded, 0 to Ole Eivind, 3 customs filed (UPS Innførsel, LJAS); 1 `[Doc]` draft (TACS proforma for PO-00193, Livid Jeans Unipessoal, not forwarded: proforma), thread `AI/Docs-read`; left for the brief: Cutters receipt (private), Parkly receipt (private), Fæbrik 2025 stand invoice (claim), Quickship 72779 (EHF-only, never forwarded), Lampo proforma Q/01776 (Unipessoal, proforma), payment reminders (Soundtrack, Nilorn, Spabo, Navapi, Blender). No new mail since the last run; Gmail quota errors delayed it.
 
 ## 2026-12-15
