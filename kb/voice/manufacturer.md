@@ -30,6 +30,7 @@ Based on 60 messages, 2025-11 to 2026-10. Most go to garment factories in Portug
   - pricing or capacity negotiation;
   - escalations about delays.
   These use `*` bullets for steps or features and short paragraphs otherwise.
+- Status updates to factories stay brief: fabric reference and quantity as a simple list, grouped by arrival date, with no supplier invoice, POA or clearance detail (Kriss, 2026-12-16, on a fabric update to Lisama).
 - The ask stands on its own: no extra supporting facts he did not ask for (e.g. "our records show the fabric is in-house"). Applies to factory mail; internal mail may carry a useful aside (Kriss, 2026-12-09).
 - Asks are explicit and usually end in a request to confirm:
   - "Please confirm, and we will prepare …"
