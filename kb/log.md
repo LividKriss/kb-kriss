@@ -1,6 +1,7 @@
 # Change log
 
 ## 2026-12-16
+- **Update** KB upkeep (cloud 2026-12-16): promoted 0, compacted 0, state lines closed 0, TODOs answered 0 / parked 0, brief items 4
 
 - **Update** 2 Person notes: moved 2 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 
