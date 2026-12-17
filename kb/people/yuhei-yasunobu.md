@@ -23,6 +23,7 @@ In Japan Blue threads since 2025-05 (SS26 sampling). Has been Livid's main Japan
 English. Kriss writes "Hello Yuhei," (Christopher and Yasu himself use "Yasu"). Short, direct lines, often itemised per article (e.g. "COD7245-SF – Cancelled."). Signs "Kristoffer" or "Best, Kristoffer". Copies Christopher, operations@livid.no, Reiichiro Yoshida and Issei Takahashi.
 
 # History
+- 2026-12-16/17: Said photos are not enough and he will send physical swatches of the three selvedge articles; Christopher asked for photos of the RS811-3R alternatives, and Reiichiro Yoshida sent pictures 17.12 ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15))
 - 2026-12-16: Sent photos of three selvedge articles, will send swatches and compile non-selvedge 11 oz options for PO-00185; Issei said remaining ODA25315 lines are ready and Christopher confirmed DHL DAP to Siluete ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15))
 - 2026-12-16: Listed three 13-14 oz selvedge articles expected around next autumn (#RS66-ID ~600 m Sep 2027; #CSV7426-3R ~400 m May 2027; #RS932C-SN ~4,000 m Nov 2027); asked whether Livid already has swatches ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15))
 - 2026-12-15: Issei Takahashi (Japan Blue) reported PO-00185 shipped by DHL and sent invoice 0189-00064984, the EPA commercial invoice and a waybill ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15)).
@@ -47,6 +48,8 @@ English. Kriss writes "Hello Yuhei," (Christopher and Yasu himself use "Yasu"). 
 - 2026-03-30: Gave EXW bulk prices (JPY/m) for the PO-00021 articles.
 
 # Open threads
+- PO-00150 Siluete lines: ready 16.12 (per thread); Christopher asked 16.12 whether ODA25315 ships; waiting for dispatch and tracking ([thread](https://mail.google.com/mail/u/0/#all/1a0813e9ed21694c))
+- PO-00185: Japan Blue to send swatches of RS66-ID, CSV7426-3R, RS932C-SN and the non-selvedge 11 oz options list; pictures received 17.12 ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15))
 - PO-00185: Japan Blue to send shipping info for OAD25292 and YM1020 and an overview of selvedge denim expected around autumn 2027; asked 2026-12-11 (alternative-articles request answered: none available) ([thread](https://mail.google.com/mail/u/0/#all/1a25cafd3d2cfb15))
 - PO-00150 Siluete lines (c/#375 350 m, c/#8 60 m): Livid asked 2026-12-09 for ready date; no answer yet ([thread](https://mail.google.com/mail/u/0/#all/1a0813e9ed21694c))
 

@@ -19,6 +19,7 @@ Daily working contact: about 2,100 threads in 3 years, 117 with Kriss replying i
 # How Kriss communicates with them
 Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), often with no greeting. Longer mails start "Hei ole," or "Hei dere,". When Kriss writes in English to the wholesale customers and vintage suppliers Ole manages, he copies Ole.
 # History
+- 2026-12-16: Forwarded Telemark Ullfilt's second reminder on invoice 1877 (supplier says it goes to inkasso shortly) ([thread](https://mail.google.com/mail/u/0/#all/1a2175bfdd115593))
 - 2026-12-16: Told Tue the requested competition items for Brødrene Johannessen are in stock and will ship quickly ([thread](https://mail.google.com/mail/u/0/#all/1a27d55b54d699eb))
 - 2026-12-15: Sent Shaylan (Yokie) the Alpine-delivery invoice and the draft replenishment order ([thread](https://mail.google.com/mail/u/0/#all/1a035ab0345d7fad))
 - 2026-12-15: Confirmed to Morten that the Retro (Sylli) supplement is entered; most ships 16.12, Barnes Indigo Rinse waits for the rinse replenishment ([thread](https://mail.google.com/mail/u/0/#all/1a26eab9b5973e63))
@@ -45,6 +46,7 @@ Norwegian, very short and direct ("Fikser", "Skal være fikset nå", "yes"), oft
 Earlier: Until mid-November: Park Mall took replacement hoodies (zippers replaced) and cancelled the Deka knits (18.11). Ole suggested Wednesday Oslo replenishment (18.11). Camperlab is handled directly with Camper, not via Welcome. Autosupplering (under 5 units: 1 per store) limited to Livid products (22.10). Kriss handed distribution to Ole 20.10; Atohi/Alpha SS27 cancellation proposed pending Jens. Ole confirmed 100 prepaid Barbour wax jackets (22.10).
 
 # Open threads
+- Telemark Ullfilt invoice 1877: inkasso warning 16.12, waits for Kriss's payment decision ([thread](https://mail.google.com/mail/u/0/#all/1a2175bfdd115593))
 - SKU-endring APT Black Stripe på SS27-ordre: waiting for Ole's view on sending SSENSE an updated order confirmation (sent 2026-11-30)
 
 # Links

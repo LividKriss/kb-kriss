@@ -23,6 +23,7 @@ Kriss deals with him on money (payments, statements, import VAT and clearance co
 English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always copies Paulo Teixeira and Ana Costa. Kriss is brief and firm when disputing costs, e.g. on the point that Norway is outside the EU.
 
 # History
+- 2026-12-16: Offered two options on the Nox CF zippers (replace, or 20 % discount if sold as is); Jens Olav chose replacement 17.12 and asked Dia to cover work and freight ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5))
 - 2026-12-15: Kriss (to Luis and Ana) asked whether Batch 1 is still on track for 18.12 and for ex-factory dates per style and Hayes/Fir estimates; no reply yet (thread 1a159532a2e94bbc)
 - 2026-12-10: Asked Kriss for an update on FT 02/2471 (EUR 6,050.00), promised for 7.12 ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9)).
 - 2026-12-02: Chased the open invoices; Kriss said FT 02/2465 was registered for payment that day and FT 02/2471 on Monday ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9)).
@@ -54,6 +55,7 @@ English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always co
 - 2025-09/10: SS26 production booking and PO (inferred from the subjects).
 
 # Open threads
+- Nox CF zippers: replacement chosen 17.12; waiting for Dia's completion date and confirmation that Dia covers work and freight ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5))
 - Dia statement: FT 02/2471 (EUR 6,050.00) promised for 7.12, Luís asked 2026-12-10 for an update ([thread](https://mail.google.com/mail/u/0/#all/1a1ca48fe9c87ba9))
 - Nox CF zippers: Christopher chased again 2026-12-10, no Dia answer yet ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5))
 - 2026-12-09: Luís asked Christopher urgently to update the care labels for Kelvin, Field Coat and Field Jacket (Kriss in cc); no answer visible ([thread](https://mail.google.com/mail/u/0/#all/1a25a7093fcd4701))

@@ -25,6 +25,8 @@ Kriss has worked with Sónia since at least 2025-11 (earliest listed thread 2025
 - Always copies Paulo Teixeira (Tex Challenge) and usually Christopher Stangeby. Charlie Selvig and Jens Olav Dankertsen are added on planning emails.
 
 # History
+- 2026-12-17: Jens Olav replied to Sónia and Conceição: Livid cannot sell the Cream Crust shirts as they are, asks for a proposal (e.g. shortening sleeves at the cuff) ([thread](https://mail.google.com/mail/u/0/#all/1a25f3e0034635a2))
+- 2026-12-16: Sent invoice and packing list for the Tiki bulk order ready to ship and asked who collects and when ([thread](https://mail.google.com/mail/u/0/#all/1a27fb0a84e04511))
 - 2026-12-16: Sent invoice for the first 3 Tiki shirts and asked for a UPS label; label and same-day pickup arranged ([thread](https://mail.google.com/mail/u/0/#all/1a27e779ba1e6cf6))
 - 2026-12-10: Confirmed Cargo Linea treats the 5 invoices as one shipment; after Kriss's request she cancelled FT 2/7518 and issued FT 2/7519, and later sent a corrected packing list plus cancellation of FT 2/7517 and new FT 2/7520 ([threads](https://mail.google.com/mail/u/0/#all/1a25b63cbdc95533), [2](https://mail.google.com/mail/u/0/#all/1a25fa10b59f52ce))
 - 2026-12-10: Replied to Christopher's SS27 shipment-sample comments: all packed and invoiced, Cargo Linea collects 11.12; she asks Livid to accept Deliberate Cream Crust (1 cm over) and ship it with the bulk ([thread](https://mail.google.com/mail/u/0/#all/1a25f3e0034635a2)).
@@ -47,6 +49,8 @@ Kriss has worked with Sónia since at least 2025-11 (earliest listed thread 2025
 - 2026-03-13: Kriss asked that all fabric meterage be used up in production, with no leftover stock unless planned. He received an updated stock list.
 
 # Open threads
+- Cream Crust: Livid (Jens Olav, 17.12) does not accept as is and asks for a fix proposal; waiting for Afonso (supersedes "Livid owes a decision") ([thread](https://mail.google.com/mail/u/0/#all/1a25f3e0034635a2))
+- Tiki bulk order: Sónia waits for the pickup details (who, when); no reply yet ([thread](https://mail.google.com/mail/u/0/#all/1a27fb0a84e04511))
 - Deliberate Cream Crust on hold (1 cm over, sleeves +2 cm); Afonso refuses rework and asks to ship with bulk 11.12; Livid owes a decision ([thread](https://mail.google.com/mail/u/0/#all/1a25f3e0034635a2))
 
 # Links
