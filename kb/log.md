@@ -4,6 +4,7 @@
 
 ## 2026-12-17
 
+- **Update** Email sort (cloud 2026-12-17 11:50): 1 ✓ SINCE = last sort 17.12 08:50 minus 3 h (1797486600) · 2 ✓ S1 44 threads (1 page, most already handled by earlier runs), S2 4 (message-label quirks only) · 3 ✓ Reply 4 new (Lillunn order 1405 cancel/refund grey bear; Christopher Threadflow multi-size sample requests; Charlie on Christopher's last day; Jon Sigurd Borgen discount question after the investor update) + FedEx query 51303289 (Waiting → Reply, requested document arrived), FYI 4 archived (PO-00199 Tessilbiella, Cargo Linea Portugal heads-up, Tompkins 2nd PP, Loom stock sync), Noise 9 archived (Ryanair, PostNord, Oxer, FedEx case closed, Traede, UPS billing, Livid advent mail, ColliCare, Modeinfo), HR 2 archived (Samesystem payroll-budget alert, balance transfer list), Action 1 (Loom W-31619 shipping rate not linked) · 4 ✓ no new task trigger · 5 ✓ `AI/Docs` 1 (FedEx document); no new invoice or customs; PDFs not read · 6 ✓ thread state 5 lines · 6b ✓ 1 task added (e-1a283a6a66744656), thread archived · 7 ✓ S2 0 real · S3 0 real (3 threads with message-level label quirk only, plus 2 unreadable Anthropic account mails) · 8 ✓. Classified from snippets and metadata. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 - **Update** 2 Person notes: moved 3 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 
 ## 2026-12-17
