@@ -1,6 +1,7 @@
 # Change log
 
 ## 2026-12-17
+- **Update** Email sort (cloud 2026-12-17 05:50): 1 ✓ SINCE = last sort 16.12 15:48 minus 3 h (1797446880) · 2 ✓ S1 15 threads (1 page), S2 +5 older inbox threads · 3 ✓ Reply 3 (help@ W-31244 Loom status fix; help@ 'push two orders'; eMonkey asks to close CIN7/Dear integration), FYI 8 archived (Japan Blue PO-00185, Afonso comments, Stork claim, FW27, Nox zips, SH-00196 delivered; all colleague threads, Kriss cc), Noise 7 archived (UPS ×2, LinkedIn ×2, Clerk, flowkey, Tesla, Ryanair), Action 1 (Fazile MVA-erklæring request) · 4 ✓ no task trigger · 5 ✓ `AI/Customs` 1 (UPS Innførsel W459F0TFHZ9), `AI/Payments` 2 (Ringstad Transport reminder 210921, Equity Credit purring for Bryn Aarflot); PDFs not read · 6 ✓ thread state 3 lines · 6b ✓ 3 tasks added (e-1a2825f58be39dd5, e-1a2814e20ea950c1, e-1a28096339eaa646), threads archived · 7 ✓ S2 0 real · S3 0 (2 Anthropic account mails unreadable) · 8 ✓. Classified from snippets and metadata. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
 - **Update** KB upkeep (cloud 2026-12-17): promoted 0, compacted 1, state lines closed 0, TODOs answered 0 / parked 30 (none over 60 days), brief items 1 (KB week); ledger compacted.
 
 ## 2026-12-16
