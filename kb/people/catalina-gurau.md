@@ -23,6 +23,8 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-12-17: Closed, no mail since 2026-12-03: SR-SS27-111: MO-SS27-10 amended 03.12 (Black Stripe 25: S4 M8 L6 XL5 2XL2; Flax 20: S4 M5 L5 XL4 2XL
+- 2026-12-17: Closed, no mail since 2026-12-03: MO-0019 barcode sticker: waiting for Siluete to centre the barcode, then Christopher approves (2026-
 - 2026-12-16: Declined a video call with the pattern maker (no English), asked to keep the PPS discussion in writing; says the PPS followed Livid's measurements, adjustments can be made but may shift other measures and cost extra incl. pattern grading per model ([thread](https://mail.google.com/mail/u/0/#all/1a279fcc332bb69e))
 - 2026-12-15: Replied she will check exact delivery dates; no production fabric received for Adrift Shorts Japan Chime Linen and Japan Navy Linen. Livid's comments on the four open samples went out via the portal and Christopher proposed a pattern-maker meeting on 16.12 ([thread](https://mail.google.com/mail/u/0/#all/1a12fc6a9456f240), [thread](https://mail.google.com/mail/u/0/#all/1a279fcc332bb69e))
 - 2026-12-15: Kriss asked for estimated ex-factory dates per style for the styles approved 12-13.11 and said comments on her four open samples follow the same day (thread 1a12fc6a9456f240)
@@ -49,8 +51,6 @@ Earlier: Siluete MO-SS27-10 prices disputed (Kriss counter-proposed 764 pcs at E
 # Open threads
 - PPS comments: Catalina prefers email to a video meeting (16.12); extra cost and grading per model flagged; Livid to answer ([thread](https://mail.google.com/mail/u/0/#all/1a279fcc332bb69e))
 - SS27 production plan: Livid's comments on the four open samples sent 15.12 (Gardener Pant approved); Siluete to check and send exact delivery dates for the styles approved 12-13.11, no production fabric yet for Adrift Shorts; pattern-maker meeting proposed for 16.12 ([thread](https://mail.google.com/mail/u/0/#all/1a12fc6a9456f240), [thread](https://mail.google.com/mail/u/0/#all/1a279fcc332bb69e))
-- SR-SS27-111: MO-SS27-10 amended 03.12 (Black Stripe 25: S4 M8 L6 XL5 2XL2; Flax 20: S4 M5 L5 XL4 2XL2); Kriss sent the new quantities with the updated MO PDF 03.12 14:32; waiting for Siluete to confirm ([thread](https://mail.google.com/mail/u/0/#all/1a230701c0d4c5f5))
-- MO-0019 barcode sticker: waiting for Siluete to centre the barcode, then Christopher approves (2026-12-01) ([thread](https://mail.google.com/mail/u/0/#all/1a0a02ce2074d1dc))
 - MO-SS27-10 prices — Kriss offered EUR 24,185.50 on 19.11 (priority items without surcharge); Catalina rejected it on 24.11 (surcharge stays) and on 03.12 added EUR 3.50 dyeing to Kaylan (EUR 39.00). Livid owes an answer; order not yet locked ([thread](https://mail.google.com/mail/u/0/#all/1a0ee4cffb383fc5))
 - Transparency/QR labels: Fuller/Solace labels shipped 26.11 (DHL); Beige Drill labels (61 pcs) ordered from Nilörn, ready 16 Dec; tracking to be sent to Siluete ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399))
 
