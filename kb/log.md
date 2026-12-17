@@ -2,6 +2,8 @@
 
 - **Update** Mac agent run 2026-12-17 09:03: forwarded 0, Ole Eivind 0, filed 2 customs (UPS, LJAS), left for brief 0.
 
+- **Update** Mac agent run 2026-12-17 15:14: forwarded 0, Ole Eivind 0, filed 1 customs (UPS, LJAS), 1 [Doc] draft (Cervotessile packing list/DDT, labelled AI/Task), left for brief 1 (Egopecci proforma, PDF unreadable).
+
 ## 2026-12-17
 
 - **Update** Email KB sync (cloud 2026-12-17 13:05): 1 ✓ A1 ran 11:50 · 2 ✓ one [KB-inbox] draft (Octa full-business QC policy, 29.10) is marked 'hold until the Octa claim is settled'; not applied, not deleted, left for the brief · 3 ✓ 48 threads: 29 labelled AI/KB-synced without writing, 19 substantive read by 3 sonnet subagents; 23 Person notes/company docs got dated lines in kb-kriss and livid-kb (Tessilbiella, Rogna, Dia, YKK, Japan Blue, Olmetex, Cervotessile, Siluete, Afonso, Huzhou, FedEx, Lillunn/ESP, Threadflow, financing history) · 4 ✓ 1 follow-up task (Rangel POA), AI/Waiting removed from Texgoios (credit note received 14.12) and Lampo (Jens answered 04.12) · 5 ✓ no reply drafts · 6 ✓ stale Reply (>10 d): Priser Bellanza (Jenny 07.12), Neil trunks sizes (Ole Eivind 04.12), Modo return MD1-000748 (02.12), Bergen wrong receipt (01.12), Rogna PO-145 payment (23.11), Christopher PO-00155 (20.11), Charlie procedure (17.11), Gorgias mention (12.11), Miriam Bergen (12.11), Thea capital round (01.12, archive); no undated tasks >10 d · conflict TODO in japan-blue.md (RS932C-SN weight) · Jon Sigurd Borgen's owner-discount question has no KB doc · model: sonnet
