@@ -40,10 +40,9 @@ He is Livid's channel for buying Kuroki denim: KB77BK-LD (black), KA7731, KB77TT
 - 2026-09-02: KB77BK-LD has 10,000m in stock. LD finishing takes about 20 days per 3,000m.
 - 2026-08-31: PO-00135 (KA7731 5,000m + HI50158). Kriss cut HI50158 to 300+10m after it had been packed, and Walter revised the PI.
 - 2026-07-30: HI501 selvedge for SS27 is unavailable, with a 12–16 month lead time (Dec 2027). He offered HI50158 (about 2,000m) instead.
-- 2026-05-30: KB77BK-LD and KA7731 (PO-00013) were ready early. Kriss had the PI split so only the urgent black denim was prepaid and shipped (ETA Leixões 2026-08-26).
 - 2026-04-13: Sample meters (PO-00024) shipped on 30-day terms. Walter flagged invoice 26-1510 as overdue, and Livid confirmed it was already paid. He also warned that Japanese denim demand is huge and orders must be planned early.
-- 2026-03-17: KB77TT 300m bought from stock, prepaid and shipped by sea from Kobe to Leixões.
-- 2026-03-12: PO-00013/PO-00014 reworked once 5,000m of KA7731 turned out to be available for the summer.
+
+Earlier: Earlier (Mar–May 2026): small KB77TT stock purchase shipped by sea; PO-00013/PO-00014 reworked when KA7731 became available; PO-00013 black denim prepaid and shipped first.
 
 # Open threads
 - KA7731 quality claim: Walter answered 2026-12-11 (not fabric; offers a remake test in Japan if Livid sends material); Livid owes a reply on how to proceed ([thread](https://mail.google.com/mail/u/0/#all/1a25ca2bf102e1f4))
