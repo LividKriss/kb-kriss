@@ -23,7 +23,7 @@ In contact since 2023-11 (sample orders). Orders several times a year: sample me
 English, very short and direct ("Hello," / "Hello Cristina,"; often one or two lines). Always copies Christopher Stangeby. Repeats the billing-entity instruction (invoice the Portuguese company, no VAT) on each order.
 
 # History
-- 2026-12-15: PO-00191 (FW27 sample meters, 25 pcs; MORWEN and SAL CRINKLE to Stork, CORSARO to Dia) sent; Christopher asked her for order confirmation and proforma ([thread](https://mail.google.com/mail/u/0/#all/1a27a0c8cdcb6f42))
+- 2026-12-15: PO-00191 (chased again 17.12) (FW27 sample meters, 25 pcs; MORWEN and SAL CRINKLE to Stork, CORSARO to Dia) sent; Christopher asked her for order confirmation and proforma ([thread](https://mail.google.com/mail/u/0/#all/1a27a0c8cdcb6f42))
 - 2026-11-17: Closed, no mail since 2026-09-29: Purchase Order — PO-00146
 - 2026-09-28: PO-00146 (SS27, 160 m) proforma paid; Livid chasing shipment to Dia Exemplar.
 - 2026-09-16: Kriss had the PO-00146 proforma reissued to Livid Jeans Unipessoal (no VAT).

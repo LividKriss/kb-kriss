@@ -24,6 +24,7 @@ Supplier relationship through the agent Petter Korseth AS (on cc). Day to day Ch
 - About Huzhou matters Kriss often answers the agent (Maria Furdal) in Norwegian instead, copying Christopher and Petter Korseth.
 
 # History
+- 2026-12-17: Angel asked whether Livid has received the Tompkins 2nd PP; bulk production waits for Livid's comment. Charlie replied he will confirm asap ([thread](https://mail.google.com/mail/u/0/#all/1a2642bfcf094814))
 - 2026-12-15: Closed, no mail since 2026-12-01: 2026-11-16: Angel asked whether Livid makes and sends the woven care label, hangtag, logo label and 
 - 2026-12-15: Closed, no mail since 2026-12-01: Tompkins — production
 - 2026-12-14: Angel asked Christopher to check and confirm the bulk sticker layout (hangtag and polybag) for Tompkins ([thread](https://mail.google.com/mail/u/0/#all/1a273132b950980c)).

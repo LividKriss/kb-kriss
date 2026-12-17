@@ -23,6 +23,7 @@ Livid buys fabric from Rogna for sampling and production; the goods ship to the 
 English, "Hello Alice", short and polite. Copies Christopher Stangeby and Rogna colleagues (Alice Andreone, Gianluca Carù, Philippe Yasmine).
 
 # History
+- 2026-12-17: Said she will prepare the 5 m (PO-00192) when she gets the order confirmation, after Christopher said Kriss would check the overdue invoices and send proof of payment ([thread](https://mail.google.com/mail/u/0/#all/1a27a0fea571f04a))
 - 2026-12-16: Confirmed availability for PO-00192 but held shipment to Dia over overdue invoices; asked for a check or proof of payment ([thread](https://mail.google.com/mail/u/0/#all/1a27a0fea571f04a))
 - 2026-12-15: PO-00192 (FW27 sample meters, 5 pcs, to Dia) sent; Christopher asked her for order confirmation and proforma ([thread](https://mail.google.com/mail/u/0/#all/1a27a0fea571f04a))
 - 2026-11-20: Closed, no mail since 2026-11-06: Purchase Order — PO-00176

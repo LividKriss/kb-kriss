@@ -23,6 +23,7 @@ Kriss deals with him on money (payments, statements, import VAT and clearance co
 English: "Hello Luis," / "Hope you are well." / "Best, Kristoffer". He always copies Paulo Teixeira and Ana Costa. Kriss is brief and firm when disputing costs, e.g. on the point that Norway is outside the EU.
 
 # History
+- 2026-12-17: Christopher confirmed the YKK order for 9 CF zippers (56.5 cm, size M) to Dia and the return of the jackets; Jens Olav asked Dia to flag such faults with a photo during sewing ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5))
 - 2026-12-17: Closed, no mail since 2026-12-03: Styles cancelled · MO-0011
 - 2026-12-16: Offered two options on the Nox CF zippers (replace, or 20 % discount if sold as is); Jens Olav chose replacement 17.12 and asked Dia to cover work and freight ([thread](https://mail.google.com/mail/u/0/#all/19f839975108a7e5))
 - 2026-12-15: Kriss (to Luis and Ana) asked whether Batch 1 is still on track for 18.12 and for ex-factory dates per style and Hayes/Fir estimates; no reply yet (thread 1a159532a2e94bbc)

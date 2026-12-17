@@ -23,6 +23,7 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-12-17: Sent MOP button status (still short of 511 L24 and 511 L20); Christopher is shipping 550 pcs L24 and 70 pcs L20 ([thread](https://mail.google.com/mail/u/0/#all/1a282fd84b611e69))
 - 2026-12-17: Closed, no mail since 2026-12-03: SR-SS27-111: MO-SS27-10 amended 03.12 (Black Stripe 25: S4 M8 L6 XL5 2XL2; Flax 20: S4 M5 L5 XL4 2XL
 - 2026-12-17: Closed, no mail since 2026-12-03: MO-0019 barcode sticker: waiting for Siluete to centre the barcode, then Christopher approves (2026-
 - 2026-12-16: Declined a video call with the pattern maker (no English), asked to keep the PPS discussion in writing; says the PPS followed Livid's measurements, adjustments can be made but may shift other measures and cost extra incl. pattern grading per model ([thread](https://mail.google.com/mail/u/0/#all/1a279fcc332bb69e))
