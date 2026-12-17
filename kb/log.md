@@ -1,5 +1,7 @@
 # Change log
 
+- **Update** Mac agent run 2026-12-17 23:21: forwarded 1 (Kirkegaten 19/21 rent invoice via Haver Regnskap; Livid Retail AS), Ole Eivind 0, filed 0 customs, left for brief 0. Gmail API quota errors slowed the run; other new mail had no documents.
+
 - **Update** Mac agent run 2026-12-17 19:14: forwarded 3 (Cervotessile, Afonso, Anthropic receipt; Livid Jeans AS), Ole Eivind 0, filed 3 customs (UPS, Cargo Linea ×2, LJAS), 1 [Doc] draft (Afonso, labelled AI/Task), left for brief 0 (Troficolor proforma and YKK order confirmation are not vouchers).
 
 - **Update** Mac agent run 2026-12-17 09:03: forwarded 0, Ole Eivind 0, filed 2 customs (UPS, LJAS), left for brief 0.
