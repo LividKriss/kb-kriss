@@ -23,6 +23,7 @@ Since 2026-04 (RFQ PO-00026). Fabric orders for Livid production (ART. HELIOS DE
 English, "Hello Chiara"/"Hello all", very short. Cc's operations@livid.no, Christopher and Cervotessile's sales contacts (incl. sophie@kvimantextil.se).
 
 # History
+- 2026-12-17: Sent DHL tracking 5553496454 for PO-00194 ([thread](https://mail.google.com/mail/u/0/#all/1a27a1a0426193ec))
 - 2026-12-16: Confirmed MUGHETTO col. 580 and 794 in stock for PO-00194 and sent the OC; Christopher approved shipment; she will send DHL tracking ([thread](https://mail.google.com/mail/u/0/#all/1a27a1a0426193ec))
 - 2026-12-15: Added to the PO-00194 thread by Nives Perini (replacing Maria Luisa Cerana): MUGHETTO sample meters, 11 m, to Dia ([thread](https://mail.google.com/mail/u/0/#all/1a27a1a0426193ec))
 - 2026-11-17: Closed, no mail since 2026-10-28: Purchase Order — PO-00149

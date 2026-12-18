@@ -25,6 +25,7 @@ Kriss has worked with Sónia since at least 2025-11 (earliest listed thread 2025
 - Always copies Paulo Teixeira (Tex Challenge) and usually Christopher Stangeby. Charlie Selvig and Jens Olav Dankertsen are added on planning emails.
 
 # History
+- 2026-12-17: Sent the invoice for 1 Deliberate Cream Crust shirt (M) and asked for pickup 18.12; Christopher approved the Tiki bulk shipment and sent labels; UPS pickup 18.12 09:00–16:00 ([thread](https://mail.google.com/mail/u/0/#all/1a284d9763f063e2))
 - 2026-12-17: Replied to Jens Olav: Afonso is trying to correct the Cream Crust shirts by shrinking (laundry), results expected 18.12 ([thread](https://mail.google.com/mail/u/0/#all/1a25f3e0034635a2))
 - 2026-12-17: Jens Olav replied to Sónia and Conceição: Livid cannot sell the Cream Crust shirts as they are, asks for a proposal (e.g. shortening sleeves at the cuff) ([thread](https://mail.google.com/mail/u/0/#all/1a25f3e0034635a2))
 - 2026-12-16: Sent invoice and packing list for the Tiki bulk order ready to ship and asked who collects and when ([thread](https://mail.google.com/mail/u/0/#all/1a27fb0a84e04511))

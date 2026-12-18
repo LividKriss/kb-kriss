@@ -24,6 +24,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - Christopher chases Kriss on pending supplier payments (short reminders); Kriss replies with the action taken.
 
 # History
+- 2026-12-17: Asked Kriss whether the Lampo invoices (Q/01776 Stork, Q/01751 Dia) are unpaid; thinks it is probably too late now ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb))
 - 2026-12-15: Told Maria (Springair) the shipment samples arrived 14.12 and he will comment on them 16.12 ([thread](https://mail.google.com/mail/u/0/#all/1a23bc6f3358d2dd))
 - 2026-12-12: Forwarded the Trondheim store's report that Loom rejects the destination address for repair order 15956 (RS-1027, address at UNIS in Svalbard). 15.12: reminder, no answer ([thread](https://mail.google.com/mail/u/0/#all/1a26b0bdb746552b))
 - 2026-12-11: Sent revised Lampo invoice for Stork (Q/01776 replaces Q/01742, one zipper length changed); Stork asks for the payment date. 15.12: reminder, no answer yet ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb))
@@ -70,7 +71,7 @@ Daily operational partner on production. Kriss issues POs/MOs (from operations@l
 - Threadflow: asked Kriss (17.12) to support several sizes per colourway in one sample request (Polo Coat FW27); no answer yet ([thread](https://mail.google.com/mail/u/0/#all/1a2835065c79c4f8))
 - We Nordic FW27 labels: 2026-12-10 reply drafted in Gmail (not sent): not cheaper than Passamar overall, asks Christopher to get Passamar prices on the same designs; We Nordic waits for approval before sampling ([thread](https://mail.google.com/mail/u/0/#all/1a25f19549ea09bf))
 - Miko claims (KA7731): 2026-12-10 he counted 26 claim garments (boxes outside Kriss's office, sheet "Miko Claim"), no unsold Miko from PO-00778/PO-00725. Kriss to check Pio for old untouched stock ([thread](https://mail.google.com/mail/u/0/#all/1a25ca2c1ca8e60b))
-- Lampo — Invoice Sampling (FW27): Christopher waits for Kriss's view on Q/01742, Q/01743 and the revised Q/01751 ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb))
+- Lampo — Invoice Sampling (FW27): Christopher waits on Q/01776 (Stork) and Q/01751 (Dia); 17.12 he asks if they are unpaid ([thread](https://mail.google.com/mail/u/0/#all/1a23fd774e2f0feb))
 - Gorgias "A note to quality control" — how to create customer return labels now; Kriss/Arnt owe the answer (draft to support ready) ([thread](https://mail.google.com/mail/u/0/#all/1a1cf144aa900a5a))
 
 # Links

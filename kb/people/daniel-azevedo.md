@@ -23,6 +23,7 @@ Since 2025-10-01. Fabric (S7/PAROG, babycord and others) bought from stock for s
 English, "Hello," or "Hello Daniel,", a few lines, signs "Kristoffer" (sometimes lowercase "kristoffer"). Usually copies Christopher Stangeby and operations@livid.no.
 
 # History
+- 2026-12-17: PO-00202: transport cost agreed, proforma nº 2023354 sent, payment needed before dispatch; Kristoffer to follow up ([thread](https://mail.google.com/mail/u/0/#all/1a283f0e40059a8c))
 - 2026-12-01: Closed, no mail since 2026-11-17: Transparency Platform login email
 - 2026-11-17: Daniel asked which email address Troficolor should use to log in to Livid's Supply Chain Transparency Platform. Kriss forwarded it to Arnt (Livid) to handle the invitation.
 - 2026-09-30: PO-00148 (SS27, 150 m) shipped to Siluete. Ashley sent the final invoice.

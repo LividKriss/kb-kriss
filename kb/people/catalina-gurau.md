@@ -23,6 +23,7 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-12-17: Reported Fuller Chino Navy (MO-0019) 5 pcs short (L31 1, L32 3, L34 1) when production starts, other colours complete ([thread](https://mail.google.com/mail/u/0/#all/19f4728d6467edf1)); gave extra Gardener Pant feedback (folds from pocket bag, loose fit, cutting the back would take the hip out of tolerance) ([thread](https://mail.google.com/mail/u/0/#all/1a279fcc332bb69e))
 - 2026-12-18: Closed, no mail since 2026-12-04: MO-SS27-10 prices
 - 2026-12-17: Sent MOP button status (still short of 511 L24 and 511 L20); Christopher is shipping 550 pcs L24 and 70 pcs L20 ([thread](https://mail.google.com/mail/u/0/#all/1a282fd84b611e69))
 - 2026-12-17: Closed, no mail since 2026-12-03: SR-SS27-111: MO-SS27-10 amended 03.12 (Black Stripe 25: S4 M8 L6 XL5 2XL2; Flax 20: S4 M5 L5 XL4 2XL
