@@ -4,7 +4,11 @@ title: Morning brief format
 description: How the morning brief is laid out — a decision queue of emails and due tasks grouped by confidence, each item with a recommendation and its grounds, numbered so Kriss can settle most of it with one word.
 owner: kriss
 tier: personal
-status: draft
+status: stable
+verified:
+  - by: human:kriss
+    at: 2026-12-18T10:30:00+01:00
+stale_after: 2027-06-18
 generated:
   by: claude/opus-5.5
   at: 2026-11-19T09:00:00+01:00

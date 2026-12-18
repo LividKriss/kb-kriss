@@ -536,3 +536,14 @@
 {"ask": "proforma for PO-00200 sample meters (Siluete), payment to ship", "at": "2026-12-18T08:49:55+00:00", "by": "cloud-sort", "class": "urgent", "conf": "L", "grounds": "urgency Urgent 1; PDF not read", "kind": "proforma-payment", "last_msg_at": "2026-12-18T08:36:46Z", "rec": "check proforma PDF and arrange payment so it ships before closure", "state": "proforma received 18.12", "thread": "1a283eca0e57119f", "who": "Tessilbiella (Miriam)"}
 {"ask": "letter to Livid Jeans AS, read in Altinn, may have deadline", "at": "2026-12-18T08:49:55+00:00", "by": "cloud-sort", "class": "urgent", "conf": "L", "grounds": "urgency Urgent 2/3; letter not readable from mail", "kind": "authority-letter", "last_msg_at": "2026-12-18T08:04:38Z", "rec": "read the letter in Altinn and see deadline", "state": "new 18.12", "thread": "1a2882e832d0df7e", "who": "Skatteetaten Innkrevingsmyndigheten"}
 {"ask": "supplier says lamp unavailable, suggests Norlys alternative", "at": "2026-12-18T08:49:55+00:00", "by": "cloud-sort", "class": "reply", "conf": "L", "grounds": "thread 18.12", "kind": "supplier-reply", "last_msg_at": "2026-12-18T08:12:29Z", "rec": "decide on alternative lamp", "state": "reply 18.12, Kriss asked for alternatives", "thread": "1a28835baaad6862", "who": "Christiania Belysning"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "1a23fd774e2f0feb"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "1a282af1d316fe70"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "1a283ef888ac2e73"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "1a283f0e40059a8c"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "1a27a0fea571f04a"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "1a075e3c2fe93764"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "1a27e810a6c73c19"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "1a25cafd3d2cfb15"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "1a27fb0a84e04511"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "1a17ce34d8d6f2dd"}
+{"at": "2026-12-18T10:55:51+01:00", "closed": true, "thread": "19f4728d6467edf1"}
