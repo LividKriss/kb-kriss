@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- **Update** KB upkeep (cloud 2026-12-18): promoted 0, compacted 2, state lines closed 0, TODOs answered 0 / parked 0, brief items 2
+
 - **Update** 6 Person notes: moved 6 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 
 - **Update** Mac agent run 2026-12-17 23:21: forwarded 1 (Kirkegaten 19/21 rent invoice via Haver Regnskap; Livid Retail AS), Ole Eivind 0, filed 0 customs, left for brief 0. Gmail API quota errors slowed the run; other new mail had no documents.
