@@ -9,6 +9,8 @@
 
 - **Update** 6 Person notes: moved 6 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
 
+- **Update** Mac agent run 2026-12-18 08:34: forwarded 2 (Somelos, Nilorn; Livid Jeans AS), Ole Eivind 0, filed 1 customs (FedEx, LRAS), 2 [Doc] drafts (Somelos, Nilorn, both AI/Task), left for brief 1 (FedEx deklarasjoner 860240754819 from 07:16 not yet labelled AI/Customs; payslip and Japan Blue AWB mail not vouchers). Gmail quota errors at start.
+
 - **Update** Mac agent run 2026-12-17 23:21: forwarded 1 (Kirkegaten 19/21 rent invoice via Haver Regnskap; Livid Retail AS), Ole Eivind 0, filed 0 customs, left for brief 0. Gmail API quota errors slowed the run; other new mail had no documents.
 
 - **Update** Mac agent run 2026-12-17 19:14: forwarded 3 (Cervotessile, Afonso, Anthropic receipt; Livid Jeans AS), Ole Eivind 0, filed 3 customs (UPS, Cargo Linea ×2, LJAS), 1 [Doc] draft (Afonso, labelled AI/Task), left for brief 0 (Troficolor proforma and YKK order confirmation are not vouchers).
