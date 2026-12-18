@@ -25,6 +25,7 @@ He is Kriss's main contact at Lisama for production planning and operations. He 
 - He copies Christopher Stangeby, Charlie Selvig and Jens Olav Dankertsen (Livid), plus Paulo Teixeira and Catarina Peixoto.
 
 # History
+- 2026-12-18: Complained that Livid's comments on the PPS received 1 December are still missing; Kriss passed it to Charlie, Jens Olav and Christopher to answer ([thread](https://mail.google.com/mail/u/0/#all/1a288732caf1c5be))
 - 2026-12-16: Said Lisama will schedule MO-0013 for end of January; Kriss replied 09:28 with fabric status (KA7731 and HI50158 arrived Barcelona 13.12; KB77BK-LD, COD77, YM1320 ETA 26.12) ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
 - 2026-12-16: Emanuel confirmed Asta Japan Black Dusk (MO-0013) for the end-of-January batch and asked for the status of KB77BK and KA7731; Lisama has no fabric for Keri Wide Japan Black and Fuller Japan Black Dusk. Draft reply with the Rangel sea-shipment status prepared for Kriss ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
 - 2026-12-15: Kriss told Emanuel Livid keeps the 130 pcs of Asta Japan Black Dusk (MO-0013) as ordered and asked for delivery in the end-of-January batch (thread 1a25b44cdb0fd23d); the 14.12 line above says 100 pcs, see conflict TODO in the Lisama doc
@@ -44,6 +45,7 @@ He is Kriss's main contact at Lisama for production planning and operations. He 
 Earlier: Lisama accepted Livid's payment plan (weeks 49, 50, 53) 17.11; if a plan fails again all work for Livid stops. SS27 plan: batch 1 18 Dec, batch 2 29 Jan, batch 5 2 Apr; capacity about 2,550 pcs by 18.12. KA7731 fabric 1,700 m short, restock delayed at Rangel. FW27 SMS: 26 of 39 samples (10 Nov, 16 end Dec). Miko claims: no returned pieces needed.
 
 # Open threads
+- PPS comments (Tori Twisted Japan Moon, Beth Linen ×3, Heave Japan Moon, received 1.12): overdue; Livid design to answer ([thread](https://mail.google.com/mail/u/0/#all/1a288732caf1c5be))
 - Black Dusk: Livid's decision 14.12 is 100 pcs, delivery with Stucco end of January; not yet sent to Lisama ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
 - Asta Japan Black Dusk MO-0013: cut and delivery date asked 2026-12-09, awaiting answer ([thread](https://mail.google.com/mail/u/0/#all/1a25b44cdb0fd23d))
 

@@ -23,6 +23,7 @@ Production partner for Livid's chinos and trousers (Fuller Chino, Solace Chino, 
 English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands technical questions to Christopher with Christopher in copy. Catalina writes formally ("Dear Kristoffer", "Kind regards / Cu stima"). Many messages arrive as automated portal emails from operations@livid.no.
 
 # History
+- 2026-12-18: Kriss accepted Fuller Chino Navy 5 pcs short and asked for ex-factory dates for MO-0001 and MO-0019 ([thread](https://mail.google.com/mail/u/0/#all/19f4728d6467edf1))
 - 2026-12-17: Reported Fuller Chino Navy (MO-0019) 5 pcs short (L31 1, L32 3, L34 1) when production starts, other colours complete ([thread](https://mail.google.com/mail/u/0/#all/19f4728d6467edf1)); gave extra Gardener Pant feedback (folds from pocket bag, loose fit, cutting the back would take the hip out of tolerance) ([thread](https://mail.google.com/mail/u/0/#all/1a279fcc332bb69e))
 - 2026-12-18: Closed, no mail since 2026-12-04: MO-SS27-10 prices
 - 2026-12-17: Sent MOP button status (still short of 511 L24 and 511 L20); Christopher is shipping 550 pcs L24 and 70 pcs L20 ([thread](https://mail.google.com/mail/u/0/#all/1a282fd84b611e69))
@@ -52,6 +53,7 @@ English, "Hello Catalina," signed "Best, Kristoffer". Short, and he hands techni
 Earlier: Siluete MO-SS27-10 prices disputed (Kriss counter-proposed 764 pcs at EUR 21,276; Catalina adds EUR 2.50 accessory cost; surcharge x2 below 100 pcs, +50% for 100–200). Fuller Chino quantities flipped to Navy 200 / Khaki 230 (18.11). Samples for MO-SS27-10 received 01.12; barcode sticker 40x20 mm approved for MO-0019. Livid places label orders at her request (TRO-00007, Passamar). MO-0019 issued 14.09 (FW26, 670 pcs); Fuller Navy shrinkage delayed it.
 
 # Open threads
+- MO-0001/MO-0019: ex-factory dates asked 18.12; Kriss's reply may have bounced (550 junk rejection in the thread), check it was delivered ([thread](https://mail.google.com/mail/u/0/#all/19f4728d6467edf1))
 - PPS comments: Catalina prefers email to a video meeting (16.12); extra cost and grading per model flagged; Livid to answer ([thread](https://mail.google.com/mail/u/0/#all/1a279fcc332bb69e))
 - SS27 production plan: Livid's comments on the four open samples sent 15.12 (Gardener Pant approved); Siluete to check and send exact delivery dates for the styles approved 12-13.11, no production fabric yet for Adrift Shorts; pattern-maker meeting proposed for 16.12 ([thread](https://mail.google.com/mail/u/0/#all/1a12fc6a9456f240), [thread](https://mail.google.com/mail/u/0/#all/1a279fcc332bb69e))
 - Transparency/QR labels: Fuller/Solace labels shipped 26.11 (DHL); Beige Drill labels (61 pcs) ordered from Nilörn, ready 16 Dec; tracking to be sent to Siluete ([thread](https://mail.google.com/mail/u/0/#all/1a11a963bf61f399))

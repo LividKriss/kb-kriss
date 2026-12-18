@@ -23,6 +23,7 @@ Kriss handles Standard's quarterly commission (provisjon) reports and their paym
 Norwegian, "Hei Morten," with short replies, often "Topp, sender ut" plus the OC. Morten writes informally ("Hallais", signs "-M-"). On retailer restocks Kriss replies to the store directly with Morten in copy. He often opens by apologising for slow follow-up.
 
 # History
+- 2026-12-18: Kriss sent the Q3-2026 commission report (net NOK 946 271, 15 % = 141 941) and said Livid pays early next week if the invoice arrives before Christmas ([thread](https://mail.google.com/mail/u/0/#all/1a1101c24741e009))
 - 2026-12-15: Ole Eivind answered his and Sylli's restock lists: entered, partly shipping 16.12, rest after rinse replenishment ([thread](https://mail.google.com/mail/u/0/#all/1a26eab9b5973e63))
 - 2026-12-14: Reported on the store competitions: Retro Bergen sold 25 jeans, KRS/Nordre silent and leaving Livid from spring; Sylli (Retro) reported Livid as no. 4 brand in October (24 pairs), 10 in the competition period, and sent a restock list ([thread](https://mail.google.com/mail/u/0/#all/1a26eab9b5973e63)).
 - 2026-12-14: Morten (cc on Retro's restock) asked Kriss to give a pip about the store competition when there is time ([thread](https://mail.google.com/mail/u/0/#all/1a27300a02126ef5)).
@@ -48,7 +49,7 @@ Norwegian, "Hei Morten," with short replies, often "Topp, sender ut" plus the OC
 - 2025-12-23: Agreed to keep Mandy's SS26 order simple and commercial to improve sell-through.
 
 # Open threads
-- None.
+- Q3 commission: waits for Standard's invoice; Livid pays early the week of 21.12 ([thread](https://mail.google.com/mail/u/0/#all/1a1101c24741e009)).
 
 # Links
 - Organization: [Standard Agency AS](kb://livid/organizations/suppliers/standard-agency.md)

@@ -23,6 +23,7 @@ Fabric supplier contact since 2024-03 (fabric requests). Sample and bulk fabric 
 English, "Hello Miriam," short; questions surcharges directly and politely. Copies Christopher and operations@livid.no.
 
 # History
+- 2026-12-18: sent the PO-00200 proforma ([thread](https://mail.google.com/mail/u/0/#all/1a283eca0e57119f))
 - 2026-12-17: PO-00200 sent, waiting for reply; PO-00197 proforma sent, payment by Kristoffer; PO-00199 art. 10716 6RWA out of stock, asks whether to produce 25 m ([thread](https://mail.google.com/mail/u/0/#all/1a283eca0e57119f))
 - 2026-12-17: PO-00199 (FW27 sample meters, art. 10716/6RWA col. 1, 8 m, to Dia) and PO-00197 (2 × 2.5 m of art. 10920, requested by Charlie 16.12) sent; Christopher asked for order confirmation, proforma and own-courier shipment to Dia before the Christmas closure ([PO-00199](https://mail.google.com/mail/u/0/#all/1a28392ab8f628d0), [PO-00197](https://mail.google.com/mail/u/0/#all/1a282af1d316fe70))
 - 2026-12-01: Closed, no mail since 2026-11-17: Purchase Order — PO-00147
@@ -41,6 +42,7 @@ English, "Hello Miriam," short; questions surcharges directly and politely. Copi
 - 2024-03 to 2024-06: Fabric requests and an urgent sample order (from subjects).
 
 # Open threads
+- PO-00200: proforma received 18.12, payment by Kristoffer ([thread](https://mail.google.com/mail/u/0/#all/1a283eca0e57119f))
 - PO-00199 and PO-00197 (17.12): waiting for order confirmation, proforma and tracking ([PO-00199](https://mail.google.com/mail/u/0/#all/1a28392ab8f628d0), [PO-00197](https://mail.google.com/mail/u/0/#all/1a282af1d316fe70))
 
 # Links

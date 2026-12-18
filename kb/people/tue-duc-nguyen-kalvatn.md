@@ -23,6 +23,7 @@ Day-to-day contact between the Norwegian retailers and Livid. He forwards restoc
 Norwegian. "Hei Tue," and often a single line ("Sender i morgen", or just the OC attached). He copies Jens Olav or Ole Eivind when a decision is theirs, and when retailers write to him directly he replies to them with Tue in copy.
 
 # History
+- 2026-12-18: Kriss told him the two Chimi invoices (493926, 490825) were paid that day ([thread](https://mail.google.com/mail/u/0/#all/1a22bc826be3083b))
 - 2026-12-08/09: Asked for the FW27 sample collection status and a December walkthrough; said Standard has started booking AW27 meetings from the week after CIFF and needs the collection in the showroom by 6-7 Feb. Ole Eivind (16.12) and Jens Olav (17.12) replied with Paris/Oslo showroom dates and a walkthrough plan ([thread](https://mail.google.com/mail/u/0/#all/1a2822abc386c99a))
 - 2026-12-16: Forwarded to Ole Eivind (Kriss cc) a prize request from Brødrene Johannessen after the store competition: 32 jeans sold, 6 sponsored jeans rounded up to 7, one staff member wanted a top instead (Rambler Grey S). Tue suggested rounding to 7 trousers as goodwill and asked 'Er dette ok?'; Ole Eivind approved 16.12 (in stock, ships quickly) ([thread](https://mail.google.com/mail/u/0/#all/1a27d55b54d699eb))
 - 2026-12-14: Asked Kriss for a more concrete payment status on the two overdue Chimi invoices, as Chimi keeps chasing ([thread](https://mail.google.com/mail/u/0/#all/1a22bc826be3083b)).

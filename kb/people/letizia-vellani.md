@@ -23,6 +23,7 @@ Supplier contact since 2023-10 (leather patches with the new logo). Since 2026 s
 English, "Hello Letizia," short and direct; escalates with one-line nudges ("Please revert urgently", "Any news please"). Copies Christopher and operations@livid.no.
 
 # History
+- 2026-12-18: Kriss said 26VFI-007512 and 26VFI-008520 are registered for payment, asked her to ship the PO-00153 reprint and to fix the invoice email address; she said the reprint is done and ships on receipt of the payment copy, and she will change the address ([thread](https://mail.google.com/mail/u/0/#all/1a090356ec5c0a81)).
 - 2026-12-18: Closed, no mail since 2026-12-04: PO-00153 missing patches (300 V3 Grey, 600 V2 Havana): planned ready 11-30; Christopher asked 2026-1
 - 2026-12-03: PO-00153 patches ready but shipping blocked by pending payments; asked Christopher to check and reply ([thread](https://mail.google.com/mail/u/0/#all/1a090356ec5c0a81)).
 - 2026-11-05: Cadica opening a UPS claim for the missing PO-00153 patches and putting the quantities back into production; 2026-11-04 Kriss had told her patches were missing in two of 3 boxes ([thread](https://mail.google.com/mail/u/0/#all/1a090356ec5c0a81))
@@ -40,7 +41,7 @@ English, "Hello Letizia," short and direct; escalates with one-line nudges ("Ple
 - 2023-10 to 2023-11: New logo leather patches, confirmation for production (from subjects).
 
 # Open threads
-- None.
+- Kriss owes the payment confirmation; Cadica ships the PO-00153 reprint once it has the payment copy ([thread](https://mail.google.com/mail/u/0/#all/1a090356ec5c0a81))
 
 # Links
 - Organization: [CADICAGROUP Srl](kb://livid/organizations/suppliers/cadicagroup.md)

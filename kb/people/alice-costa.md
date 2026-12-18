@@ -23,6 +23,7 @@ Livid buys fabric from Rogna for sampling and production; the goods ship to the 
 English, "Hello Alice", short and polite. Copies Christopher Stangeby and Rogna colleagues (Alice Andreone, Gianluca Carù, Philippe Yasmine).
 
 # History
+- 2026-12-18: Kriss said the two overdue invoices were put to payment and that Livid pays without VAT; Alice agreed the Italian VAT is not payable and expects to ship the 5 m to Dia Monday 21.12 ([thread](https://mail.google.com/mail/u/0/#all/1a27a0fea571f04a))
 - 2026-12-17: Said she will prepare the 5 m (PO-00192) when she gets the order confirmation, after Christopher said Kriss would check the overdue invoices and send proof of payment ([thread](https://mail.google.com/mail/u/0/#all/1a27a0fea571f04a))
 - 2026-12-16: Confirmed availability for PO-00192 but held shipment to Dia over overdue invoices; asked for a check or proof of payment ([thread](https://mail.google.com/mail/u/0/#all/1a27a0fea571f04a))
 - 2026-12-15: PO-00192 (FW27 sample meters, 5 pcs, to Dia) sent; Christopher asked her for order confirmation and proforma ([thread](https://mail.google.com/mail/u/0/#all/1a27a0fea571f04a))
@@ -41,8 +42,7 @@ English, "Hello Alice", short and polite. Copies Christopher Stangeby and Rogna 
 - 2026-03-06: First contact: RFQ for PO-00008; Rogna sells full 50 m rolls only.
 
 # Open threads
-- PO-00192: availability confirmed, shipment held until overdue invoices are settled; Livid to check or send proof of payment (since 16.12) ([thread](https://mail.google.com/mail/u/0/#all/1a27a0fea571f04a))
-- PO-00192: waiting for order confirmation and proforma (asked 15.12) ([thread](https://mail.google.com/mail/u/0/#all/1a27a0fea571f04a))
+- PO-00192: Kriss registered invoices 1658/V1 and 1949/V1 for payment 18.12; Alice ships the 5 m to Dia after the proof of payment, expected Mon 21.12; Kriss owes the payment confirmation once the bank has executed ([thread](https://mail.google.com/mail/u/0/#all/1a27a0fea571f04a))
 
 # Links
 - Organization: [Lanificio Rogna](kb://livid/organizations/suppliers/lanificio-rogna.md)
