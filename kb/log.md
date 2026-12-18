@@ -2,6 +2,8 @@
 
 ## 2026-12-18
 
+- **Update** Email sort (cloud 2026-12-18 06:47): 1 ✓ SINCE = last sort 17.12 14:55 minus 3 h (1797504900) · 2 ✓ S1 ~72 threads (2 pages), S2 9 (message-label quirks only, all already labelled) · 3 ✓ Urgent 2 new (Troficolor PO-00202 proforma, payment needed to ship, moved from FYI; UPS brokerage missing Stork invoice for shipment 1ZW459F08596290367, customs waits, put back in inbox), Reply 1 (Christopher asks if Lampo sampling invoices are unpaid, moved from FYI), FYI 8 archived (Christopher's PO-00204/00205 sample POs, PO-00186/182/194, PRD ZIPS, Resend 200% quota, Kriss's own strategy-meeting mail, one private own-sent thread), Noise 13 labelled and archived (Google Play/Cloud, Claude changelog, Samesystem admin, RTM opening hours, Wispr, OpenRouter, Pocket, Epson, LinkedIn ×4) · 4 ✓ T4/T5 Afonso Cream Crust shirt M (single garment, pickup 18.12) · 5 ✓ `AI/Customs` 1 (FedEx deklarasjoner), `AI/Payments` 1 (Aurdals Vindusvask reminder 206954); PDFs not read · 6 ✓ thread state 3 lines · 6b ✓ 2 tasks added (e-1a284d9763f063e2 Cream Crust shipment, e-1a284c37d3e99687 Aurdals reminder), threads archived · 7 ✓ S2 0 real · S3 0 real (only message-level label quirks, plus 2 unreadable Anthropic account mails) · 8 ✓. Classified from snippets and metadata. Nothing sent, forwarded or deleted. Model: Sonnet 5.5.
+
 - **Update** KB upkeep (cloud 2026-12-18): promoted 0, compacted 2, state lines closed 0, TODOs answered 0 / parked 0, brief items 2
 
 - **Update** 6 Person notes: moved 6 quiet open threads to History (thread archived, no mail for 14+ days; `scripts/email/kb_close_threads.py`).
