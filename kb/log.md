@@ -1,5 +1,8 @@
 # Change log
 
+## 2026-12-19
+- **Update** KB upkeep (cloud 2026-12-19): compacted History on `people/angel-huzhou-yixu.md` and `people/ole-eivind-siggerud.md` (older closed lines dropped, one decision line kept).
+
 ## 2026-12-18
 
 - **Update** Mac agent run 2026-12-18 17:51: forwarded 1 (Afonso, transport-only invoice, no goods so no task trigger; Livid Jeans AS), Ole Eivind 0, filed 0 customs, 0 [Doc] drafts, left for brief 0 (Lampo and Japan Blue mail had no documents). Gmail quota errors mid-run.
